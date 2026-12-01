@@ -92,6 +92,10 @@ const FOREIGN_LEXEMES=new Set([
 const MALFORMED_GENERATION_LEXEMES=new Set([
   "последуствување","прикаде","приречет","нотариска","данишна","волеври","домнување","переводина","доцрат","паблицни",
   "низна","индексиот","пресуд",
+  // R32: unambiguous malformed words observed in live concept answer.
+  "кријаче","недоволн",
+  // R33: unambiguous fabricated wordforms from the live presumption answer.
+  "свадилна","токмесно",
   // Observed hallucinated/hybrid token. Do NOT reinterpret this as "измена".
   // In phrases such as "ИЗМЕРА НА РЕПУБЛИКА СЕВЕРНА..." the whole phrase
   // must be contextually rewritten, e.g. "за Република Северна Македонија".
@@ -140,6 +144,14 @@ const CONTEXTUAL_CONTAMINATION_PHRASES=[
 ];
 
 const GENERATED_ONLY_FOREIGN_PHRASES=[
+  // R33: narrow generated-only phrases, not global bans on valid individual words.
+  "сумата на сумната мисла",
+  "организирано украду",
+  "криминално дело од вишок",
+  "неоспорлив судски одлука",
+  "да докаже својата невина",
+  "свадилна права",
+  "токмесно користење",
   "во склад со",
   "торговска друштва",
   "торговско друштво",

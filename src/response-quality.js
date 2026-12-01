@@ -201,6 +201,43 @@ export function cleanFormalDraftForExport(text){
   return deduped.join("\n\n").trim();
 }
 
+// R33: independent last-mile check for source-free, stand-alone concept answers.
+// A numbered statute reference is not authority by itself. Never silently
+// remove only the number and leave an unsupported rule looking verified.
+export function assessSourceFreeConceptArticleClaims(text,{userText=""}={}){
+  const q=String(userText||"").normalize("NFKC").trim();
+  const concept=/^(?:што\s+е|што\s+значи|објасни(?:\s+ми)?|дефинирај|која\s+е\s+разликата|каква\s+е\s+разликата)(?=\s|$)/iu.test(q)
+    && /(?:правн|кривичн|парничн|управн|суд|жалб|тужб|презумпц|закон|договор|обвин|притвор|доказ|наслед|застар)/iu.test(q)
+    && !isFormalLegalDraftRequest(q);
+  const refs=value=>[...String(value||"").normalize("NFKC").matchAll(/(?<![\p{L}\p{N}_])(?:член(?:от|ови(?:те)?)?|чл\.)\s*\d+(?:[-–]?[а-яА-Я])?(?![\p{L}\p{N}_])/giu)].map(m=>m[0]);
+  // Article-specific questions belong to the existing source/version gate.
+  if(!concept || refs(q).length) return {ok:true,applicable:false,unsupported:[]};
+  const unsupported=[...new Set(refs(text))];
+  return {ok:unsupported.length===0,applicable:true,unsupported};
+}
+
+// R35: bounded, provider-independent precision screen, not legal verification.
+// A number is not evidence of an applicable statute or procedural deadline.
+export const SOURCE_FREE_CONCEPT_REVIEW_VERSION="R35_SOURCE_FREE_CONCEPT_PRECISION_V1";
+export function assessSourceFreeConceptPrecision(text,{userText=""}={}){
+  const articles=assessSourceFreeConceptArticleClaims(text,{userText});
+  if(!articles.applicable) return null;
+  const answer=String(text||"").normalize("NFKC");
+  const deadlines=[...answer.matchAll(/(?:рок(?:от|ови(?:те)?)?\s*(?:е|изнесува|од|до|трае|за\s+поднесување\s+е)?\s*|најдоцна\s+(?:во|за)\s+|(?:жалбата|тужбата|приговорот|барањето)\s+се\s+поднесува\s+во\s+)(?:\*{1,2})?\d+\s*(?:\*{1,2})?\s*(?:работни\s+|календарски\s+)?(?:дена|ден(?:ови)?|часа|часови|месеци?|години)(?![\p{L}\p{N}_])/giu)];
+  const error=articles.unsupported.length?"source_free_concept_article_unverified":deadlines.length?"source_free_concept_deadline_unverified":null;
+  return Object.freeze({
+    version:SOURCE_FREE_CONCEPT_REVIEW_VERSION,
+    scope:"standalone_source_free_legal_concept",
+    state:error?"BLOCKED_UNSUPPORTED_PRECISION":"INFORMATIONAL_UNVERIFIED",
+    error,
+    articleReferenceCount:articles.unsupported.length,
+    numericDeadlineCount:deadlines.length,
+    currentLawVerified:false,
+    semanticLegalVerification:"NOT_PERFORMED",
+    humanReviewRequired:true
+  });
+}
+
 function normaliseArticleRef(value){
   return String(value||"").normalize("NFKC").toLocaleLowerCase("mk").replace(/\s+/g," ").trim();
 }

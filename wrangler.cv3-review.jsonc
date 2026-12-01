@@ -1,0 +1,12 @@
+{
+  "name": "ai-advokat-cv3-review-only",
+  "main": "./scripts/connected-vessels-cloudflare.mjs",
+  "compatibility_date": "2026-09-26",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [],
+  "vars": {"CV3_MODE": "HOLD"},
+  "durable_objects": {"bindings": [{"name": "CV3_QUEUE", "class_name": "ConnectedVesselsDO"}]},
+  "migrations": [{"tag": "cv3-review-sqlite-v1", "new_sqlite_classes": ["ConnectedVesselsDO"]}]
+}

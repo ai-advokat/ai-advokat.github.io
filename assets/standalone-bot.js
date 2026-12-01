@@ -420,6 +420,7 @@ function message(role, text, model = '') {
   const article = document.createElement('article');
   article.className = 'message ' + role;
   const body = document.createElement('div'); body.className = 'text'; body.textContent = normalizedText;
+  if(role==='assistant'){body.dataset.vnextOriginalText=normalizedText;window.AIAdvokatAnswerFormat?.render(body,normalizedText);}
   article.append(body);
   if (model) { const meta = document.createElement('small'); meta.textContent = model; article.append(meta); }
   if(role==='assistant' && normalizedText){
@@ -792,7 +793,7 @@ $('composer').onsubmit = async event => {
     const data = await request('/api/bot',{signal:controller.signal,body:{q:withOutputLanguageDirective(outboundQ),visibleQ:outboundQ,capabilityRoute:conversationalCapabilityRoute(outboundQ),outputLanguage:selectedLanguageMeta().code,sessionId,mode:$('researchMode').value,webDomainPreset:$('webDomainPreset')?.value||'all',guideIds:ids,guideDocuments,history:history.slice(-8),attachments:[]}});
     if (epoch !== generation) return;
     pulse.remove();
-    const article = message('assistant',data.answer || 'Нема одговор.',responseRuntimeLabel(data)); sources(article,data);
+    const article = message('assistant',data.answer || 'Нема одговор.',responseRuntimeLabel(data)+(data.qualityReview?.state==='INFORMATIONAL_UNVERIFIED'?' · Општо објаснување — правната точност не е потврдена':'')); sources(article,data);
     appendAnswerTime(article,readDuration(),String(data.answer||"").trim()?"answered":"unanswered");
     history.push({role:'user',text:outboundQ},{role:'assistant',text:String(data.answer || '').slice(0,6000)}); history = history.slice(-24);
     const nextTurns=await proactiveConversation

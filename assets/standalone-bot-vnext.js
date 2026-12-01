@@ -25,7 +25,7 @@ function titleFrom(text){
   return words.slice(0,8).join(' ')+(words.length>8?'…':'');
 }
 function makeThread(){
-  const thread={id:uid(),sessionId:uid(),title:'Нов разговор',history:[],latestSources:[],model:'',provider:'',sourceMode:'',governance:null,providerRecovery:null,createdAt:now(),updatedAt:now()};
+  const thread={id:uid(),sessionId:uid(),title:'Нов разговор',history:[],latestSources:[],model:'',provider:'',sourceMode:'',qualityReview:null,governance:null,providerRecovery:null,createdAt:now(),updatedAt:now()};
   workspace.threads.unshift(thread); workspace.activeId=thread.id; return thread;
 }
 function activeThread(){ return workspace.threads.find(t=>t.id===workspace.activeId) || workspace.threads[0] || makeThread(); }
@@ -83,6 +83,7 @@ window.fetch = async function(input, init={}){
     thread.model='';
     thread.provider='';
     thread.sourceMode='';
+    thread.qualityReview=null;
     thread.governance=null;
     thread.providerRecovery=null;
     workspace.lastArtifact=null;
@@ -104,6 +105,7 @@ window.fetch = async function(input, init={}){
       thread.model=String(data.model||'');
       thread.provider=String(data.provider||'');
       thread.sourceMode=String(data.sourceMode||data.displayMode||'');
+      thread.qualityReview=data.qualityReview?.state==='INFORMATIONAL_UNVERIFIED'?data.qualityReview:null;
       thread.governance=(data.legalGovernance&&typeof data.legalGovernance==='object')?data.legalGovernance:null;
       thread.providerRecovery=(data.providerRecovery&&typeof data.providerRecovery==='object')?data.providerRecovery:null;
       thread.updatedAt=now();
@@ -352,7 +354,7 @@ function renderTranscript(t){
   }
   for(const item of t.history){
     const a=mk('article',{class:'message '+item.role}); const body=mk('div',{class:'text',text:item.text}); a.append(body);
-    if(item.role==='assistant'&&item.model) a.append(mk('small',{text:item.model})); host.append(a); ensureMessageActions(a); enhanceLegalMarkers(body);
+    if(item.role==='assistant'&&item.model) a.append(mk('small',{text:item.model})); host.append(a); ensureMessageActions(a); if(item.role==='assistant') enhanceLegalMarkers(body);
   }
   if(t.latestSources.length) addSourceTray(qs('.message.assistant:last-of-type',host),t.latestSources);
   host.scrollTop=host.scrollHeight;
@@ -369,8 +371,8 @@ function addSourceTray(article,rows){
   }); article.append(tray);
 }
 function enhanceLegalMarkers(node){
-  if(!node||node.dataset.vnextMarkers==='1') return; const text=node.textContent||'';
-  const rx=/\{\{(LAW|CASE):([^:|}]+):([^|}]+)\|([^}]+)\}\}/g; if(!rx.test(text)) return; rx.lastIndex=0;
+  if(!node||node.dataset.vnextMarkers==='1'||node.classList.contains('ai-answer-formatted')) return; const text=node.dataset.vnextOriginalText||node.textContent||'';
+  const rx=/\{\{(LAW|CASE):([^:|}]+):([^|}]+)\|([^}]+)\}\}/g; if(!rx.test(text)){if(node.dataset.answerFormatAttempted!=='1'&&window.AIAdvokatAnswerFormat){node.dataset.answerFormatAttempted='1';window.AIAdvokatAnswerFormat.render(node,text);}return;} rx.lastIndex=0;
   const frag=document.createDocumentFragment(); let last=0,m;
   while((m=rx.exec(text))){
     frag.append(document.createTextNode(text.slice(last,m.index)));
@@ -392,6 +394,7 @@ function renderEvidence(){
   const titles={sources:['▤ Извори','Проверлив контекст за активниот разговор'],context:['◫ Контекст','Избран режим, библиотека и thread'],human:['✓ Human Gate','Човечка проверка пред последична употреба'],artifact:['◇ Артефакт','Преглед на правен извор или работен материјал']};
   $('vnextPanelTitle').textContent=titles[workspace.panelTab][0]; $('vnextPanelSub').textContent=titles[workspace.panelTab][1];
   if(workspace.panelTab==='sources'){
+    if(t.qualityReview?.state==='INFORMATIONAL_UNVERIFIED') body.append(infoCard('Правна проверка','Општо објаснување без потврден правен извор; семантичка правна проверка не е извршена.'));
     if(!t.latestSources.length){ body.append(emptyCard('Нема прикажани извори','Кога backend ќе врати правни извори, тие ќе се појават тука. Ова не значи дека нема правна рамка — само дека за овој thread нема зачуван source payload.')); return; }
     t.latestSources.forEach((row,i)=>{
       const card=mk('section',{class:'vnext-evidence-card'});
@@ -526,7 +529,7 @@ function latestAssistantText(){
   const fromThread=[...(t?.history||[])].reverse().find(m=>m.role==='assistant'&&String(m.text||'').trim());
   if(fromThread) return String(fromThread.text||'').trim();
   const nodes=[...document.querySelectorAll('#messages .message.assistant .text')];
-  return String(nodes.at(-1)?.textContent||'').trim();
+  return String(nodes.at(-1)?.dataset.vnextOriginalText||nodes.at(-1)?.textContent||'').trim();
 }
 
 function workingExportReport(text){

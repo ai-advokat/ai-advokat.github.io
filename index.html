@@ -1457,6 +1457,8 @@
 
 
 </style>
+  <link rel="stylesheet" href="/assets/ai-answer-format.css?v=r34-20261130">
+  <script src="/assets/ai-answer-format.js?v=r34-20261130"></script>
 </head>
 
 <body>
@@ -4530,7 +4532,9 @@
       frag.append(el("div",{class:"versionBox"},el("b",{text:T("Верзија на која се заснова одговорот","Version the answer relies on")}),dl));
     }
     if(data.legalStatusWarning) frag.append(el("div",{class:"notice",style:"margin:10px 0"},el("b",{text:T("Статус на правниот текст","Legal text status")}),data.legalStatusWarning));
-    frag.append(el("div",{class:"answerBody",text:data.answer || ""}));
+    const answerBody=el("div",{class:"answerBody",text:data.answer || ""});
+    window.AIAdvokatAnswerFormat?.render(answerBody,data.answer||"");
+    frag.append(answerBody);
 
     if(data.answerProvenance){
       const p=data.answerProvenance;
@@ -4909,7 +4913,7 @@
 <script src="/assets/frontend-runtime-guard.js?v=20261101-root-r1"></script>
 <script src="/assets/ai-advokat-response-time.js?v=20261117-r27-main"></script>
 <link rel="stylesheet" href="/assets/ai-advokat-response-time.css?v=20261117-main-contrast">
-<script src="/assets/ai-advokat-chat.js?v=20261109-root-r15-voice-r4-runtime&nav=20261110-r6&r18=root-voice-r4-fallback&proactive=r22"></script>
+<script src="/assets/ai-advokat-chat.js?v=20261109-root-r15-voice-r4-runtime&nav=20261110-r6&r18=root-voice-r4-fallback&proactive=r22&quality=r35"></script>
 
 </body>
 </html>

@@ -1,3 +1,4 @@
+import { PROCEDURAL_CONCEPT_COMPARISON_VERSION, PROCEDURAL_CONCEPT_SOURCE, isProceduralConceptComparisonRequest, formatProceduralConceptComparison, PRESUMPTION_OF_INNOCENCE_VERSION, PRESUMPTION_OF_INNOCENCE_SOURCES, isPresumptionOfInnocenceRequest, formatPresumptionOfInnocence } from "./procedural-concept-comparison.js";
 import { runVoiceTranscriptionAI } from "./voice-transcription-provider.js";
 import { handleLegalAlarm } from "./legal-alarm.js";
 import {
@@ -253,7 +254,8 @@ import {
   deterministicFormalDraftCapacityFallback,
   shouldUseDeterministicFormalDraftRecovery,
   finaliseFormalLegalDraft,
-  replaceUngroundedArticleReferences
+  replaceUngroundedArticleReferences,
+  assessSourceFreeConceptPrecision
 } from "./response-quality.js";
 import {caseDraftAct,checkCaseDraftAct} from "./case-draft-act.js";
 import { findZkpCommentaryByArticles, commentaryPromptBlock } from "./zkp-commentary.js";
@@ -7656,6 +7658,31 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
     });
   }
 
+  // Bounded source-grounded concept lane; no model use or quota consumption.
+  // All existing ingress, membership, privacy, history and attachment gates run first.
+  if(uiMode==="auto" && !explicitWebRequested && !languageDirective
+    && historyCheck.history.length===0 && guideIds.length===0
+    && guideDocumentCheck.attachments.length===0 && attachmentCheck.attachments.length===0
+    && (isProceduralConceptComparisonRequest(userQ) || isPresumptionOfInnocenceRequest(userQ))){
+    const presumption=isPresumptionOfInnocenceRequest(userQ);
+    return json(request,{
+      ok:true,
+      answer:presumption?formatPresumptionOfInnocence():formatProceduralConceptComparison(),
+      provider:"canonical_corpus_no_model",
+      model:null,
+      mode:"passive_corpus",
+      displayMode:presumption?"canonical_presumption_of_innocence":"canonical_procedural_concept_comparison",
+      sourceMode:"official_court_concept_explanation_no_model",
+      proceduralConceptVersion:presumption?PRESUMPTION_OF_INNOCENCE_VERSION:PROCEDURAL_CONCEPT_COMPARISON_VERSION,
+      webSearchUsed:false,
+      legalSources:[],caseLawSources:presumption?PRESUMPTION_OF_INNOCENCE_SOURCES.slice(0,2):[PROCEDURAL_CONCEPT_SOURCE],sources:presumption?[PRESUMPTION_OF_INNOCENCE_SOURCES[2]]:[],
+      performance:{providerCalls:0,languageRepairProviderCalls:0,serverLatencyMs:0,fastPromptUsed:true},
+      privacy:{providerCalled:false,quotaConsumed:false,publicChatProcessingStopped:false},
+      membership:botMembership ? {planCode:botMembership.planCode,status:botMembership.status} : {planCode:trainingOpen?"training":"free",trainingOpen},
+      humanGate:"Општо објаснување; применливиот закон, рокот и правниот лек се проверуваат за конкретниот предмет."
+    });
+  }
+
   // Deterministic temporal-validity gate for historical case-law questions.
   // A historical court position must never be promoted into current law by model inference.
   if(historicalCaseLawTemporalGateRequest(userQ)){
@@ -8331,6 +8358,30 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
     ? "LIOE-RT-"+lioeRunStartedAt.replace(/[-:.TZ]/g,"").slice(0,14)+"-"+crypto.randomUUID().slice(0,8)
     : null;
   const postflightRequiredForMission=legalPostflightRequired(plan);
+  // One shared last-mile screen for both generated chat-provider paths.
+  // No source expansion, no model retry, no disclosure of user text or raw claims.
+  const reviewSourceFreeConcept=(text,webSources=[])=>{
+    if(uiMode!=="auto" || explicitWebRequested || languageDirective
+      || historyCheck.history.length || guideIds.length
+      || guideDocumentCheck.attachments.length || attachmentCheck.attachments.length
+      || !canonicalContextGate.context.every(item=>item.contextRole==="governance_notice")
+      || (Array.isArray(webSources) && webSources.length)) return null;
+    return assessSourceFreeConceptPrecision(text,{userText:q});
+  };
+  const rejectSourceFreeConcept=async(review,{provider,model,providerCalls})=>{
+    await releaseMonthlyQuota(env,{subject,period});
+    return json(request,{
+      ok:false,error:review.error,
+      message:review.error==="source_free_concept_deadline_unverified"
+        ? "Одговорот содржи конкретен рок без потврден правен извор. Рокот не е прикажан. Проверете го применливиот закон, видот на постапката и датумот на доставување."
+        : "Одговорот содржи конкретна правна одредба без потврден извор. Не е прикажан како правно проверен одговор. Побарајте општо појаснување без конкретни членови или проверка во официјален извор.",
+      qualityReview:review,verificationState:"UNVERIFIED",governanceRunId:lioeRunId,
+      failureTrace:buildProviderFailureTrace({requestId:runtimeRequestId,cfRay,route:runtimeRoute,
+        stage:"source_free_concept_precision",provider,model,errorType:review.error,
+        retryable:false,providerCalls,missionProfile})
+    },503,{"X-AI-Advokat-Request-Id":runtimeRequestId});
+  };
+
   if(lioeEngaged && env.LIOE_RUNTIME_GOVERNANCE_ENABLED!=="true"){
     await releaseMonthlyQuota(env,{subject,period});
     return json(request,{ok:false,error:"lioe_runtime_governance_locked",message:"LIOE runtime governance is not enabled on the server."},503);
@@ -8675,6 +8726,12 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
       releasedFallbackText=degradedLanguageRelease.text;
     }
 
+    const fallbackConceptReview=freeResult.provider==="workers_ai_free"
+      ? reviewSourceFreeConcept(releasedFallbackText) : null;
+    if(fallbackConceptReview?.error) return rejectSourceFreeConcept(fallbackConceptReview,{
+      provider:"workers_ai_free",model:freeResult.model,providerCalls:freeResult.providerCalls
+    });
+
     releasedFallbackText=normaliseDetentionProceduralTerminology(releasedFallbackText,{userText:q});
     const fallbackDetentionTerminologyGate=assessDetentionProceduralTerminology(releasedFallbackText,{userText:q});
     if(!fallbackDetentionTerminologyGate.ok){
@@ -8817,6 +8874,7 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
     return json(request,{
       ok:true,
       answer:releasedFallbackText,
+      qualityReview:fallbackConceptReview,
       model:freeResult.model,
       provider:freeResult.provider||"workers_ai_free",
       // A successful source-free deterministic draft is NOT AI generation.
@@ -9823,6 +9881,12 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
   }
   governedFinalAnswer=governedFinalRelease.text;
 
+  const governedConceptReview=result.canonicalSourceFirst===true || result.provider==="deterministic_capacity_fallback"
+    ? null : reviewSourceFreeConcept(governedFinalAnswer,result.sources||[]);
+  if(governedConceptReview?.error) return rejectSourceFreeConcept(governedConceptReview,{
+    provider:result.provider||"openai",model:result.model,providerCalls:result.providerCalls
+  });
+
   const articleMatched=articleBundle.state==="matched";
   if(exactArticleAuthorityOnly && Array.isArray(result.sources) && result.sources.length){
     result={...result,sources:[]};
@@ -9919,6 +9983,7 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
   return json(request,{
     ok:true,
     answer:governedFinalAnswer,
+    qualityReview:governedConceptReview,
     provider:result.provider||"openai",
     providerFallback:null,
     providerRecovery,
@@ -12235,9 +12300,10 @@ async function handleConsolidatorImport(request,env){
     if(!item || item.format==="error" || typeof item.data!=="string" || !item.data.trim()){
       return json(request,{ok:false,error:"consolidator_document_conversion_failed",detail:String(item?.error||"empty conversion").slice(0,180)},502);
     }
+    if(String(item.data).length>180000) return json(request,{ok:false,error:"consolidator_converted_text_too_large",maxChars:180000,humanGateRequired:true},413);
     return json(request,{
       ok:true,
-      text:String(item.data).slice(0,180000),
+      text:String(item.data),
       provider:"workers_ai_markdown_conversion",
       transient:true,
       stored:false,

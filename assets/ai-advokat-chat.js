@@ -364,6 +364,7 @@
       content.append(chip);
     }else{
       content.textContent=m.text||"";
+      if(m.role==="assistant") window.AIAdvokatAnswerFormat?.render(content,m.text||"");
     }
     body.append(head,content);
     if(m.role==="assistant" && !isPreparing && Number.isFinite(m.responseElapsedMs)){
@@ -1160,7 +1161,7 @@
         updateAssistantPlaceholder(assistantIndex,{
           proactiveNextTurns,
           text:d.answer,
-          meta:responseRuntimeLabel(d)+" · "+(d.displayMode||d.mode||"auto")+" · session-private",
+          meta:responseRuntimeLabel(d)+" · "+(d.displayMode||d.mode||"auto")+" · session-private"+(d.qualityReview?.state==="INFORMATIONAL_UNVERIFIED"?" · Општо објаснување — правната точност не е потврдена":""),
           guides,
           sources:Array.isArray(d.sources)?d.sources:[],
           legalSources:Array.isArray(d.legalSources)?d.legalSources:[],
@@ -1178,7 +1179,9 @@
             label:format==="docx"?"Преземи Word (.docx)":format==="pdf"?"Преземи PDF":format==="json"?"Преземи JSON":"Преземи CSV",
             filename:"AI-Advokat-analysis."+format
           })),
-          sourceLabel:d.sourceMode==="canonical_family_law_divorce_no_model"
+          sourceLabel:d.qualityReview?.state==="INFORMATIONAL_UNVERIFIED"
+            ?"Општо објаснување без потврден правен извор. Проверени се само ограничени формални ризици; потребна е правна проверка."
+            :d.sourceMode==="canonical_family_law_divorce_no_model"
             ?"Закон за семејството · source-first deterministic draft · проверени одредби + Human Gate."
             :d.sourceMode==="canonical_property_law_odrzuvacka_no_model"
               ?"Закон за сопственост и други стварни права · одржувачка/usucapio · source-first deterministic · Human Gate."
@@ -2666,6 +2669,19 @@
     },320);
   }
 
+  function consumeConsolidatorHelp(){
+    const topics=Object.freeze({
+      "#consolidator-help":"Објасни како се консолидира основен закон со неговите измени и дополнувања. Разграничи работен пречистен текст од официјално објавен текст.",
+      "#consolidator-sources":"Како се проверуваат изворот, редакцијата, влегувањето во сила и временската применливост на законските измени?",
+      "#consolidator-review":"Објасни како се проверуваат дупликати на членови и неусогласени упатувања при консолидација, без тивко менување на правниот текст."
+    });
+    const topic=topics[location.hash];
+    if(typeof topic!=="string" || !topic || input.value.trim()) return;
+    input.value=topic;autoSize();
+    document.getElementById("ai-advokat-chat")?.scrollIntoView({block:"start"});
+    input.focus(); // User must explicitly send the question.
+  }
+
   fetch(CHAT_API_BASE+"/api/orchestrator",{headers:{"accept":"application/json"}})
     .then(async r=>{
       if(!r.ok) throw new Error("runtime_"+r.status);
@@ -2696,6 +2712,7 @@
     restoreProfessionalAccess().catch(()=>{});
     consumeHybridControlR3Handoff();
     consumeCaseLawRadarHandoff();
+    consumeConsolidatorHelp();
     window.AIAdvokatFrontendGuard?.markReady?.("main");
   }catch(error){
     window.AIAdvokatFrontendGuard?.report?.("main","boot",error);
