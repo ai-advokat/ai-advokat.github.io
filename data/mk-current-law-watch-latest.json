@@ -1,6 +1,6 @@
 {
   "version": "AI_ADVOCAT_MK_CURRENT_LAW_WATCH_R2",
-  "captured_at": "2026-12-01T03:00:03.227Z",
+  "captured_at": "2026-12-01T20:48:50.994Z",
   "poll_interval_minutes": 30,
   "governance": {
     "source_first": true,
@@ -38,7 +38,7 @@
       "ok": false,
       "status": 403,
       "content_type": "text/html; charset=UTF-8",
-      "page_sha256": "af9c67522fecc28523b3cc3aa90472ec6cd3e38b206b818d4428662c6865a6e0",
+      "page_sha256": "c5dbe28ca184d54f1f192f96844de79a475e12e99e419c0e418dcd42ecbb1a49",
       "normalized_sha256": "e048dde4a4dee1590f8d69a62da8c2452454f387014baf997dc49f6a725a713c",
       "anchor_count": 0
     },
@@ -52,8 +52,8 @@
       "ok": false,
       "status": 403,
       "content_type": "text/html; charset=UTF-8",
-      "page_sha256": "ece13a5a67d145ac22f1babbeb5c603e6cd7880197bbe362d8929d21792916e3",
-      "normalized_sha256": "29465dc45dacd3a385602a6d1b298e70cd9fa5129079f2de6e2714da3c20220a",
+      "page_sha256": "a9c031b6a92140d8514f7bfd751ed7510ebf98e030ca57eeeeb796234354016f",
+      "normalized_sha256": "61e5faacef4997ae100ad92a1d2e991690cef79d3554571a44298233a8a4c384",
       "anchor_count": 1
     },
     {
@@ -96,7 +96,7 @@
       "ok": true,
       "status": 200,
       "content_type": "text/html; charset=utf-8",
-      "page_sha256": "e28129ae039a8db96411395ba660f5ab76aa1b1181c32ae51f16d6e43a702616",
+      "page_sha256": "db8c57285d3a3a9a7fd3227ca1de0532da93201d17f67c0340368cae5000f46d",
       "normalized_sha256": "6ed2b9b3011c4f591d2232f30d7ae80fd58a0cd2e053bea0556e33ad677ecb6f",
       "anchor_count": 0
     },
@@ -110,7 +110,7 @@
       "ok": true,
       "status": 200,
       "content_type": "text/html; charset=utf-8",
-      "page_sha256": "b2a4a8f4e4255d03d8eb116b8df5f5ad569a3b4b05034285b503429b956c6aa8",
+      "page_sha256": "c518b11c9fa1c8e1c92ace7f4099bf584860482eb79ed0dce6a39f5810f35859",
       "normalized_sha256": "1dd7f482851a054840d905561931ffdc21dffca24a479db75f0bb616ad366959",
       "anchor_count": 0
     },
@@ -124,7 +124,7 @@
       "ok": true,
       "status": 200,
       "content_type": "text/html; charset=utf-8",
-      "page_sha256": "f1d9a8026fd27187f6089235777208596a4666e48b68dc7afbb0b55f351e542a",
+      "page_sha256": "ab5d32b9a6615adde3c8d2a1f9c55d52181381f0e40224f089b082abdf13edfd",
       "normalized_sha256": "1456c634773d583072a98cc74ab2feacf0d180629126886837ddc72a47ca2390",
       "anchor_count": 0
     },
@@ -138,7 +138,7 @@
       "ok": true,
       "status": 200,
       "content_type": "text/html; charset=utf-8",
-      "page_sha256": "e5fa2f804c8954171163be3a190b782f2a264d0440734d3245407c9eb07ce7b2",
+      "page_sha256": "49e5b368c4d021b279d5db29bb6f9db9b59083e7038d666b769ae95c275bee9c",
       "normalized_sha256": "290b416668a84ec827c799e5ff4e74c47a4421e567901f798d5eb2243377033d",
       "anchor_count": 0
     },
@@ -152,7 +152,7 @@
       "ok": true,
       "status": 200,
       "content_type": "text/html; charset=utf-8",
-      "page_sha256": "6d25154b5f09c64a66d2b8d50334e68e716d22c6965af9bf6f1625e21ac32068",
+      "page_sha256": "a36c7fa34edbb651e43f4e3e43e6f7430d2874161b53a25c9338ce8154059b02",
       "normalized_sha256": "2e2e4212f250cf5aa3f97c552172427304a7731b1e92ba486a510441ec95fb1d",
       "anchor_count": 0
     },
@@ -166,7 +166,7 @@
       "ok": true,
       "status": 200,
       "content_type": "text/html; charset=utf-8",
-      "page_sha256": "d254bd60a992308856ef694a50a60c40653c59dc111e363c6b040e3500b9dc5a",
+      "page_sha256": "f523154082b09428b8387ac6d127cb2fb5baa92a4e90e838e3e4d3406575425a",
       "normalized_sha256": "f05bf1e1f675a241c0cd35b4f2ddb2a4be5ae9afff264748d1106bbf454ca171",
       "anchor_count": 0
     },
@@ -180,7 +180,7 @@
       "ok": true,
       "status": 200,
       "content_type": "text/html; charset=utf-8",
-      "page_sha256": "80a7b1ae325de116bda25d2335f63e8037a96db325b9332d4382eac27b2cd254",
+      "page_sha256": "fb6224a8d2f34e4be782f6b921dff6c590a19789a79ce94f90a2e2cf948fe99b",
       "normalized_sha256": "3d8b7a0220a2e1266212dc9a06dca2aa878193835e9faf23d79a243422a2c89b",
       "anchor_count": 0
     },
@@ -194,9 +194,9 @@
       "ok": true,
       "status": 200,
       "content_type": "text/html; charset=UTF-8",
-      "page_sha256": "d18d133a0eb3c92227c88c87a0ff4c236bf62346fce78d3415efc5e30af45fc8",
-      "normalized_sha256": "a006880c7b352a0b9912061a3ffef1d22725d1d5bd1de3b72758762059fbf272",
-      "anchor_count": 39
+      "page_sha256": "cd969013d338172f0a7bc3246072b6a7715c13094d04749b1fcb8807f61565c7",
+      "normalized_sha256": "2c3754ff9d653557da1440bed66f12425e555dff48093fe625e6feda004d66f1",
+      "anchor_count": 43
     },
     {
       "source_id": "mk-dejure",
@@ -233,8 +233,8 @@
       "source_role": "secondary_corroboration_signal",
       "canonical_key": null,
       "instrument_title": null,
-      "label": "ОНЛАЈН ОБУКА НА ТЕМА: „Во примена новиот закон и подзаконските акти за канцелариско и архивско работење &#8211; обврски, постапки и практична примена“",
-      "url": "https://akademik.mk/emevents/%d0%be%d0%bd%d0%bb%d0%b0%d1%98%d0%bd-%d0%be%d0%b1%d1%83%d0%ba%d0%b0-%d0%bd%d0%b0-%d1%82%d0%b5%d0%bc%d0%b0-%d0%ba%d0%b0%d0%bd%d1%86%d0%b5%d0%bb%d0%b0%d1%80%d0%b8%d1%81%d0%ba%d0%be-%d0%b8/",
+      "label": "ОНЛАЈН ОБУКА НА ТЕМА: „Законот за заштита на личните податоци и неговите подзаконски акти – практична примена и улогата на офицерот за заштита на личните податоци“",
+      "url": "https://akademik.mk/emevents/%d0%be%d0%bd%d0%bb%d0%b0%d1%98%d0%bd-%d0%be%d0%b1%d1%83%d0%ba%d0%b0-%d0%bd%d0%b0-%d1%82%d0%b5%d0%bc%d0%b0-%d0%b7%d0%b0%d0%ba%d0%be%d0%bd%d0%be%d1%82-%d0%b7%d0%b0-%d0%b7%d0%b0%d1%88%d1%82/",
       "legal_stage": "SECONDARY_CHANGE_SIGNAL",
       "current_law_authority": false,
       "official_binding_required": true,
@@ -247,8 +247,8 @@
       "source_role": "secondary_corroboration_signal",
       "canonical_key": null,
       "instrument_title": null,
-      "label": "ОНЛАЈН ОБУКА НА ТЕМА: „Канцелариското и архивското работење низ призма на новиот Закон за архивски материјал и архивска дејност“",
-      "url": "https://akademik.mk/emevents/%d0%be%d0%bd%d0%bb%d0%b0%d1%98%d0%bd-%d0%be%d0%b1%d1%83%d0%ba%d0%b0-%d0%bd%d0%b0-%d1%82%d0%b5%d0%bc%d0%b0-%d0%ba%d0%b0%d0%bd%d1%86%d0%b5%d0%bb%d0%b0%d1%80%d0%b8%d1%81%d0%ba%d0%be%d1%82%d0%be-3/",
+      "label": "ОНЛАЈН ОБУКА НА ТЕМА: „Во примена новиот закон и подзаконските акти за канцелариско и архивско работење &#8211; обврски, постапки и практична примена“",
+      "url": "https://akademik.mk/emevents/%d0%be%d0%bd%d0%bb%d0%b0%d1%98%d0%bd-%d0%be%d0%b1%d1%83%d0%ba%d0%b0-%d0%bd%d0%b0-%d1%82%d0%b5%d0%bc%d0%b0-%d0%ba%d0%b0%d0%bd%d1%86%d0%b5%d0%bb%d0%b0%d1%80%d0%b8%d1%81%d0%ba%d0%be-%d0%b8/",
       "legal_stage": "SECONDARY_CHANGE_SIGNAL",
       "current_law_authority": false,
       "official_binding_required": true,
@@ -323,7 +323,7 @@
       "current_law_authority": true,
       "automatic_promotion_allowed": false,
       "human_gate_required": true,
-      "page_sha256": "b2a4a8f4e4255d03d8eb116b8df5f5ad569a3b4b05034285b503429b956c6aa8",
+      "page_sha256": "c518b11c9fa1c8e1c92ace7f4099bf584860482eb79ed0dce6a39f5810f35859",
       "normalized_sha256": "1dd7f482851a054840d905561931ffdc21dffca24a479db75f0bb616ad366959"
     },
     {
@@ -337,7 +337,7 @@
       "current_law_authority": true,
       "automatic_promotion_allowed": false,
       "human_gate_required": true,
-      "page_sha256": "f1d9a8026fd27187f6089235777208596a4666e48b68dc7afbb0b55f351e542a",
+      "page_sha256": "ab5d32b9a6615adde3c8d2a1f9c55d52181381f0e40224f089b082abdf13edfd",
       "normalized_sha256": "1456c634773d583072a98cc74ab2feacf0d180629126886837ddc72a47ca2390"
     },
     {
@@ -351,7 +351,7 @@
       "current_law_authority": true,
       "automatic_promotion_allowed": false,
       "human_gate_required": true,
-      "page_sha256": "80a7b1ae325de116bda25d2335f63e8037a96db325b9332d4382eac27b2cd254",
+      "page_sha256": "fb6224a8d2f34e4be782f6b921dff6c590a19789a79ce94f90a2e2cf948fe99b",
       "normalized_sha256": "3d8b7a0220a2e1266212dc9a06dca2aa878193835e9faf23d79a243422a2c89b"
     },
     {
@@ -365,7 +365,7 @@
       "current_law_authority": true,
       "automatic_promotion_allowed": false,
       "human_gate_required": true,
-      "page_sha256": "d254bd60a992308856ef694a50a60c40653c59dc111e363c6b040e3500b9dc5a",
+      "page_sha256": "f523154082b09428b8387ac6d127cb2fb5baa92a4e90e838e3e4d3406575425a",
       "normalized_sha256": "f05bf1e1f675a241c0cd35b4f2ddb2a4be5ae9afff264748d1106bbf454ca171"
     },
     {
@@ -379,7 +379,7 @@
       "current_law_authority": true,
       "automatic_promotion_allowed": false,
       "human_gate_required": true,
-      "page_sha256": "e28129ae039a8db96411395ba660f5ab76aa1b1181c32ae51f16d6e43a702616",
+      "page_sha256": "db8c57285d3a3a9a7fd3227ca1de0532da93201d17f67c0340368cae5000f46d",
       "normalized_sha256": "6ed2b9b3011c4f591d2232f30d7ae80fd58a0cd2e053bea0556e33ad677ecb6f"
     },
     {
@@ -393,7 +393,7 @@
       "current_law_authority": true,
       "automatic_promotion_allowed": false,
       "human_gate_required": true,
-      "page_sha256": "e5fa2f804c8954171163be3a190b782f2a264d0440734d3245407c9eb07ce7b2",
+      "page_sha256": "49e5b368c4d021b279d5db29bb6f9db9b59083e7038d666b769ae95c275bee9c",
       "normalized_sha256": "290b416668a84ec827c799e5ff4e74c47a4421e567901f798d5eb2243377033d"
     },
     {
@@ -407,7 +407,7 @@
       "current_law_authority": true,
       "automatic_promotion_allowed": false,
       "human_gate_required": true,
-      "page_sha256": "6d25154b5f09c64a66d2b8d50334e68e716d22c6965af9bf6f1625e21ac32068",
+      "page_sha256": "a36c7fa34edbb651e43f4e3e43e6f7430d2874161b53a25c9338ce8154059b02",
       "normalized_sha256": "2e2e4212f250cf5aa3f97c552172427304a7731b1e92ba486a510441ec95fb1d"
     }
   ],
@@ -422,27 +422,57 @@
     "secondary_signals": 7
   },
   "diff": {
-    "state": "SOURCE_CHURN_NO_LEGAL_CANDIDATE",
+    "state": "CHANGE_DETECTED",
     "changed_pages": [
       {
         "source_id": "mk-sobranie",
         "url": "https://www.sobranie.mk/zakon-za-sobranieto-na-rm.nspx",
         "instrument_key": null,
         "change": "CONTENT_FINGERPRINT_CHANGED",
-        "previous_normalized_sha256": "718dce0508da54e02f3cb7155567e150e6ab1cb16acea462645086eb0980f253",
-        "current_normalized_sha256": "29465dc45dacd3a385602a6d1b298e70cd9fa5129079f2de6e2714da3c20220a"
+        "previous_normalized_sha256": "29465dc45dacd3a385602a6d1b298e70cd9fa5129079f2de6e2714da3c20220a",
+        "current_normalized_sha256": "61e5faacef4997ae100ad92a1d2e991690cef79d3554571a44298233a8a4c384"
       },
       {
         "source_id": "mk-akademik",
         "url": "https://akademik.mk/",
         "instrument_key": null,
         "change": "CONTENT_FINGERPRINT_CHANGED",
-        "previous_normalized_sha256": "3ce02d541caf49ab3fb9ac9580c534435f2592f96c96c433f8bbe1dcb8760f23",
-        "current_normalized_sha256": "a006880c7b352a0b9912061a3ffef1d22725d1d5bd1de3b72758762059fbf272"
+        "previous_normalized_sha256": "a006880c7b352a0b9912061a3ffef1d22725d1d5bd1de3b72758762059fbf272",
+        "current_normalized_sha256": "2c3754ff9d653557da1440bed66f12425e555dff48093fe625e6feda004d66f1"
       }
     ],
-    "new_candidates": [],
-    "removed_candidates": [],
-    "requires_human_review": false
+    "new_candidates": [
+      {
+        "source_id": "mk-akademik",
+        "source_role": "secondary_corroboration_signal",
+        "canonical_key": null,
+        "instrument_title": null,
+        "label": "ОНЛАЈН ОБУКА НА ТЕМА: „Законот за заштита на личните податоци и неговите подзаконски акти – практична примена и улогата на офицерот за заштита на личните податоци“",
+        "url": "https://akademik.mk/emevents/%d0%be%d0%bd%d0%bb%d0%b0%d1%98%d0%bd-%d0%be%d0%b1%d1%83%d0%ba%d0%b0-%d0%bd%d0%b0-%d1%82%d0%b5%d0%bc%d0%b0-%d0%b7%d0%b0%d0%ba%d0%be%d0%bd%d0%be%d1%82-%d0%b7%d0%b0-%d0%b7%d0%b0%d1%88%d1%82/",
+        "legal_stage": "SECONDARY_CHANGE_SIGNAL",
+        "current_law_authority": false,
+        "official_binding_required": true,
+        "retrieval_allowed": false,
+        "automatic_promotion_allowed": false,
+        "human_gate_required": true
+      }
+    ],
+    "removed_candidates": [
+      {
+        "source_id": "mk-akademik",
+        "source_role": "secondary_corroboration_signal",
+        "canonical_key": null,
+        "instrument_title": null,
+        "label": "ОНЛАЈН ОБУКА НА ТЕМА: „Канцелариското и архивското работење низ призма на новиот Закон за архивски материјал и архивска дејност“",
+        "url": "https://akademik.mk/emevents/%d0%be%d0%bd%d0%bb%d0%b0%d1%98%d0%bd-%d0%be%d0%b1%d1%83%d0%ba%d0%b0-%d0%bd%d0%b0-%d1%82%d0%b5%d0%bc%d0%b0-%d0%ba%d0%b0%d0%bd%d1%86%d0%b5%d0%bb%d0%b0%d1%80%d0%b8%d1%81%d0%ba%d0%be%d1%82%d0%be-3/",
+        "legal_stage": "SECONDARY_CHANGE_SIGNAL",
+        "current_law_authority": false,
+        "official_binding_required": true,
+        "retrieval_allowed": false,
+        "automatic_promotion_allowed": false,
+        "human_gate_required": true
+      }
+    ],
+    "requires_human_review": true
   }
 }
