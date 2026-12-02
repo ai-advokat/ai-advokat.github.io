@@ -1,6 +1,6 @@
 {
   "version": "AI_ADVOCAT_MK_CURRENT_LAW_WATCH_R2",
-  "captured_at": "2026-12-01T20:48:50.994Z",
+  "captured_at": "2026-12-02T16:42:56.269Z",
   "poll_interval_minutes": 30,
   "governance": {
     "source_first": true,
@@ -38,7 +38,7 @@
       "ok": false,
       "status": 403,
       "content_type": "text/html; charset=UTF-8",
-      "page_sha256": "c5dbe28ca184d54f1f192f96844de79a475e12e99e419c0e418dcd42ecbb1a49",
+      "page_sha256": "acece366a9bb54fa3c8cd4717d678e63d7dc9dbc40eb6d092e8c0ac098e19823",
       "normalized_sha256": "e048dde4a4dee1590f8d69a62da8c2452454f387014baf997dc49f6a725a713c",
       "anchor_count": 0
     },
@@ -52,8 +52,8 @@
       "ok": false,
       "status": 403,
       "content_type": "text/html; charset=UTF-8",
-      "page_sha256": "a9c031b6a92140d8514f7bfd751ed7510ebf98e030ca57eeeeb796234354016f",
-      "normalized_sha256": "61e5faacef4997ae100ad92a1d2e991690cef79d3554571a44298233a8a4c384",
+      "page_sha256": "f46b026b3b50fa4b376139eac9f180abfcdfeab1ea6a65b098b8dc0d6d898002",
+      "normalized_sha256": "a3d14ab91a150bb42bee2e4954bd8b1e89ea67983df5304dc6ed193330a6e1ed",
       "anchor_count": 1
     },
     {
@@ -96,7 +96,7 @@
       "ok": true,
       "status": 200,
       "content_type": "text/html; charset=utf-8",
-      "page_sha256": "db8c57285d3a3a9a7fd3227ca1de0532da93201d17f67c0340368cae5000f46d",
+      "page_sha256": "b05fc5577458fc64e92f5712571e2357593e89f77d5685559d902db14e54aec4",
       "normalized_sha256": "6ed2b9b3011c4f591d2232f30d7ae80fd58a0cd2e053bea0556e33ad677ecb6f",
       "anchor_count": 0
     },
@@ -110,7 +110,7 @@
       "ok": true,
       "status": 200,
       "content_type": "text/html; charset=utf-8",
-      "page_sha256": "c518b11c9fa1c8e1c92ace7f4099bf584860482eb79ed0dce6a39f5810f35859",
+      "page_sha256": "e052c037749b931a511efd88174496d2cd6c4ee249aeeecab123630f3e70577d",
       "normalized_sha256": "1dd7f482851a054840d905561931ffdc21dffca24a479db75f0bb616ad366959",
       "anchor_count": 0
     },
@@ -124,7 +124,7 @@
       "ok": true,
       "status": 200,
       "content_type": "text/html; charset=utf-8",
-      "page_sha256": "ab5d32b9a6615adde3c8d2a1f9c55d52181381f0e40224f089b082abdf13edfd",
+      "page_sha256": "73807927737f4b520860b5ef9bd8d5d2ce58768c58077aab0f8e52f48beb3e4f",
       "normalized_sha256": "1456c634773d583072a98cc74ab2feacf0d180629126886837ddc72a47ca2390",
       "anchor_count": 0
     },
@@ -138,7 +138,7 @@
       "ok": true,
       "status": 200,
       "content_type": "text/html; charset=utf-8",
-      "page_sha256": "49e5b368c4d021b279d5db29bb6f9db9b59083e7038d666b769ae95c275bee9c",
+      "page_sha256": "7307aeb4cfc8fd03029effb80a983dbbc8e069b1e409f66f83945b9c0800fa91",
       "normalized_sha256": "290b416668a84ec827c799e5ff4e74c47a4421e567901f798d5eb2243377033d",
       "anchor_count": 0
     },
@@ -152,7 +152,7 @@
       "ok": true,
       "status": 200,
       "content_type": "text/html; charset=utf-8",
-      "page_sha256": "a36c7fa34edbb651e43f4e3e43e6f7430d2874161b53a25c9338ce8154059b02",
+      "page_sha256": "56348dc491495b5e045f15655643c7b87abd0cb1d3237ca2affc5ac3ceae32d3",
       "normalized_sha256": "2e2e4212f250cf5aa3f97c552172427304a7731b1e92ba486a510441ec95fb1d",
       "anchor_count": 0
     },
@@ -166,7 +166,7 @@
       "ok": true,
       "status": 200,
       "content_type": "text/html; charset=utf-8",
-      "page_sha256": "f523154082b09428b8387ac6d127cb2fb5baa92a4e90e838e3e4d3406575425a",
+      "page_sha256": "4e2c7b2c0158d7bb0764211bac314229161b0dad07546cad968d1e31fd8c671a",
       "normalized_sha256": "f05bf1e1f675a241c0cd35b4f2ddb2a4be5ae9afff264748d1106bbf454ca171",
       "anchor_count": 0
     },
@@ -180,7 +180,7 @@
       "ok": true,
       "status": 200,
       "content_type": "text/html; charset=utf-8",
-      "page_sha256": "fb6224a8d2f34e4be782f6b921dff6c590a19789a79ce94f90a2e2cf948fe99b",
+      "page_sha256": "97240ed21251a123ac371eda17a06fe6729ced1faaf87c440fb8f567d92e6bbc",
       "normalized_sha256": "3d8b7a0220a2e1266212dc9a06dca2aa878193835e9faf23d79a243422a2c89b",
       "anchor_count": 0
     },
@@ -194,7 +194,7 @@
       "ok": true,
       "status": 200,
       "content_type": "text/html; charset=UTF-8",
-      "page_sha256": "cd969013d338172f0a7bc3246072b6a7715c13094d04749b1fcb8807f61565c7",
+      "page_sha256": "352a2e5a1dabe4cf88409a6b6fbf25889c4e7c826650be2eb95747854a5511e8",
       "normalized_sha256": "2c3754ff9d653557da1440bed66f12425e555dff48093fe625e6feda004d66f1",
       "anchor_count": 43
     },
@@ -323,7 +323,7 @@
       "current_law_authority": true,
       "automatic_promotion_allowed": false,
       "human_gate_required": true,
-      "page_sha256": "c518b11c9fa1c8e1c92ace7f4099bf584860482eb79ed0dce6a39f5810f35859",
+      "page_sha256": "e052c037749b931a511efd88174496d2cd6c4ee249aeeecab123630f3e70577d",
       "normalized_sha256": "1dd7f482851a054840d905561931ffdc21dffca24a479db75f0bb616ad366959"
     },
     {
@@ -337,7 +337,7 @@
       "current_law_authority": true,
       "automatic_promotion_allowed": false,
       "human_gate_required": true,
-      "page_sha256": "ab5d32b9a6615adde3c8d2a1f9c55d52181381f0e40224f089b082abdf13edfd",
+      "page_sha256": "73807927737f4b520860b5ef9bd8d5d2ce58768c58077aab0f8e52f48beb3e4f",
       "normalized_sha256": "1456c634773d583072a98cc74ab2feacf0d180629126886837ddc72a47ca2390"
     },
     {
@@ -351,7 +351,7 @@
       "current_law_authority": true,
       "automatic_promotion_allowed": false,
       "human_gate_required": true,
-      "page_sha256": "fb6224a8d2f34e4be782f6b921dff6c590a19789a79ce94f90a2e2cf948fe99b",
+      "page_sha256": "97240ed21251a123ac371eda17a06fe6729ced1faaf87c440fb8f567d92e6bbc",
       "normalized_sha256": "3d8b7a0220a2e1266212dc9a06dca2aa878193835e9faf23d79a243422a2c89b"
     },
     {
@@ -365,7 +365,7 @@
       "current_law_authority": true,
       "automatic_promotion_allowed": false,
       "human_gate_required": true,
-      "page_sha256": "f523154082b09428b8387ac6d127cb2fb5baa92a4e90e838e3e4d3406575425a",
+      "page_sha256": "4e2c7b2c0158d7bb0764211bac314229161b0dad07546cad968d1e31fd8c671a",
       "normalized_sha256": "f05bf1e1f675a241c0cd35b4f2ddb2a4be5ae9afff264748d1106bbf454ca171"
     },
     {
@@ -379,7 +379,7 @@
       "current_law_authority": true,
       "automatic_promotion_allowed": false,
       "human_gate_required": true,
-      "page_sha256": "db8c57285d3a3a9a7fd3227ca1de0532da93201d17f67c0340368cae5000f46d",
+      "page_sha256": "b05fc5577458fc64e92f5712571e2357593e89f77d5685559d902db14e54aec4",
       "normalized_sha256": "6ed2b9b3011c4f591d2232f30d7ae80fd58a0cd2e053bea0556e33ad677ecb6f"
     },
     {
@@ -393,7 +393,7 @@
       "current_law_authority": true,
       "automatic_promotion_allowed": false,
       "human_gate_required": true,
-      "page_sha256": "49e5b368c4d021b279d5db29bb6f9db9b59083e7038d666b769ae95c275bee9c",
+      "page_sha256": "7307aeb4cfc8fd03029effb80a983dbbc8e069b1e409f66f83945b9c0800fa91",
       "normalized_sha256": "290b416668a84ec827c799e5ff4e74c47a4421e567901f798d5eb2243377033d"
     },
     {
@@ -407,7 +407,7 @@
       "current_law_authority": true,
       "automatic_promotion_allowed": false,
       "human_gate_required": true,
-      "page_sha256": "a36c7fa34edbb651e43f4e3e43e6f7430d2874161b53a25c9338ce8154059b02",
+      "page_sha256": "56348dc491495b5e045f15655643c7b87abd0cb1d3237ca2affc5ac3ceae32d3",
       "normalized_sha256": "2e2e4212f250cf5aa3f97c552172427304a7731b1e92ba486a510441ec95fb1d"
     }
   ],
@@ -422,57 +422,19 @@
     "secondary_signals": 7
   },
   "diff": {
-    "state": "CHANGE_DETECTED",
+    "state": "SOURCE_CHURN_NO_LEGAL_CANDIDATE",
     "changed_pages": [
       {
         "source_id": "mk-sobranie",
         "url": "https://www.sobranie.mk/zakon-za-sobranieto-na-rm.nspx",
         "instrument_key": null,
         "change": "CONTENT_FINGERPRINT_CHANGED",
-        "previous_normalized_sha256": "29465dc45dacd3a385602a6d1b298e70cd9fa5129079f2de6e2714da3c20220a",
-        "current_normalized_sha256": "61e5faacef4997ae100ad92a1d2e991690cef79d3554571a44298233a8a4c384"
-      },
-      {
-        "source_id": "mk-akademik",
-        "url": "https://akademik.mk/",
-        "instrument_key": null,
-        "change": "CONTENT_FINGERPRINT_CHANGED",
-        "previous_normalized_sha256": "a006880c7b352a0b9912061a3ffef1d22725d1d5bd1de3b72758762059fbf272",
-        "current_normalized_sha256": "2c3754ff9d653557da1440bed66f12425e555dff48093fe625e6feda004d66f1"
+        "previous_normalized_sha256": "61e5faacef4997ae100ad92a1d2e991690cef79d3554571a44298233a8a4c384",
+        "current_normalized_sha256": "a3d14ab91a150bb42bee2e4954bd8b1e89ea67983df5304dc6ed193330a6e1ed"
       }
     ],
-    "new_candidates": [
-      {
-        "source_id": "mk-akademik",
-        "source_role": "secondary_corroboration_signal",
-        "canonical_key": null,
-        "instrument_title": null,
-        "label": "ОНЛАЈН ОБУКА НА ТЕМА: „Законот за заштита на личните податоци и неговите подзаконски акти – практична примена и улогата на офицерот за заштита на личните податоци“",
-        "url": "https://akademik.mk/emevents/%d0%be%d0%bd%d0%bb%d0%b0%d1%98%d0%bd-%d0%be%d0%b1%d1%83%d0%ba%d0%b0-%d0%bd%d0%b0-%d1%82%d0%b5%d0%bc%d0%b0-%d0%b7%d0%b0%d0%ba%d0%be%d0%bd%d0%be%d1%82-%d0%b7%d0%b0-%d0%b7%d0%b0%d1%88%d1%82/",
-        "legal_stage": "SECONDARY_CHANGE_SIGNAL",
-        "current_law_authority": false,
-        "official_binding_required": true,
-        "retrieval_allowed": false,
-        "automatic_promotion_allowed": false,
-        "human_gate_required": true
-      }
-    ],
-    "removed_candidates": [
-      {
-        "source_id": "mk-akademik",
-        "source_role": "secondary_corroboration_signal",
-        "canonical_key": null,
-        "instrument_title": null,
-        "label": "ОНЛАЈН ОБУКА НА ТЕМА: „Канцелариското и архивското работење низ призма на новиот Закон за архивски материјал и архивска дејност“",
-        "url": "https://akademik.mk/emevents/%d0%be%d0%bd%d0%bb%d0%b0%d1%98%d0%bd-%d0%be%d0%b1%d1%83%d0%ba%d0%b0-%d0%bd%d0%b0-%d1%82%d0%b5%d0%bc%d0%b0-%d0%ba%d0%b0%d0%bd%d1%86%d0%b5%d0%bb%d0%b0%d1%80%d0%b8%d1%81%d0%ba%d0%be%d1%82%d0%be-3/",
-        "legal_stage": "SECONDARY_CHANGE_SIGNAL",
-        "current_law_authority": false,
-        "official_binding_required": true,
-        "retrieval_allowed": false,
-        "automatic_promotion_allowed": false,
-        "human_gate_required": true
-      }
-    ],
-    "requires_human_review": true
+    "new_candidates": [],
+    "removed_candidates": [],
+    "requires_human_review": false
   }
 }
