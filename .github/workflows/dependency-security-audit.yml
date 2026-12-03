@@ -24,5 +24,21 @@ jobs:
       - name: Install dependencies without scripts
         run: npm install --ignore-scripts --no-fund
 
+      - name: Verify regenerated review lockfile and pinned dependency
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/review/r35-v3-20261201'
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm ls ws --all
+          node --input-type=module -e 'import {createRequire} from "node:module"; const r=createRequire(import.meta.url); const fromMiniflare=createRequire(r.resolve("miniflare")); if (fromMiniflare("ws/package.json").version!=="8.23.1") process.exit(1);'
+
       - name: Fail on high or critical vulnerabilities
         run: npm audit --audit-level=high
+
+      - name: Export audited review lockfile
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/review/r35-v3-20261201'
+        uses: actions/upload-artifact@v4
+        with:
+          name: r35-v3-audited-package-lock
+          path: package-lock.json
+          if-no-files-found: error
+          retention-days: 3
