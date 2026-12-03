@@ -34,6 +34,37 @@ jobs:
       - name: Fail on high or critical vulnerabilities
         run: npm audit --audit-level=high
 
+      - name: Verify private staging profile and targeted regressions
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/review/r35-v3-20261201'
+        run: |
+          git diff --exit-code -- package.json package-lock.json
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          const config=JSON.parse(fs.readFileSync('wrangler.uat-browser-review.jsonc','utf8'));
+          assert.deepEqual(config, {
+            name:'ai-advokat-staging', main:'./scripts/private-uat-browser-review.mjs',
+            compatibility_date:'2026-09-26', workers_dev:false, preview_urls:false,
+            vars:{UAT_BROWSER_MODE:'HOLD'},
+            assets:{directory:'./',binding:'ASSETS',run_worker_first:true}
+          });
+          console.log('Private staging configuration: HOLD; no database, AI, scheduled or preview bindings');
+          JS
+          npm run verify
+          node --no-warnings --test test/private-uat-browser-review.test.mjs test/connected-vessels-cloudflare.test.mjs test/connected-vessels-runtime.test.mjs test/connected-vessels.test.mjs test/r32-procedural-concept-comparison.test.mjs test/r33-legal-concept-quality.test.mjs test/r34-consolidator-import.test.mjs test/r35-cross-provider-quality.test.mjs
+
+      - name: Compile private staging Worker without upload or deployment
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/review/r35-v3-20261201'
+        env:
+          WRANGLER_SEND_METRICS: 'false'
+          CLOUDFLARE_API_TOKEN: ''
+          CLOUDFLARE_API_KEY: ''
+          CF_API_TOKEN: ''
+          OPENAI_API_KEY: ''
+        run: |
+          ./node_modules/.bin/wrangler versions upload --config wrangler.uat-browser-review.jsonc --dry-run --outdir "$RUNNER_TEMP/private-uat-bundle"
+          git diff --exit-code -- package.json package-lock.json wrangler.uat-browser-review.jsonc
+
       - name: Export audited review lockfile
         if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/review/r35-v3-20261201'
         uses: actions/upload-artifact@v4
