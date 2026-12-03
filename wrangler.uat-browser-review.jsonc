@@ -1,0 +1,9 @@
+{
+  "name": "ai-advokat-staging",
+  "main": "./scripts/private-uat-browser-review.mjs",
+  "compatibility_date": "2026-09-26",
+  "workers_dev": false,
+  "preview_urls": false,
+  "vars": {"UAT_BROWSER_MODE": "HOLD"},
+  "assets": {"directory": "./", "binding": "ASSETS", "run_worker_first": true}
+}
