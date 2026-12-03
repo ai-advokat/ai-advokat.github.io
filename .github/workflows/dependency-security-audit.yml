@@ -4,6 +4,9 @@ on:
   pull_request:
     branches: ["main"]
   workflow_dispatch:
+  push:
+    branches: ['review/r35-v3-20261201']
+    paths: ['.github/workflows/dependency-security-audit.yml']
   schedule:
     - cron: "17 4 * * *"
 
@@ -16,6 +19,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-node@v4
         with:
@@ -25,7 +30,7 @@ jobs:
         run: npm install --ignore-scripts --no-fund
 
       - name: Verify regenerated review lockfile and pinned dependency
-        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/review/r35-v3-20261201'
+        if: (github.event_name == 'workflow_dispatch' || github.event_name == 'push') && github.ref == 'refs/heads/review/r35-v3-20261201'
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
           npm ls ws --all
@@ -35,7 +40,7 @@ jobs:
         run: npm audit --audit-level=high
 
       - name: Verify private staging profile and targeted regressions
-        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/review/r35-v3-20261201'
+        if: (github.event_name == 'workflow_dispatch' || github.event_name == 'push') && github.ref == 'refs/heads/review/r35-v3-20261201'
         run: |
           git diff --exit-code -- package.json package-lock.json
           node --input-type=module <<'JS'
@@ -54,7 +59,7 @@ jobs:
           node --no-warnings --test test/private-uat-browser-review.test.mjs test/connected-vessels-cloudflare.test.mjs test/connected-vessels-runtime.test.mjs test/connected-vessels.test.mjs test/r32-procedural-concept-comparison.test.mjs test/r33-legal-concept-quality.test.mjs test/r34-consolidator-import.test.mjs test/r35-cross-provider-quality.test.mjs
 
       - name: Compile private staging Worker without upload or deployment
-        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/review/r35-v3-20261201'
+        if: (github.event_name == 'workflow_dispatch' || github.event_name == 'push') && github.ref == 'refs/heads/review/r35-v3-20261201'
         env:
           WRANGLER_SEND_METRICS: 'false'
           CLOUDFLARE_API_TOKEN: ''
@@ -66,7 +71,7 @@ jobs:
           git diff --exit-code -- package.json package-lock.json wrangler.uat-browser-review.jsonc
 
       - name: Export audited review lockfile
-        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/review/r35-v3-20261201'
+        if: (github.event_name == 'workflow_dispatch' || github.event_name == 'push') && github.ref == 'refs/heads/review/r35-v3-20261201'
         uses: actions/upload-artifact@v4
         with:
           name: r35-v3-audited-package-lock
