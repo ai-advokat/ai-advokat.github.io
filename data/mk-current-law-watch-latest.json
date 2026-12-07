@@ -1,6 +1,6 @@
 {
   "version": "AI_ADVOCAT_MK_CURRENT_LAW_WATCH_R2",
-  "captured_at": "2026-12-07T07:49:35.923Z",
+  "captured_at": "2026-12-07T21:42:07.514Z",
   "poll_interval_minutes": 30,
   "governance": {
     "source_first": true,
@@ -38,7 +38,7 @@
       "ok": false,
       "status": 403,
       "content_type": "text/html; charset=UTF-8",
-      "page_sha256": "04d226b81a4c1f754a7eaf4dc47f0df3b0f98637b0c107977212224ace2d2ba8",
+      "page_sha256": "4c713ad87c7df0c1db3f4a488d11d0777691c923bba7621fce587f6fe0104651",
       "normalized_sha256": "e048dde4a4dee1590f8d69a62da8c2452454f387014baf997dc49f6a725a713c",
       "anchor_count": 0
     },
@@ -52,8 +52,8 @@
       "ok": false,
       "status": 403,
       "content_type": "text/html; charset=UTF-8",
-      "page_sha256": "e7cd1b73c5c8565922799ce5bd02d8ec543ebd3c549817f9138afb2955e0cac8",
-      "normalized_sha256": "d963226fb570f94af34825ccd8ce9d2491cb8ed34e48332d180adf4d6962f275",
+      "page_sha256": "3f841e2559057b6b6c824d109e57f99f418a3781d01afc6e19ee2c39aa1d0c52",
+      "normalized_sha256": "67589e10bf4d8180b5f25c3b16b98b46a9b77c53a8aebb90c872a78710dbb06f",
       "anchor_count": 1
     },
     {
@@ -96,7 +96,7 @@
       "ok": true,
       "status": 200,
       "content_type": "text/html; charset=utf-8",
-      "page_sha256": "79dac6b51e30bbc31e3e5f33c7916f9152bb05e5e5dffe90e168f9d255909bad",
+      "page_sha256": "f22b561b4a757e5166edfdd4921a0bcd86005fb5054163c7f9a1afbec1c54c22",
       "normalized_sha256": "6ed2b9b3011c4f591d2232f30d7ae80fd58a0cd2e053bea0556e33ad677ecb6f",
       "anchor_count": 0
     },
@@ -110,7 +110,7 @@
       "ok": true,
       "status": 200,
       "content_type": "text/html; charset=utf-8",
-      "page_sha256": "7523a58943ce516261c7246c95915523942171c43eda6a80e031f20e7bd8c363",
+      "page_sha256": "49aad28d1601f2a978a491129390be26d696217077cfd4c1a9da260f303295ba",
       "normalized_sha256": "1dd7f482851a054840d905561931ffdc21dffca24a479db75f0bb616ad366959",
       "anchor_count": 0
     },
@@ -124,7 +124,7 @@
       "ok": true,
       "status": 200,
       "content_type": "text/html; charset=utf-8",
-      "page_sha256": "e16ffcfa347f6bad4b56560838e95eaba2c1b6f1416bcb9a7a96930d6a020437",
+      "page_sha256": "8d471d9330a9effbc0b20bb09d8999f3e6a32e68cdbd809c8158afbd67f8a573",
       "normalized_sha256": "1456c634773d583072a98cc74ab2feacf0d180629126886837ddc72a47ca2390",
       "anchor_count": 0
     },
@@ -138,7 +138,7 @@
       "ok": true,
       "status": 200,
       "content_type": "text/html; charset=utf-8",
-      "page_sha256": "1fdffef0c33a21457d2719d41bf44ebd65b20169bf526b2a4d197ce073f338e6",
+      "page_sha256": "916c349841520b92d9980c77baaaee050299672346ba41c1d38b585ffd60a9d5",
       "normalized_sha256": "290b416668a84ec827c799e5ff4e74c47a4421e567901f798d5eb2243377033d",
       "anchor_count": 0
     },
@@ -152,7 +152,7 @@
       "ok": true,
       "status": 200,
       "content_type": "text/html; charset=utf-8",
-      "page_sha256": "283a24ddb1c5cf63753be34268cf7ccc14018d6c8c2fa501a3fd61d66a28f4ab",
+      "page_sha256": "2a8dc8d393db3da498e80f3f1456ef7508dbab4656a0b51eccf9fb949d562ff0",
       "normalized_sha256": "2e2e4212f250cf5aa3f97c552172427304a7731b1e92ba486a510441ec95fb1d",
       "anchor_count": 0
     },
@@ -166,7 +166,7 @@
       "ok": true,
       "status": 200,
       "content_type": "text/html; charset=utf-8",
-      "page_sha256": "45c1e5f072944656f9b46b811613477e2c5b29a3359213dfa05a55cbe4cef8da",
+      "page_sha256": "22dfe09a03ac5b90c2204d2e88339712bff281e304da93de700b4a8cf85cecc7",
       "normalized_sha256": "f05bf1e1f675a241c0cd35b4f2ddb2a4be5ae9afff264748d1106bbf454ca171",
       "anchor_count": 0
     },
@@ -180,7 +180,7 @@
       "ok": true,
       "status": 200,
       "content_type": "text/html; charset=utf-8",
-      "page_sha256": "f6ef7e97ace42825906c8114d51fd1f7a7d8c0b52bbce551d58af29c78be5b3d",
+      "page_sha256": "28e622736a66835b25962c0690290d145fb8d75f2e02dc65aeea7c38d3f637f3",
       "normalized_sha256": "3d8b7a0220a2e1266212dc9a06dca2aa878193835e9faf23d79a243422a2c89b",
       "anchor_count": 0
     },
@@ -194,7 +194,7 @@
       "ok": true,
       "status": 200,
       "content_type": "text/html; charset=UTF-8",
-      "page_sha256": "15d35c8091f64f932f2799efc567f2b0d6e96cb5a0c9427cc8628dedd309fd49",
+      "page_sha256": "445a8adf48f3d9210704924da3b5314b91f1b3270913660255be303f6687f286",
       "normalized_sha256": "2c3754ff9d653557da1440bed66f12425e555dff48093fe625e6feda004d66f1",
       "anchor_count": 43
     },
@@ -323,7 +323,7 @@
       "current_law_authority": true,
       "automatic_promotion_allowed": false,
       "human_gate_required": true,
-      "page_sha256": "7523a58943ce516261c7246c95915523942171c43eda6a80e031f20e7bd8c363",
+      "page_sha256": "49aad28d1601f2a978a491129390be26d696217077cfd4c1a9da260f303295ba",
       "normalized_sha256": "1dd7f482851a054840d905561931ffdc21dffca24a479db75f0bb616ad366959"
     },
     {
@@ -337,7 +337,7 @@
       "current_law_authority": true,
       "automatic_promotion_allowed": false,
       "human_gate_required": true,
-      "page_sha256": "e16ffcfa347f6bad4b56560838e95eaba2c1b6f1416bcb9a7a96930d6a020437",
+      "page_sha256": "8d471d9330a9effbc0b20bb09d8999f3e6a32e68cdbd809c8158afbd67f8a573",
       "normalized_sha256": "1456c634773d583072a98cc74ab2feacf0d180629126886837ddc72a47ca2390"
     },
     {
@@ -351,7 +351,7 @@
       "current_law_authority": true,
       "automatic_promotion_allowed": false,
       "human_gate_required": true,
-      "page_sha256": "f6ef7e97ace42825906c8114d51fd1f7a7d8c0b52bbce551d58af29c78be5b3d",
+      "page_sha256": "28e622736a66835b25962c0690290d145fb8d75f2e02dc65aeea7c38d3f637f3",
       "normalized_sha256": "3d8b7a0220a2e1266212dc9a06dca2aa878193835e9faf23d79a243422a2c89b"
     },
     {
@@ -365,7 +365,7 @@
       "current_law_authority": true,
       "automatic_promotion_allowed": false,
       "human_gate_required": true,
-      "page_sha256": "45c1e5f072944656f9b46b811613477e2c5b29a3359213dfa05a55cbe4cef8da",
+      "page_sha256": "22dfe09a03ac5b90c2204d2e88339712bff281e304da93de700b4a8cf85cecc7",
       "normalized_sha256": "f05bf1e1f675a241c0cd35b4f2ddb2a4be5ae9afff264748d1106bbf454ca171"
     },
     {
@@ -379,7 +379,7 @@
       "current_law_authority": true,
       "automatic_promotion_allowed": false,
       "human_gate_required": true,
-      "page_sha256": "79dac6b51e30bbc31e3e5f33c7916f9152bb05e5e5dffe90e168f9d255909bad",
+      "page_sha256": "f22b561b4a757e5166edfdd4921a0bcd86005fb5054163c7f9a1afbec1c54c22",
       "normalized_sha256": "6ed2b9b3011c4f591d2232f30d7ae80fd58a0cd2e053bea0556e33ad677ecb6f"
     },
     {
@@ -393,7 +393,7 @@
       "current_law_authority": true,
       "automatic_promotion_allowed": false,
       "human_gate_required": true,
-      "page_sha256": "1fdffef0c33a21457d2719d41bf44ebd65b20169bf526b2a4d197ce073f338e6",
+      "page_sha256": "916c349841520b92d9980c77baaaee050299672346ba41c1d38b585ffd60a9d5",
       "normalized_sha256": "290b416668a84ec827c799e5ff4e74c47a4421e567901f798d5eb2243377033d"
     },
     {
@@ -407,7 +407,7 @@
       "current_law_authority": true,
       "automatic_promotion_allowed": false,
       "human_gate_required": true,
-      "page_sha256": "283a24ddb1c5cf63753be34268cf7ccc14018d6c8c2fa501a3fd61d66a28f4ab",
+      "page_sha256": "2a8dc8d393db3da498e80f3f1456ef7508dbab4656a0b51eccf9fb949d562ff0",
       "normalized_sha256": "2e2e4212f250cf5aa3f97c552172427304a7731b1e92ba486a510441ec95fb1d"
     }
   ],
@@ -430,7 +430,7 @@
         "instrument_key": null,
         "change": "CONTENT_FINGERPRINT_CHANGED",
         "previous_normalized_sha256": "0c25b660c985cb8dcd10109ba5b6f55ad8f7229e9be6d5992f16d904c9a9176a",
-        "current_normalized_sha256": "d963226fb570f94af34825ccd8ce9d2491cb8ed34e48332d180adf4d6962f275"
+        "current_normalized_sha256": "67589e10bf4d8180b5f25c3b16b98b46a9b77c53a8aebb90c872a78710dbb06f"
       }
     ],
     "new_candidates": [],
