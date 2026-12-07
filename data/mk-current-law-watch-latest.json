@@ -1,6 +1,6 @@
 {
   "version": "AI_ADVOCAT_MK_CURRENT_LAW_WATCH_R2",
-  "captured_at": "2026-12-07T00:04:12.326Z",
+  "captured_at": "2026-12-07T07:49:35.923Z",
   "poll_interval_minutes": 30,
   "governance": {
     "source_first": true,
@@ -38,7 +38,7 @@
       "ok": false,
       "status": 403,
       "content_type": "text/html; charset=UTF-8",
-      "page_sha256": "6a6d81df3ef4807c81f98aad8045da47cc3303534266e143c085117cc7f75331",
+      "page_sha256": "04d226b81a4c1f754a7eaf4dc47f0df3b0f98637b0c107977212224ace2d2ba8",
       "normalized_sha256": "e048dde4a4dee1590f8d69a62da8c2452454f387014baf997dc49f6a725a713c",
       "anchor_count": 0
     },
@@ -52,8 +52,8 @@
       "ok": false,
       "status": 403,
       "content_type": "text/html; charset=UTF-8",
-      "page_sha256": "89f67a3e5788e5ab57ff74ca5d4499a5fc0fcbce6521fb1f2563d6e43dc76969",
-      "normalized_sha256": "0c25b660c985cb8dcd10109ba5b6f55ad8f7229e9be6d5992f16d904c9a9176a",
+      "page_sha256": "e7cd1b73c5c8565922799ce5bd02d8ec543ebd3c549817f9138afb2955e0cac8",
+      "normalized_sha256": "d963226fb570f94af34825ccd8ce9d2491cb8ed34e48332d180adf4d6962f275",
       "anchor_count": 1
     },
     {
@@ -96,7 +96,7 @@
       "ok": true,
       "status": 200,
       "content_type": "text/html; charset=utf-8",
-      "page_sha256": "d4e3d9a4a9c8686287f2a41fbebc7f5a422ab2b803c407c59b0827eb7c0ce486",
+      "page_sha256": "79dac6b51e30bbc31e3e5f33c7916f9152bb05e5e5dffe90e168f9d255909bad",
       "normalized_sha256": "6ed2b9b3011c4f591d2232f30d7ae80fd58a0cd2e053bea0556e33ad677ecb6f",
       "anchor_count": 0
     },
@@ -110,7 +110,7 @@
       "ok": true,
       "status": 200,
       "content_type": "text/html; charset=utf-8",
-      "page_sha256": "d1d8d95af3725072dc08f673841dc26728e10a314a1d70ce9db9ad9dd4d47a81",
+      "page_sha256": "7523a58943ce516261c7246c95915523942171c43eda6a80e031f20e7bd8c363",
       "normalized_sha256": "1dd7f482851a054840d905561931ffdc21dffca24a479db75f0bb616ad366959",
       "anchor_count": 0
     },
@@ -124,7 +124,7 @@
       "ok": true,
       "status": 200,
       "content_type": "text/html; charset=utf-8",
-      "page_sha256": "127a61aa045038187e97bc8f85ce4f1ae0c2b5336136b6a430097cd7a6371ca2",
+      "page_sha256": "e16ffcfa347f6bad4b56560838e95eaba2c1b6f1416bcb9a7a96930d6a020437",
       "normalized_sha256": "1456c634773d583072a98cc74ab2feacf0d180629126886837ddc72a47ca2390",
       "anchor_count": 0
     },
@@ -138,7 +138,7 @@
       "ok": true,
       "status": 200,
       "content_type": "text/html; charset=utf-8",
-      "page_sha256": "e05a4a690316a428fc75de1ae182b5e6f5c863cf4e0a0a46d91e9afc2be0f290",
+      "page_sha256": "1fdffef0c33a21457d2719d41bf44ebd65b20169bf526b2a4d197ce073f338e6",
       "normalized_sha256": "290b416668a84ec827c799e5ff4e74c47a4421e567901f798d5eb2243377033d",
       "anchor_count": 0
     },
@@ -152,7 +152,7 @@
       "ok": true,
       "status": 200,
       "content_type": "text/html; charset=utf-8",
-      "page_sha256": "4cab3364ad3ee6be89784dc494497ca673b392789d64593db5f95ba6e0d85746",
+      "page_sha256": "283a24ddb1c5cf63753be34268cf7ccc14018d6c8c2fa501a3fd61d66a28f4ab",
       "normalized_sha256": "2e2e4212f250cf5aa3f97c552172427304a7731b1e92ba486a510441ec95fb1d",
       "anchor_count": 0
     },
@@ -166,7 +166,7 @@
       "ok": true,
       "status": 200,
       "content_type": "text/html; charset=utf-8",
-      "page_sha256": "fb5a530e839f3b74ff375be5901551b71b16d602afebe34bdc572eca9bcbffd8",
+      "page_sha256": "45c1e5f072944656f9b46b811613477e2c5b29a3359213dfa05a55cbe4cef8da",
       "normalized_sha256": "f05bf1e1f675a241c0cd35b4f2ddb2a4be5ae9afff264748d1106bbf454ca171",
       "anchor_count": 0
     },
@@ -180,7 +180,7 @@
       "ok": true,
       "status": 200,
       "content_type": "text/html; charset=utf-8",
-      "page_sha256": "a199a9630c63e38022341d8096f77367f55c3edea70e25b5af7d4f7ccee30a68",
+      "page_sha256": "f6ef7e97ace42825906c8114d51fd1f7a7d8c0b52bbce551d58af29c78be5b3d",
       "normalized_sha256": "3d8b7a0220a2e1266212dc9a06dca2aa878193835e9faf23d79a243422a2c89b",
       "anchor_count": 0
     },
@@ -194,7 +194,7 @@
       "ok": true,
       "status": 200,
       "content_type": "text/html; charset=UTF-8",
-      "page_sha256": "504e21b2362146418d96216b38591d3c9b3f09b9f75a44e2dcf262af357ee212",
+      "page_sha256": "15d35c8091f64f932f2799efc567f2b0d6e96cb5a0c9427cc8628dedd309fd49",
       "normalized_sha256": "2c3754ff9d653557da1440bed66f12425e555dff48093fe625e6feda004d66f1",
       "anchor_count": 43
     },
@@ -323,7 +323,7 @@
       "current_law_authority": true,
       "automatic_promotion_allowed": false,
       "human_gate_required": true,
-      "page_sha256": "d1d8d95af3725072dc08f673841dc26728e10a314a1d70ce9db9ad9dd4d47a81",
+      "page_sha256": "7523a58943ce516261c7246c95915523942171c43eda6a80e031f20e7bd8c363",
       "normalized_sha256": "1dd7f482851a054840d905561931ffdc21dffca24a479db75f0bb616ad366959"
     },
     {
@@ -337,7 +337,7 @@
       "current_law_authority": true,
       "automatic_promotion_allowed": false,
       "human_gate_required": true,
-      "page_sha256": "127a61aa045038187e97bc8f85ce4f1ae0c2b5336136b6a430097cd7a6371ca2",
+      "page_sha256": "e16ffcfa347f6bad4b56560838e95eaba2c1b6f1416bcb9a7a96930d6a020437",
       "normalized_sha256": "1456c634773d583072a98cc74ab2feacf0d180629126886837ddc72a47ca2390"
     },
     {
@@ -351,7 +351,7 @@
       "current_law_authority": true,
       "automatic_promotion_allowed": false,
       "human_gate_required": true,
-      "page_sha256": "a199a9630c63e38022341d8096f77367f55c3edea70e25b5af7d4f7ccee30a68",
+      "page_sha256": "f6ef7e97ace42825906c8114d51fd1f7a7d8c0b52bbce551d58af29c78be5b3d",
       "normalized_sha256": "3d8b7a0220a2e1266212dc9a06dca2aa878193835e9faf23d79a243422a2c89b"
     },
     {
@@ -365,7 +365,7 @@
       "current_law_authority": true,
       "automatic_promotion_allowed": false,
       "human_gate_required": true,
-      "page_sha256": "fb5a530e839f3b74ff375be5901551b71b16d602afebe34bdc572eca9bcbffd8",
+      "page_sha256": "45c1e5f072944656f9b46b811613477e2c5b29a3359213dfa05a55cbe4cef8da",
       "normalized_sha256": "f05bf1e1f675a241c0cd35b4f2ddb2a4be5ae9afff264748d1106bbf454ca171"
     },
     {
@@ -379,7 +379,7 @@
       "current_law_authority": true,
       "automatic_promotion_allowed": false,
       "human_gate_required": true,
-      "page_sha256": "d4e3d9a4a9c8686287f2a41fbebc7f5a422ab2b803c407c59b0827eb7c0ce486",
+      "page_sha256": "79dac6b51e30bbc31e3e5f33c7916f9152bb05e5e5dffe90e168f9d255909bad",
       "normalized_sha256": "6ed2b9b3011c4f591d2232f30d7ae80fd58a0cd2e053bea0556e33ad677ecb6f"
     },
     {
@@ -393,7 +393,7 @@
       "current_law_authority": true,
       "automatic_promotion_allowed": false,
       "human_gate_required": true,
-      "page_sha256": "e05a4a690316a428fc75de1ae182b5e6f5c863cf4e0a0a46d91e9afc2be0f290",
+      "page_sha256": "1fdffef0c33a21457d2719d41bf44ebd65b20169bf526b2a4d197ce073f338e6",
       "normalized_sha256": "290b416668a84ec827c799e5ff4e74c47a4421e567901f798d5eb2243377033d"
     },
     {
@@ -407,7 +407,7 @@
       "current_law_authority": true,
       "automatic_promotion_allowed": false,
       "human_gate_required": true,
-      "page_sha256": "4cab3364ad3ee6be89784dc494497ca673b392789d64593db5f95ba6e0d85746",
+      "page_sha256": "283a24ddb1c5cf63753be34268cf7ccc14018d6c8c2fa501a3fd61d66a28f4ab",
       "normalized_sha256": "2e2e4212f250cf5aa3f97c552172427304a7731b1e92ba486a510441ec95fb1d"
     }
   ],
@@ -429,8 +429,8 @@
         "url": "https://www.sobranie.mk/zakon-za-sobranieto-na-rm.nspx",
         "instrument_key": null,
         "change": "CONTENT_FINGERPRINT_CHANGED",
-        "previous_normalized_sha256": "0b46f16061a391587c5a536b230e4c62e9440d31331f718e174f6c66ca0cf8cb",
-        "current_normalized_sha256": "0c25b660c985cb8dcd10109ba5b6f55ad8f7229e9be6d5992f16d904c9a9176a"
+        "previous_normalized_sha256": "0c25b660c985cb8dcd10109ba5b6f55ad8f7229e9be6d5992f16d904c9a9176a",
+        "current_normalized_sha256": "d963226fb570f94af34825ccd8ce9d2491cb8ed34e48332d180adf4d6962f275"
       }
     ],
     "new_candidates": [],
