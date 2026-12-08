@@ -37,6 +37,22 @@ export function publicSearchPath({q,type="all",jurisdiction="all",status="all"}=
  if(jurisdiction!=="all")params.set("jurisdiction",jurisdiction);
  return "/api/search?"+params.toString();
 }
+export function articleSearchPath({instrument,query,date}={}){
+ const q=String(query??"").trim();
+ if(typeof instrument!=="string"||!KEY.test(instrument)||q.length<2||q.length>200||
+ typeof date!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(date))throw Error("invalid_article_search");
+ const d=new Date(date+"T00:00:00Z");
+ if(!Number.isFinite(d.getTime())||d.toISOString().slice(0,10)!==date)throw Error("invalid_date");
+ return "/api/articles?"+new URLSearchParams({instrument,q,date,limit:"10",offset:"0"}).toString();
+}
+export function articleMatches(body,expectedInstrument){
+ if(body?.ok!==true||body.mode!=="public_article_corpus"||body.instrument?.canonicalKey!==expectedInstrument||!Array.isArray(body.articles))throw Error("article_search_unavailable");
+ return body.articles.slice(0,10).filter(x=>x&&typeof x.text==="string").map(x=>({
+  number:bounded(String(x.articleNumber??""),40),heading:bounded(x.heading,240),
+  text:x.text.slice(0,20000),truncated:x.text.length>20000,publicStatus:bounded(x.publicStatus,60),humanReviewStatus:bounded(x.humanReviewStatus,60),
+  sourceUrl:bounded(x.sourceUrl,2000),sourceSha256:bounded(x.sourceSha256,64),validFrom:bounded(x.validFrom,40),validTo:bounded(x.validTo,40)
+ }));
+}
 export function safePublicHref(value,origin){
  try{
   if(typeof value!=="string"||!value||value.length>2000||/[\u0000-\u001f\u007f\\]/u.test(value)||value.startsWith("//"))return null;
@@ -147,6 +163,39 @@ function mount(root){
  }catch{if(seq===searchSeq)searchStatus.textContent="Пребарувањето не е достапно или внесот е невалиден. Нема кеширани правни одговори."}
  finally{clearTimeout(timeout)}
  });
+
+ const artHeading=el("h4","Пребарување на членови во една верзија на избран закон");
+ const artSelect=select([["","Прво вчитајте го јавниот каталог"]]),artQuery=input("search"),artDate=input("date");
+ artQuery.maxLength=200;artQuery.placeholder="Правен поим во член";artDate.required=true;artQuery.required=true;artSelect.required=true;
+ const artForm=el("form");artForm.className="r02-fields";
+ const artSubmit=el("button","Пребарај членови");artSubmit.type="submit";artSubmit.className="r02-btn";artSubmit.disabled=true;
+ const artStatus=statusNode(),artResults=el("div");artResults.className="r02-list";
+ artForm.append(label("Инструмент",artSelect),label("Поим",artQuery),label("Референтен датум",artDate),artSubmit);
+ search.append(artHeading,el("p","Вчитајте го каталогот, изберете конкретен закон и датум. API ја разрешува верзијата; при нејасност пребарувањето запира."),button("Вчитај јавни инструменти",()=>{if(!offline&&!refresh.disabled)refresh.click()}),artForm,artStatus,artResults);
+ let artSeq=0,artController=null;
+ artForm.addEventListener("submit",async e=>{
+  e.preventDefault();if(offline||!cat.some(x=>x.key===artSelect.value))return;
+  const seq=++artSeq;artController?.abort();const ctl=new AbortController();artController=ctl;const timeout=setTimeout(()=>ctl.abort(),15000);
+  artResults.replaceChildren();artStatus.textContent="Се проверува верзијата…";
+  try{
+   const instrument=artSelect.value,date=artDate.value;
+   const path=articleSearchPath({instrument,query:artQuery.value,date});
+   const r=await fetch(apiBase+path,{headers:{accept:"application/json"},cache:"no-store",credentials:"omit",signal:ctl.signal,referrerPolicy:"no-referrer"});
+   if(!r.ok)throw Error("http");const body=await r.json(),rows=articleMatches(body,instrument);
+   if(seq!==artSeq)return;
+   artStatus.textContent=rows.length+" резултати · референтен датум "+date+" · прикажани статуси од API, не автоматска правна потврда.";
+   for(const x of rows){
+    const c=el("article"),pre=el("p",x.text);pre.className="r02-verbatim";
+    c.append(el("strong","член "+x.number+" "+x.heading),el("p",[x.publicStatus,x.humanReviewStatus,x.validFrom,x.validTo].filter(Boolean).join(" · ")),pre);
+    if(x.truncated)c.append(el("p","Прикажани се првите 20.000 знаци; проверете го целосниот текст."));
+    if(x.sourceSha256)c.append(el("small","SHA-256 од изворот: "+x.sourceSha256));
+    const href=safePublicHref(x.sourceUrl,location.origin);if(href)c.append(link(href,"Отвори извор"));
+    c.append(link("/hybrid-legal-intelligence.html?module=time&instrument="+encodeURIComponent(instrument)+"&article="+encodeURIComponent(x.number),"Временска машина (повторно внесете го датумот)"));
+    artResults.append(c);
+   }
+  }catch{if(seq===artSeq)artStatus.textContent="Верзијата или членот не се еднозначно достапни. Проверете ги официјалните извори; нема кеширан правен одговор."}
+  finally{clearTimeout(timeout)}
+ });
  const tools=section("arkana-tools","02 · Работни алатки и опфат");
  const f=input("search");f.placeholder="Филтрирај алатки";tools.append(label("Алатки",f));
  const cards=el("div");cards.className="r02-list";tools.append(cards);
@@ -167,7 +216,7 @@ function mount(root){
  const watch=section("arkana-watch","04 · Правен радар — рачно следење на јавен каталог");
  const watchStatus=statusNode(),catalog=el("div");catalog.className="r02-list";
  const catQ=input("search");catQ.placeholder="Филтрирај јавни инструменти";
- drawCatalog=()=>{catalog.replaceChildren();for(const row of cat.filter(x=>clean(x.title+" "+x.shortTitle+" "+x.key).includes(clean(catQ.value))).slice(0,80)){const c=el("article");c.append(el("strong",row.title),el("p",row.key+" · "+(row.status||"непознат статус")+" · членови: "+(row.articles??"непознато")+" · верзии: "+(row.versions??"непознато")),button(refs.includes("instrument/"+row.key)?"Отстрани од следење":"Зачувај и следи",()=>flip("instrument/"+row.key)));catalog.append(c)}};
+ drawCatalog=()=>{const wanted=artSelect.value;artSelect.replaceChildren();const blank=el("option","Изберете закон");blank.value="";artSelect.append(blank);for(const row of cat){const option=el("option",row.title);option.value=row.key;artSelect.append(option)}if(cat.some(x=>x.key===wanted))artSelect.value=wanted;artSubmit.disabled=offline||!cat.length;catalog.replaceChildren();for(const row of cat.filter(x=>clean(x.title+" "+x.shortTitle+" "+x.key).includes(clean(catQ.value))).slice(0,80)){const c=el("article");c.append(el("strong",row.title),el("p",row.key+" · "+(row.status||"непознат статус")+" · членови: "+(row.articles??"непознато")+" · верзии: "+(row.versions??"непознато")),button(refs.includes("instrument/"+row.key)?"Отстрани од следење":"Зачувај и следи",()=>flip("instrument/"+row.key)));catalog.append(c)}};
  const refresh=button("Освежи јавен каталог",async()=>{refresh.disabled=true;watchStatus.textContent="Се проверуваат јавни метаподатоци…";const ctl=new AbortController(),timeout=setTimeout(()=>ctl.abort(),15000);try{
  const r=await fetch(apiBase+"/api/hybrid/instruments",{headers:{accept:"application/json"},cache:"no-store",credentials:"omit",signal:ctl.signal,referrerPolicy:"no-referrer"});if(!r.ok)throw Error("http");
  const next=instrumentCatalog(await r.json());const changes=previous?compareWatched(previous,next,refs):[];
