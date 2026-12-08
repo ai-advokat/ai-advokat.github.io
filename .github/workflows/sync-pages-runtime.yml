@@ -127,14 +127,14 @@ jobs:
           grep -q './src/horizon-scanning-engine.js' legal-command-center.html
           grep -q './src/legal-command-center.js' legal-command-center.html
           grep -q 'Current-Law Watch' consolidator/index.html
-          grep -q 'Hybrid Legal Intelligence R2' hybrid-legal-intelligence.html
+          grep -q 'Hybrid Legal System R2' hybrid-legal-intelligence.html
           grep -q 'AI_ADVOCAT_HYBRID_CONTROL_R3' hybrid-legal-intelligence.html
           grep -q '/api/hybrid/instruments' hybrid-legal-intelligence.html
           grep -q '/api/hybrid/consolidations' hybrid-legal-intelligence.html
           grep -q 'Open Data Legal Evidence' hybrid-legal-intelligence.html
           grep -q 'Official e‑Service Navigator' hybrid-legal-intelligence.html
           grep -q 'eID + Human Handoff' hybrid-legal-intelligence.html
-          grep -q 'Водилка · Како функционира Hybrid Legal Intelligence' hybrid-legal-intelligence.html
+          grep -q 'Водилка · Како функционира Hybrid Legal System' hybrid-legal-intelligence.html
           grep -q 'Batch Review · до 100 документи' professional-tools.html
           grep -q 'buildReviewTable' assets/professional-tools.js
           grep -q 'XLS · XLSX' casepilot-workspace.html

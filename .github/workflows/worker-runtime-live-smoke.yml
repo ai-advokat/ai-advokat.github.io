@@ -105,12 +105,12 @@ jobs:
           grep -q 'Hybrid 10 · целосен source-first workflow' /tmp/worker-bot.html
           grep -q 'Gold Review Gate v2.1 · corpus-control + Human Gate' /tmp/worker-bot.html
           grep -q 'ECHR Crosswalk · F0-FAST-27 · research HOLD' /tmp/worker-bot.html
-          grep -q 'Hybrid Legal Intelligence R2' /tmp/worker-hybrid.html
+          grep -q 'Hybrid Legal System R2' /tmp/worker-hybrid.html
           grep -q 'Lawyer View' /tmp/worker-hybrid.html
           grep -q 'Open Data Legal Evidence' /tmp/worker-hybrid.html
           grep -q 'Official e‑Service Navigator' /tmp/worker-hybrid.html
           grep -q 'eID + Human Handoff' /tmp/worker-hybrid.html
-          grep -q 'Водилка · Како функционира Hybrid Legal Intelligence' /tmp/worker-hybrid.html
+          grep -q 'Водилка · Како функционира Hybrid Legal System' /tmp/worker-hybrid.html
           grep -q 'Public Legal Data & e‑Services' /tmp/worker-public-legal.html
           grep -q 'Водилка · Како се користи Public Legal Data & e‑Services' /tmp/worker-public-legal.html
           grep -q 'Gold Set Review Gate v2.1' /tmp/worker-gold-gate.html
@@ -168,7 +168,7 @@ jobs:
           console.log("WORKER HEALTH + ORCHESTRATOR: PASS");
           NODE
 
-      - name: Verify Hybrid Legal Intelligence R2 live APIs
+      - name: Verify Hybrid Legal System R2 live APIs
         shell: bash
         run: |
           set -euo pipefail

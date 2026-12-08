@@ -2,13 +2,13 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 
-test("Hybrid Legal Intelligence is explicitly visible in both AI Advokat shells",()=>{
+test("Hybrid Legal System is explicitly visible in both AI Advokat shells",()=>{
   const bot=fs.readFileSync("bot/index.html","utf8");
   const root=fs.readFileSync("index.html","utf8");
   assert.match(bot,/href="\/hybrid-legal-intelligence\.html"/);
-  assert.match(bot,/⌘ Hybrid Legal Intelligence/);
+  assert.match(bot,/⌘ Hybrid Legal System/);
   assert.match(root,/href="\/hybrid-legal-intelligence\.html"/);
-  assert.match(root,/⌘ Hybrid Legal Intelligence/);
+  assert.match(root,/⌘ Hybrid Legal System/);
 });
 
 test("bot shell uses a fresh vNext cache key for Hybrid R2 Lawyer View visibility",()=>{
@@ -47,8 +47,8 @@ test("all ten Hybrid modules are directly visible from both public AI Advokat sh
     assert.equal(root.includes(link),true,"root missing "+link);
     assert.equal(bot.includes(link),true,"bot missing "+link);
   }
-  assert.match(root,/НОВО · Hybrid Legal Intelligence · 10 функции/);
-  assert.match(bot,/НОВО · Hybrid Legal Intelligence · 10 функции/);
+  assert.match(root,/НОВО · Hybrid Legal System · 10 функции/);
+  assert.match(bot,/НОВО · Hybrid Legal System · 10 функции/);
 });
 
 test("Hybrid and Public Legal tools are visible in both top headers",()=>{

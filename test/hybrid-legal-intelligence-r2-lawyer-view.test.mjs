@@ -9,7 +9,7 @@ const workerSmoke=fs.readFileSync(".github/workflows/worker-runtime-live-smoke.y
 const rootSmoke=fs.readFileSync(".github/workflows/root-reliability-live-smoke.yml","utf8");
 
 test("Hybrid Lawyer View exposes ten governed legal workflow modules",()=>{
-  assert.match(page,/Hybrid Legal Intelligence R2/);
+  assert.match(page,/Hybrid Legal System R2/);
   assert.match(page,/Lawyer View/);
   for(const label of [
     "Article Time Machine",
@@ -76,7 +76,7 @@ test("Hybrid calendar supports optional selected-instrument filtering",()=>{
 test("Pages sync publishes and verifies the Hybrid R2 workbench",()=>{
   assert.match(pagesSync,/\n\s+hybrid-legal-intelligence\.html\n/);
   assert.match(pagesSync,/test -f hybrid-legal-intelligence\.html/);
-  assert.match(pagesSync,/grep -q 'Hybrid Legal Intelligence R2' hybrid-legal-intelligence\.html/);
+  assert.match(pagesSync,/grep -q 'Hybrid Legal System R2' hybrid-legal-intelligence\.html/);
   for(const artifact of [
     "index.html","case-law-curation.html","consolidator/index.html","hybrid-legal-intelligence.html",
     "professional-tools.html","public-legal-data-services.html","gold-set-review-gate.html","echr-crosswalk.html","bot/index.html"
@@ -88,7 +88,7 @@ test("Worker and root release smokes verify Hybrid R2 live",()=>{
   assert.match(workerSmoke,/worker-hybrid\.html/);
   assert.match(workerSmoke,/HYBRID R2 WORKBENCH \+ ECHR CROSSWALK \+ DISCOVERY APIS: PASS/);
   assert.match(rootSmoke,/pages-hybrid\.html/);
-  assert.match(rootSmoke,/grep -q 'Hybrid Legal Intelligence R2' \/tmp\/pages-hybrid\.html/);
+  assert.match(rootSmoke,/grep -q 'Hybrid Legal System R2' \/tmp\/pages-hybrid\.html/);
   assert.match(rootSmoke,/grep -q 'Lawyer View' \/tmp\/pages-hybrid\.html/);
 });
 
@@ -112,7 +112,7 @@ test("Hybrid integrates official public legal evidence and e-service APIs",()=>{
 
 test("Hybrid Lawyer View embeds a ten-step operating guide",()=>{
   assert.match(page,/id="guide"/);
-  assert.match(page,/Водилка · Како функционира Hybrid Legal Intelligence/);
+  assert.match(page,/Водилка · Како функционира Hybrid Legal System/);
   assert.match(page,/Препорачан workflow/);
   assert.match(page,/Official source/);
   assert.match(page,/Reviewed authority/);

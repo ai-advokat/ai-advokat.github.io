@@ -137,7 +137,7 @@ function mount(root){
  const save=()=>{try{if(persist)localStorage.setItem(STORE_KEY,JSON.stringify({consent:true,refs}));else localStorage.removeItem(STORE_KEY);return true}catch{return false}};
  let drawLibrary=()=>{},drawTools=()=>{},drawCatalog=()=>{};
  const flip=id=>{refs=toggleReference(refs,id);if(!save())storeStatus.textContent="Локалното зачувување не е достапно.";drawLibrary();drawTools();drawCatalog()};
- root.append(el("h2","ARKANA · Hybrid Workspace R02"),el("p","Работна верзија · јавни референци и навигација. Не внесувајте доверливи податоци или лични податоци во јавното пребарување. Ниту еден резултат не добива правна тежина со зачувување."));
+ root.append(el("h2","ARKANA · Hybrid Legal System R02"),el("p","Работна верзија · јавни референци и навигација. Не внесувајте доверливи податоци или лични податоци во јавното пребарување. Ниту еден резултат не добива правна тежина со зачувување. Системот е правно-технолошка алатка, без разузнавачка, надзорна или полициско-истражна функција."));
  const search=section("arkana-search","01 · Единствено пребарување");
  const q=input("search");q.maxLength=120;q.placeholder="Закон, тема или правен поим";
  const t=select([["all","Сите видови"],["law","Закони"],["source","Извори"],["case","Судска практика"],["paper","Литература"],["guide","Водичи"]]);

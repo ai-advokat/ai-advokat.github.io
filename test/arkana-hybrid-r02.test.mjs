@@ -73,3 +73,13 @@ test("article retrieval retains verbatim text and provenance without promoting r
  const rows=articleMatches(body,"mk:zkp");assert.equal(rows[0].text,original);assert.equal(rows[0].publicStatus,"pending");assert.equal(rows[0].sourceSha256,"a".repeat(64));
  assert.throws(()=>articleMatches(body,"mk:zi"));assert.throws(()=>articleMatches({ok:false},"mk:zkp"));
 });
+
+test("AHLS public branding and legal-purpose boundary are explicit; legacy route remains stable",()=>{
+ const page=fs.readFileSync("hybrid-legal-intelligence.html","utf8");
+ const workspace=fs.readFileSync("assets/arkana-hybrid-r02.mjs","utf8");
+ assert.match(page,/Hybrid Legal System R2/);
+ assert.doesNotMatch(page,/Hybrid Legal Intelligence/);
+ assert.match(workspace,/ARKANA · Hybrid Legal System R02/);
+ assert.match(workspace,/без разузнавачка, надзорна или полициско-истражна функција/);
+ assert.match(workspace,/\/api\/search/);
+});

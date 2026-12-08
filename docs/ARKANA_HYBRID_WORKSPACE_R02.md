@@ -1,5 +1,7 @@
-# ARKANA Hybrid Legal Intelligence R02 — review candidate
+# ARKANA Hybrid Legal System R02 — review candidate
 Date: 2026-12-08 · owner mandate: implement useful competitive lessons on the existing AI Advokat hybrid, without copying a competitor's corpus, UI, code or protected materials.
+
+Public product name: ARKANA Hybrid Legal System (AHLS) — АРКАНА, Хибриден правен систем. Existing internal API paths, action IDs, migration and version identifiers remain unchanged for compatibility. The system provides legal research and work-product support, not intelligence-service, surveillance or law-enforcement investigative functions.
 
 ## Scope, user and evidence
 Citizens and legal professionals need fast discovery of public materials and tools, selected references, explicit jurisdiction/date and reproducible navigation. The existing Hybrid 10, Command Center, Secure Case Workspace, Academy, legal evidence gates and public APIs are reused; their runtime status is not asserted by a link. Benchmark input: user-supplied Paragraf Lex Play listing (stated update 17 September 2026) and preceding public-product comparison. No proprietary content or credentials imported. Base main 91a5251b62e32d50351773c6960e97c9d4b6bdbb includes verified #740 dependency fix. R01 professional language PR #742 (5/5 workflow success reported before R02 build) remains separate; no live language quality claim.
@@ -11,7 +13,7 @@ Citizens and legal professionals need fast discovery of public materials and too
 4. Legal Time Machine — REUSE: existing module and article-result handoff.
 5. Smart Consolidator — REUSE: existing diff; no automatic legal-status promotion or new consolidation algorithm.
 6. Legal Radar — NEW: user-triggered public catalogue refresh and same-session watched metadata comparison. Not evidence of amendment/repeal and no automatic notifications.
-7. Offline Legal Intelligence — PARTIAL: static reference UI in existing offline fallback, after service worker install, no current-law/AI caching and no local inference. Full signed, rights-cleared corpus and model benchmark remain blocked.
+7. Offline Legal System — PARTIAL: static reference UI in existing offline fallback, after service worker install, no current-law/AI caching and no local inference. Full signed, rights-cleared corpus and model benchmark remain blocked.
 8. Legal Sync — PARTIAL: manual import/export of identifier-only JSON with verified SHA-256; hash is not a signature, source authentication, freshness or sync service. Imported references remain unverified; no external transfer.
 9. Legal Document Studio — REUSE: existing professional tools; no new drafting model or private access.
 10. Legal Agent Marketplace — PARTIAL: navigable existing agent registry and authority boundaries, not paid marketplace, no third-party execution or new permissions.

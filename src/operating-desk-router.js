@@ -39,7 +39,7 @@ const TASKS=Object.freeze({
   }),
   legal_research:Object.freeze({
     id:"legal_research",label:"Правно истражување",group:"истражување",
-    primary:Object.freeze({id:"hybrid",label:"Hybrid Legal Intelligence",href:"/hybrid-legal-intelligence.html"}),
+    primary:Object.freeze({id:"hybrid",label:"Hybrid Legal System",href:"/hybrid-legal-intelligence.html"}),
     workflow:"legal_research_memo",
     objective:"Истражи го правното прашање source-first, рангирај authority, провери jurisdiction/version/effective date и подготви memo со поддржани и неподдржани тврдења.",
     inputs:Object.freeze(["правно прашање","релевантни факти без непотребни идентификатори"]),
@@ -75,7 +75,7 @@ const TASKS=Object.freeze({
   }),
   employment_review:Object.freeze({
     id:"employment_review",label:"Работен однос / employment matter",group:"предмет",
-    primary:Object.freeze({id:"hybrid",label:"Hybrid Legal Intelligence",href:"/hybrid-legal-intelligence.html"}),
+    primary:Object.freeze({id:"hybrid",label:"Hybrid Legal System",href:"/hybrid-legal-intelligence.html"}),
     workflow:"employment_review",
     objective:"Изгради фактичка временска линија, провери релевантни извори, рокови и ризици и подготви review-ready employment matter note.",
     inputs:Object.freeze(["факти и документи","работно-правно прашање"]),
@@ -84,7 +84,7 @@ const TASKS=Object.freeze({
   }),
   compliance_review:Object.freeze({
     id:"compliance_review",label:"Compliance / усогласеност",group:"усогласеност",
-    primary:Object.freeze({id:"hybrid",label:"Hybrid Legal Intelligence",href:"/hybrid-legal-intelligence.html"}),
+    primary:Object.freeze({id:"hybrid",label:"Hybrid Legal System",href:"/hybrid-legal-intelligence.html"}),
     workflow:"compliance_review",
     objective:"Дефинирај scope, провери важечки извори, мапирај контроли и празнини и подготви review-ready compliance note без тврдење за сертификација.",
     inputs:Object.freeze(["scope","релевантни политики/контроли"]),
