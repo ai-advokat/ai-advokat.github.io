@@ -1,11 +1,13 @@
-const CACHE_NAME = "ai-advokat-shell-v8";
+const CACHE_NAME = "ai-advokat-shell-v9";
 const OFFLINE_URL = "/offline.html";
 const STATIC_ASSETS = [
   OFFLINE_URL,
   "/manifest.webmanifest",
   "/assets/app-icon.svg",
   "/assets/app-icon-maskable.svg",
-  "/assets/ai-advokat-hero-brand.webp"
+  "/assets/ai-advokat-hero-brand.webp",
+  "/assets/arkana-hybrid-r02.mjs",
+  "/assets/arkana-hybrid-r02.css"
 ];
 
 self.addEventListener("install", event => {
