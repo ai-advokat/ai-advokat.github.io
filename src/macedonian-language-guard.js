@@ -2,6 +2,8 @@
 // Normative basis: "Правопис на македонскиот јазик", second edition, Skopje, 2017.
 // This module encodes a concise operational guard; it does not reproduce the publication.
 
+import { MK_LEGAL_STYLE_SYSTEM_RULES, reviewGeneratedLegalStyle } from "./mk-legal-style.js";
+
 export const MACEDONIAN_LANGUAGE_STANDARD_VERSION="MK_ORTHOGRAPHY_2017_RUNTIME_V15_PROFESSIONAL_LEGAL_STYLE";
 
 export const MACEDONIAN_ORTHOGRAPHY_2017_SOURCE=Object.freeze({
@@ -66,7 +68,8 @@ export const MACEDONIAN_2017_SYSTEM_RULES=[
   "A Macedonian-facing answer that is predominantly Bulgarian, Serbian or Russian is invalid even if it uses Cyrillic. Cyrillic alone is never evidence that the language requirement was satisfied.",
   "For a North Macedonian legal matter, never substitute Bulgarian, Serbian, Russian or another foreign law unless the user explicitly asks for that jurisdiction and the supplied governed sources support it.",
   "If the controlling North Macedonian law is not established by the supplied governed sources, say that verification is required instead of importing a neighbouring jurisdiction.",
-  "Before returning the answer, silently self-check spelling, grammar, syntax, morphology and legal terminology against standard literary Macedonian and rewrite only unambiguous Serbian, Bulgarian or Russian contamination into Macedonian. Never reject or rewrite valid Macedonian words merely because the same spelling exists in another Slavic language. In AI Advokat professional output, residual detected neighbouring-language contamination or malformed Macedonian generation is release-blocking after one bounded repair attempt. Do not mention this self-check to the user."
+  "Before returning the answer, silently self-check spelling, grammar, syntax, morphology and legal terminology against standard literary Macedonian and rewrite only unambiguous Serbian, Bulgarian or Russian contamination into Macedonian. Never reject or rewrite valid Macedonian words merely because the same spelling exists in another Slavic language. In AI Advokat professional output, residual detected neighbouring-language contamination or malformed Macedonian generation is release-blocking after one bounded repair attempt. Do not mention this self-check to the user.",
+  MK_LEGAL_STYLE_SYSTEM_RULES
 ].join("\n");
 
 const FOREIGN_CYRILLIC_RE=/[ЂђЋћЪъЫыЭэЁёЮюЯяЙйЬьЩщ]/gu;
@@ -240,6 +243,7 @@ export function assessMacedonianOutput(text,{userText=""}={}){
     contextualContamination:contextualContamination.slice(0,12),
     generatedOnlyContamination:generatedOnlyContamination.slice(0,12),
     structuralAnomalies,
+    legalStyle:reviewGeneratedLegalStyle(String(text||"")),
     standardVersion:MACEDONIAN_LANGUAGE_STANDARD_VERSION
   };
 }
