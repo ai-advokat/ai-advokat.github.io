@@ -60,3 +60,16 @@ test("workbench and offline shell wire the actual module, and API stays uncached
  const offline=fs.readFileSync("offline.html","utf8");assert.match(offline,/data-r02-offline="true"/);
  const workflow=fs.readFileSync(".github/workflows/sync-pages-runtime.yml","utf8");assert.match(workflow,/assets\/arkana-hybrid-r02\.mjs/);
 });
+
+import {articleSearchPath,articleMatches} from "../assets/arkana-hybrid-r02.mjs";
+test("article search requires explicit instrument and real reference date",()=>{
+ const url=new URL(articleSearchPath({instrument:"mk:zkp",query:"доказ",date:"2026-12-08"}),"https://example.org");
+ assert.equal(url.pathname,"/api/articles");assert.equal(url.searchParams.get("instrument"),"mk:zkp");assert.equal(url.searchParams.get("date"),"2026-12-08");
+ assert.throws(()=>articleSearchPath({instrument:"mk:zkp",query:"доказ",date:"2026-02-30"}));assert.throws(()=>articleSearchPath({instrument:"",query:"доказ",date:"2026-12-08"}));
+});
+test("article retrieval retains verbatim text and provenance without promoting review status",()=>{
+ const original="Изворен текст – член 1.\n  Непроменет цитат.";
+ const body={ok:true,mode:"public_article_corpus",instrument:{canonicalKey:"mk:zkp"},articles:[{articleNumber:"1",text:original,publicStatus:"pending",humanReviewStatus:"pending",sourceSha256:"a".repeat(64)}]};
+ const rows=articleMatches(body,"mk:zkp");assert.equal(rows[0].text,original);assert.equal(rows[0].publicStatus,"pending");assert.equal(rows[0].sourceSha256,"a".repeat(64));
+ assert.throws(()=>articleMatches(body,"mk:zi"));assert.throws(()=>articleMatches({ok:false},"mk:zkp"));
+});
