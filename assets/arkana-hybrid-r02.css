@@ -13,3 +13,5 @@
 [data-arkana-r02] a{color:#12496f;text-decoration:underline;margin-right:12px}
 [data-arkana-r02] small{display:block;color:#475764}
 [data-arkana-r02] [role=status]{min-height:1.5em;color:#364552}
+
+.r02-verbatim{white-space:pre-wrap;max-height:300px;overflow:auto}
