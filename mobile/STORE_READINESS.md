@@ -20,3 +20,6 @@ The PWA can be installed in compatible desktop browsers and launches in standalo
 
 ## Do not cache law
 No store build or PWA release may introduce offline caching of `/api/articles`, `/api/assistant`, legal-version metadata, or other current-law responses unless a future signed versioning protocol explicitly proves freshness.
+
+## R02 reference-only offline candidate
+The offline shell can load a cached static reference-workspace module after successful service worker installation. It can manage opt-in local references and unsigned SHA-256 packages, not cached legislation, legal advice or local AI inference. Browser/offline UAT and signed app-store builds remain separate gates. No legal API cache or store publication is authorised by this change.
