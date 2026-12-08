@@ -105,6 +105,7 @@ export function estimateCost({requests,inputTokens,outputTokens,inputRate,output
  return {usd:n*(i*ir+o*or)/1e6,requests:n,inputTokens:n*i,outputTokens:n*o};
 }
 function mount(root){
+ root.replaceChildren();
  const offline=root.dataset.r02Offline==="true";
  const apiBase=location.hostname==="ai-advokat.github.io"?"https://ai-advokat-github-io.aiadvokat16.workers.dev":"";
  const el=(tag,txt)=>{const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;return e};
@@ -134,11 +135,11 @@ function mount(root){
  let searchSeq=0,controller=null;
  form.addEventListener("submit",async e=>{
  e.preventDefault();if(offline)return;
- const seq=++searchSeq;controller?.abort();controller=new AbortController();results.replaceChildren();searchStatus.textContent="Се пребарува јавниот корпус…";
- const timeout=setTimeout(()=>controller?.abort(),15000);
+ const seq=++searchSeq;controller?.abort();const ctl=new AbortController();controller=ctl;results.replaceChildren();searchStatus.textContent="Се пребарува јавниот корпус…";
+ const timeout=setTimeout(()=>ctl.abort(),15000);
  try{
  const filters={q:q.value,type:t.value,jurisdiction:j.value,status:s.value};
- const response=await fetch(apiBase+publicSearchPath(filters),{headers:{accept:"application/json"},credentials:"omit",cache:"no-store",signal:controller.signal,referrerPolicy:"no-referrer"});
+ const response=await fetch(apiBase+publicSearchPath(filters),{headers:{accept:"application/json"},credentials:"omit",cache:"no-store",signal:ctl.signal,referrerPolicy:"no-referrer"});
  if(!response.ok)throw Error("http");
  const body=await response.json(),rows=publicResults(body,filters);if(seq!==searchSeq)return;
  searchStatus.textContent=rows.length+" резултати · "+(body.mode==="read_only_public_corpus_plus_guides"?"јавен корпус":"ограничена достапност / водичи")+". Проверете го примарниот извор.";
