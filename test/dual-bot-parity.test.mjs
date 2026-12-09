@@ -11,7 +11,7 @@ const externalToolkit=fs.readFileSync("assets/standalone-bot-toolkit.js","utf8")
 const voiceRuntime=fs.readFileSync("assets/ai-advokat-voice.mjs","utf8");
 
 const MODULE_LABELS=[
-  "Правен асистент","Анализатор","Консолидатор","Hybrid Legal Intelligence","ECHR Crosswalk","Предиктор","Правни извори",
+  "Правен асистент","Анализатор","Консолидатор","Hybrid Legal System","ECHR Crosswalk","Предиктор","Правни извори",
   "Јавни докази","Pro Ecosystem","Justice Daily","Судска практика","CasePilot","Документи","Workflows","Human Gate","Library"
 ];
 const MESSAGE_ACTIONS=["⧉ Копирај","✎ Уреди","↺ Повтори","▤ Извори","✓ Проверка","▧ DOCX","▧ PDF"];

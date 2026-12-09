@@ -443,7 +443,7 @@ html.professional-r7 .aa-toolkit-dialog{color:var(--r7-text)!important}
 
 /* R7 keeps the full tool catalogue available from nav/dialogs, not as oversized pre-chat banners. */
 html.professional-r7 body>.legal-guide,
-html.professional-r7 body>section[aria-label^="Hybrid Legal Intelligence"]{display:none!important}
+html.professional-r7 body>section[aria-label^="Hybrid Legal System"]{display:none!important}
 
 /* Give the central transcript a premium workbench frame similar to concept 1. */
 html.professional-r7 .vnext-center>main{

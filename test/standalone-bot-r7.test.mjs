@@ -23,7 +23,7 @@ test("R7 uses the premium three-column Legal Pulse workbench architecture",()=>{
   assert.match(css,/\.r7-process-card/);
   assert.match(css,/\.r7-orbit/);
   assert.match(css,/\.r7-composer-actions/);
-  assert.match(css,/body>section\[aria-label\^="Hybrid Legal Intelligence"\]/);
+  assert.match(css,/body>section\[aria-label\^="Hybrid Legal System"\]/);
 });
 
 test("R7 header preserves the concept-1 professional engine strip",()=>{

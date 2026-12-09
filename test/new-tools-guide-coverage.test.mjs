@@ -13,7 +13,7 @@ const tools=[
   ["/connector-library.html","connector-library.html","Како се користи"],
   ["/professional-tools.html#batch-review","professional-tools.html","Batch Review"],
   ["/casepilot-workspace.html","casepilot-workspace.html","CasePilot"],
-  ["/hybrid-legal-intelligence.html","hybrid-legal-intelligence.html","Hybrid Legal Intelligence"],
+  ["/hybrid-legal-intelligence.html","hybrid-legal-intelligence.html","Hybrid Legal System"],
   ["/case-law-curation.html","case-law-curation.html","Case-Law"],
   ["/echr-crosswalk.html","echr-crosswalk.html","ECHR"],
   ["/consolidator/","consolidator/index.html","Human Gate"]
