@@ -42,6 +42,7 @@ try{
     page.on("pageerror",e=>pageErrors.push(String(e?.message||e).slice(0,300)));
     page.on("console",m=>{if(m.type()==="error")pageErrors.push(m.text().slice(0,220));});
     let requests=0;
+    let manualRetry=false;
     await page.route("https://ai-advokat-github-io.aiadvokat16.workers.dev/**",async route=>{
       const req=route.request(),url=req.url();
       if(!url.includes("/api/ui-translate")){
@@ -51,7 +52,7 @@ try{
       const n=++requests;
       let items=[];
       try{items=JSON.parse(req.postData()||"{}").items||[];}catch{}
-      const forcedFailure=["partial","rtl-partial"].includes(scenario)&&n>12;
+      const forcedFailure=["partial","rtl-partial"].includes(scenario)&&n>12&&!manualRetry;
       const malformedRows=scenario==="row-mismatch"&&n>12;
       network.push({batch:n,count:items.length,status:forcedFailure?503:200,malformedRows});
       if(forcedFailure){
@@ -117,6 +118,31 @@ try{
         "missing-ID fixture never exercised response integrity guard");
     }
     report.push({scenario,...state,translationRequests:requests,failedResponses:network.filter(r=>r.status!==200).length,nonFatalPageErrors:pageErrors.slice(0,5)});
+    if(scenario==="partial"){
+      // A real DOM mutation may not silently reset a failed translation pass.
+      // The explicit retry must preserve verified cache entries and finish only
+      // when the recovered fixture has returned all outstanding rows.
+      await page.waitForSelector("#uiTranslationRetry",{state:"visible"});
+      await page.evaluate(()=>{
+        const el=document.createElement("p");
+        el.id="retry-regression-late-dom";
+        el.textContent="Synthetic late UI text";
+        document.body.appendChild(el);
+      });
+      const beforeRetry=requests;
+      await page.waitForTimeout(1100);
+      assert.equal(requests,beforeRetry,"DOM mutation must not trigger translation while retry is locked");
+      const partialState=await page.evaluate(()=>document.documentElement.dataset.translationState);
+      assert.equal(partialState,"partial");
+      manualRetry=true;
+      await page.click("#uiTranslationRetry");
+      await page.waitForFunction(()=>document.documentElement.dataset.translationState==="ready",null,{timeout:90000});
+      assert.ok(requests>beforeRetry,"explicit retry must request missing segments");
+      assert.ok(requests<=48,"recovered page exceeded language request cap");
+      assert.equal(await page.locator("#uiTranslationRetry").count(),0);
+      assert.equal(await page.locator("#retry-regression-late-dom").textContent(),translatedMarker+"Synthetic late UI text");
+      report.push({scenario:"manual-retry-recovery",pass:true,translationRequests:requests});
+    }
     await context.close();
   }
   console.log("R19 CANDIDATE BROWSER TRANSLATOR: PASS");
