@@ -268,6 +268,7 @@ const CANONICAL_FINAL_OUTPUT_GATE_VERSION="AI_ADVOCAT_CANONICAL_FINAL_OUTPUT_GAT
 const ALLOWED_ORIGINS = new Set([
   "https://ai-advokat.github.io",
   "https://ai-advokat-github-io.aiadvokat16.workers.dev",
+  "https://app.aiadvokat16.mk",
   "http://localhost:8787",
   "http://127.0.0.1:8787"
 ]);
