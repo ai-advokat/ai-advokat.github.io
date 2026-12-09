@@ -3080,6 +3080,8 @@
   const uiTranslationAttrState=new WeakMap();
   let uiTranslationRunning=false;
   let uiTranslationQueued=false;
+  // A failed pass requires an explicit user retry; DOM churn must not restart it.
+  let uiTranslationNeedsManualRetry=false;
   let uiTranslationCooldownUntil=0;
   let uiTranslationObserverSuppressUntil=0;
   let uiTranslationFailureStreak=0;
@@ -3154,10 +3156,24 @@
       control.insertAdjacentElement("afterend",status);
     }
     status.textContent=String(message||"");
+    if(uiTranslationNeedsManualRetry){
+      const retry=document.createElement("button");
+      retry.type="button";
+      retry.id="uiTranslationRetry";
+      retry.textContent="Повтори / Retry";
+      retry.addEventListener("click",()=>{
+        if(!uiTranslationNeedsManualRetry) return;
+        uiTranslationNeedsManualRetry=false;
+        retry.disabled=true;
+        scheduleGlobalTranslation();
+      });
+      status.appendChild(retry);
+    }
   }
 
   async function translateGlobalInterface(){
     if(siteLanguage==="mk"||uiTranslationRunning) return;
+    if(uiTranslationNeedsManualRetry) return;
     uiTranslationRunning=true;
     let translationFailed=false;
     document.documentElement.dataset.translationTarget=siteLanguage;
@@ -3242,15 +3258,17 @@
       document.documentElement.dataset.translationPendingUnits=String(pending.length);
       let completedBatches=0;
       let nextBatchIndex=0;
+      let stopBatchDispatch=false;
       const translationDeadlineAt=Date.now()+UI_TRANSLATION_PASS_BUDGET_MS;
       async function runUiTranslationBatchWorker(){
         for(;;){
+          if(stopBatchDispatch) return;
           const batchIndex=nextBatchIndex++;
           if(batchIndex>=batches.length) return;
           const texts=batches[batchIndex];
           const items=texts.map((text,j)=>({id:String(j),text}));
           const remainingMs=translationDeadlineAt-Date.now();
-          if(remainingMs<=0){ translationFailed=true; return; }
+          if(remainingMs<=0){ translationFailed=true; stopBatchDispatch=true; return; }
           try{
             const r=await fetch(API_BASE+"/api/ui-translate",{
               method:"POST",
@@ -3271,7 +3289,7 @@
               }
               translationFailed=true;
               console.warn("ui_translation_batch_failed",r.status,d?.error||"unknown",batchIndex);
-              if(r.status===429||r.status===503) return;
+              if(r.status===429||r.status===503){stopBatchDispatch=true;return;}
               continue;
             }
             // Protocol invariant: id, count, and nonempty translation must
@@ -3306,9 +3324,11 @@
             }
             completedBatches+=1;
             document.documentElement.dataset.translationBatchesCompleted=String(completedBatches);
+            document.documentElement.dataset.translationPendingUnits=String(pending.filter(source=>!cache[source]).length);
             if(uiTranslationInitialCommitDone) showUiTranslationStatus("Превод во тек · "+completedBatches+"/"+batches.length+" групи");
           }catch(error){
             translationFailed=true;
+            stopBatchDispatch=true;
             applyUiTranslationBackoff(503,0);
             console.warn("ui_translation_batch_network_failed",batchIndex,String(error?.message||error||"unknown"));
             return;
@@ -3323,7 +3343,8 @@
         if(!translationFailed) applyUiTranslationBackoff(503,0);
         // Keep verified visible text, but do not loop indefinitely through
         // quota-limited translation requests after a provider/rate-limit fault.
-        // A later user interaction or reload can explicitly retry.
+        // Only the explicit Retry button or a reload may resume this pass.
+        uiTranslationNeedsManualRetry=true;
         uiTranslationQueued=false;
         // If the shell was verified, preserve its translated controls and
         // show an explicit partial status instead of rolling the page back.
@@ -3368,7 +3389,7 @@
     }
   }
   function scheduleGlobalTranslation(){
-    if(siteLanguage==="mk") return;
+    if(siteLanguage==="mk"||uiTranslationNeedsManualRetry) return;
     if(uiTranslationRunning){uiTranslationQueued=true;return;}
     clearTimeout(scheduleGlobalTranslation.timer);
     const cooldownDelay=Math.max(0,uiTranslationCooldownUntil-Date.now());
