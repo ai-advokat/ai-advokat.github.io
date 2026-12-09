@@ -1,3 +1,4 @@
+import { internalNotificationReadiness } from "./internal-notification-transport.js";
 import { buildLegalIntelligencePlan, VERSION as LIOE_VERSION, SPEC_PATH as LIOE_SPEC_PATH } from "./legal-intelligence-engine.js";
 import {
   annotateExternalSources,
@@ -432,6 +433,7 @@ export function orchestratorRuntimeReadiness(env={}) {
     externalResearchTools:env?.OPENAI_EXTERNAL_RESEARCH_TOOLS_ENABLED==="true" ? "configured" : "locked",
     fileInputs:env?.OPENAI_FILE_INPUT_ENABLED==="true" ? "configured" : "locked",
     tracing:env?.OPENAI_AGENTS_TRACING_ENABLED==="true" ? "configured" : "locked",
+    internalNotifications:internalNotificationReadiness(env),
     humanGate:"required"
   });
 }
