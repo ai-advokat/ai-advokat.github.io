@@ -2,6 +2,8 @@
 // Normative basis: "Правопис на македонскиот јазик", second edition, Skopje, 2017.
 // This module encodes a concise operational guard; it does not reproduce the publication.
 
+import { MK_LEGAL_STYLE_SYSTEM_RULES, reviewGeneratedLegalStyle, splitLegalStyleSegments, normaliseRequiredOrthographyInProse } from "./mk-legal-style.js";
+
 export const MACEDONIAN_LANGUAGE_STANDARD_VERSION="MK_ORTHOGRAPHY_2017_RUNTIME_V15_PROFESSIONAL_LEGAL_STYLE";
 
 export const MACEDONIAN_ORTHOGRAPHY_2017_SOURCE=Object.freeze({
@@ -66,7 +68,8 @@ export const MACEDONIAN_2017_SYSTEM_RULES=[
   "A Macedonian-facing answer that is predominantly Bulgarian, Serbian or Russian is invalid even if it uses Cyrillic. Cyrillic alone is never evidence that the language requirement was satisfied.",
   "For a North Macedonian legal matter, never substitute Bulgarian, Serbian, Russian or another foreign law unless the user explicitly asks for that jurisdiction and the supplied governed sources support it.",
   "If the controlling North Macedonian law is not established by the supplied governed sources, say that verification is required instead of importing a neighbouring jurisdiction.",
-  "Before returning the answer, silently self-check spelling, grammar, syntax, morphology and legal terminology against standard literary Macedonian and rewrite only unambiguous Serbian, Bulgarian or Russian contamination into Macedonian. Never reject or rewrite valid Macedonian words merely because the same spelling exists in another Slavic language. In AI Advokat professional output, residual detected neighbouring-language contamination or malformed Macedonian generation is release-blocking after one bounded repair attempt. Do not mention this self-check to the user."
+  "Before returning the answer, silently self-check spelling, grammar, syntax, morphology and legal terminology against standard literary Macedonian and rewrite only unambiguous Serbian, Bulgarian or Russian contamination into Macedonian. Never reject or rewrite valid Macedonian words merely because the same spelling exists in another Slavic language. In AI Advokat professional output, residual detected neighbouring-language contamination or malformed Macedonian generation is release-blocking after one bounded repair attempt. Do not mention this self-check to the user.",
+  MK_LEGAL_STYLE_SYSTEM_RULES
 ].join("\n");
 
 const FOREIGN_CYRILLIC_RE=/[ЂђЋћЪъЫыЭэЁёЮюЯяЙйЬьЩщ]/gu;
@@ -222,7 +225,9 @@ export function assessMacedonianOutput(text,{userText=""}={}){
     return /\p{Ll}/u.test(first) && letters.slice(1).some(ch=>/\p{Lu}/u.test(ch));
   });
   const structuralAnomalies=[...new Set([...mixedScriptTokens,...internalCaseAnomalies])].slice(0,12);
+  const legalStyle=reviewGeneratedLegalStyle(String(text||""));
   const reasons=[];
+  if(legalStyle.requiredRepairIds.length) reasons.push("unrepaired_orthography");
   if(foreignChars.length) reasons.push("foreign_cyrillic_letters");
   if(foreignLexemes.length) reasons.push("foreign_lexical_contamination");
   if(jurisdictionLeaks.length) reasons.push("foreign_jurisdiction_substitution");
@@ -240,13 +245,14 @@ export function assessMacedonianOutput(text,{userText=""}={}){
     contextualContamination:contextualContamination.slice(0,12),
     generatedOnlyContamination:generatedOnlyContamination.slice(0,12),
     structuralAnomalies,
+    legalStyle,
     standardVersion:MACEDONIAN_LANGUAGE_STANDARD_VERSION
   };
 }
 
 
 export function macedonianDeliveryVerdict(text,{userText=""}={}){
-  const original=String(text||"").normalize("NFKC").trim();
+  const original=String(text||"").trim();
   const languageRequired=shouldEnforceMacedonianOutput(userText);
   if(!languageRequired){
     return {
@@ -473,20 +479,6 @@ function escapeRegex(value){
   return String(value).replace(/[.*+?^$(){}|[\]\\]/g,"\\$&");
 }
 
-function splitProtectedMacedonianSegments(text){
-  const value=String(text||"");
-  const protectedPattern=/(„[^“]*“|"[^"]*"|'[^']*'|\[[^\]\n]{1,120}\]|https?:\/\/\S+|\b(?:[A-ZА-ЯЃЅЈЉЊЌЏ]{1,8})[-/]?\d+(?:[-/]\d+)*\b)/gu;
-  const out=[]; let last=0;
-  for(const match of value.matchAll(protectedPattern)){
-    const index=match.index??0;
-    if(index>last) out.push({protected:false,text:value.slice(last,index)});
-    out.push({protected:true,text:match[0]});
-    last=index+match[0].length;
-  }
-  if(last<value.length) out.push({protected:false,text:value.slice(last)});
-  return out;
-}
-
 // Correct isolated ASCII homoglyphs inside an otherwise Macedonian Cyrillic
 // word. This is typography repair, not legal translation. Identifiers, URLs,
 // citations and other protected segments are processed separately and never
@@ -518,11 +510,11 @@ function normaliseMacedonianUnprotectedText(text){
   ]);
   value=[...value].map(ch=>charMap.has(ch)?charMap.get(ch):ch).join("");
   value=repairCyrillicWordHomoglyphs(value);
-  return value;
+  return normaliseRequiredOrthographyInProse(value);
 }
 
 export function normaliseMacedonianGeneratedText(text){
-  return splitProtectedMacedonianSegments(String(text||"").normalize("NFKC"))
+  return splitLegalStyleSegments(String(text||""))
     .map(part=>part.protected?part.text:normaliseMacedonianUnprotectedText(part.text))
     .join("");
 }
