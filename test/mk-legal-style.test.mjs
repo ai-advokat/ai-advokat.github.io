@@ -136,3 +136,21 @@ test("R02 allows valid words and leaves non-Macedonian delivery unchanged",()=>{
   assert.equal(normaliseMacedonianGeneratedText(good),good);
   assert.equal(macedonianDeliveryVerdict("неби",{userText:"Please answer in English."}).text,"неби");
 });
+
+
+test("R02 fence protection uses end of input, not end of line",()=>{
+  const q={userText:"Одговори на македонски."};
+  for(const fence of [String.fromCharCode(96).repeat(3),"~~~"]){
+    const inside=fence+"\nпревземе\nнеможе\n"+fence;
+    assert.deepEqual(reviewGeneratedLegalStyle(inside).requiredRepairIds,[]);
+    assert.equal(normaliseMacedonianGeneratedText(inside),inside);
+    const text=inside+"\nСтранката неможе да постапи.";
+    const corrected=inside+"\nСтранката не може да постапи.";
+    assert.deepEqual(reviewGeneratedLegalStyle(text).requiredRepairIds,["LS08_NEGATION"]);
+    assert.notEqual(macedonianReleaseVerdict(text,q).verdict,"RELEASE");
+    assert.equal(normaliseMacedonianGeneratedText(text),corrected);
+    const open=fence+"\nпревземе\nнеможе";
+    assert.equal(normaliseMacedonianGeneratedText(open),open);
+    assert.deepEqual(reviewGeneratedLegalStyle(open).requiredRepairIds,[]);
+  }
+});
