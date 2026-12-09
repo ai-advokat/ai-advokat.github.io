@@ -18,6 +18,9 @@ src/**
 !src/matter-memory.js
 !src/matter-agent-runtime.js
 !src/operating-desk-router.js
+!src/agent-builder.js
+!src/horizon-scanning-engine.js
+!src/legal-command-center.js
 migrations/**
 ingest/**
 scripts/**
