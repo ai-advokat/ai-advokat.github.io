@@ -118,10 +118,16 @@ AI-assisted review does not replace independent academic peer review, profession
 
 User-facing help, Human Gate explanation, privacy-safe usage, membership onboarding, publication governance, accessibility and UI notes live in [`docs/public-layer/`](docs/public-layer/README.md). `npm run test:public-layer` checks the front-end/API contract (every assistant error code has a UI state), publication-status facts, link integrity, sitemaps, structured data and accessibility basics.
 
-## Contact
+## Official domain and contact
 
-- aiadvokat16@gmail.com
-- aiadvokat@outlook.com
+- Official domain: `aiadvokat16.mk`
+- Application: https://app.aiadvokat16.mk/
+- Intended primary contact: `info@aiadvokat16.mk` — awaiting mailbox provisioning and send/receive verification; not yet a working contact address.
+- Temporary working contact: aiadvokat16@gmail.com.
+- Legacy contact (delivery not reverified in this release): aiadvokat@outlook.com.
+- System notification domain: `notify.aiadvokat16.mk` — outbound REST test delivered on 9 December 2026, as reported by the operator; not an inbound mailbox service.
+
+The target inventory of 20 domain mailboxes is recorded in [`src/agent-email-registry.js`](src/agent-email-registry.js). Switch public contact links only after provider provisioning and individual delivery verification. Do not send confidential case material to general contact or notification addresses.
 
 ## Legal integrity
 
