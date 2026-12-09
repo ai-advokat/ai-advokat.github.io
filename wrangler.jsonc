@@ -4,6 +4,13 @@
   "main": "./src/index.js",
   "compatibility_date": "2026-09-26",
   "preview_urls": true,
+  "workers_dev": true,
+  "routes": [
+    {
+      "pattern": "app.aiadvokat16.mk",
+      "custom_domain": true
+    }
+  ],
   "vars": {
     "ALARM_ENABLED": "false",
     "TURNSTILE_SITE_KEY": "0x4AAAAAAFKQHY3Quvb_8JqH",
