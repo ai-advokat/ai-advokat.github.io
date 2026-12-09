@@ -62,7 +62,7 @@ function caseLike(original,replacement){
 // It is not a provenance parser: unmarked verbatim text must bypass generated-prose editing.
 export function splitLegalStyleSegments(text){
   const value=String(text??"");
-  const protectedPattern=/\x60{3}[\s\S]*?(?:\x60{3}|$)|~{3}[\s\S]*?(?:~{3}|$)|\x60[^\x60\r\n]*\x60|„[^“]*“|“[^”]*”|«[^»]*»|"[^"\r\n]*"|'[^'\r\n]*'|^[ \t]{0,3}>[^\r\n]*|\[[^\]\r\n]*\](?:\([^\r\n)]*\))?|https?:\/\/[^\s<>"]+|[\p{L}\p{N}._%+-]+@[\p{L}\p{N}.-]+\.[\p{L}]{2,}|(?<![\p{L}\p{N}])(?:[A-ZА-ЯЃЅЈЉЊЌЏ]{1,8})[-/]?\d+(?:[-/]\d+)*(?![\p{L}\p{N}])/gmu;
+  const protectedPattern=/\x60{3}[\s\S]*?(?:\x60{3}|(?![\s\S]))|~{3}[\s\S]*?(?:~{3}|(?![\s\S]))|\x60[^\x60\r\n]*\x60|„[^“]*“|“[^”]*”|«[^»]*»|"[^"\r\n]*"|'[^'\r\n]*'|^[ \t]{0,3}>[^\r\n]*|\[[^\]\r\n]*\](?:\([^\r\n)]*\))?|https?:\/\/[^\s<>"]+|[\p{L}\p{N}._%+-]+@[\p{L}\p{N}.-]+\.[\p{L}]{2,}|(?<![\p{L}\p{N}])(?:[A-ZА-ЯЃЅЈЉЊЌЏ]{1,8})[-/]?\d+(?:[-/]\d+)*(?![\p{L}\p{N}])/gmu;
   const parts=[];let last=0;
   for(const m of value.matchAll(protectedPattern)){
     if(m.index>last) parts.push({protected:false,text:value.slice(last,m.index)});
