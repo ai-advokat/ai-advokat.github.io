@@ -1,3 +1,5 @@
+import {requestsPropertyComparativeAnalysis,requestsPropertyPleading,propertyAdversarialAnalysis} from "./source-first-adversarial-analysis.js";
+
 export const PROPERTY_LAW_PRESCRIPTION_VERSION="AI_ADVOCAT_PROPERTY_LAW_PRESCRIPTION_V1";
 
 export const PROPERTY_LAW_PRESCRIPTION_SNAPSHOT=Object.freeze({
@@ -59,7 +61,7 @@ function asksCaseLaw(query){
   return /(?:судск(?:а|и)\s+(?:практик|пракс)|пресуд|одлук|case\s*law)/u.test(norm(query));
 }
 
-function conceptAnswer({caseLawRequested=false}={}){
+function conceptAnswer({caseLawRequested=false,comparative=false}={}){
   const lines=[
     "ОДРЖУВАЧКА · СТВАРНО ПРАВО · SOURCE-FIRST",
     "",
@@ -95,6 +97,7 @@ function conceptAnswer({caseLawRequested=false}={}){
       "Конкретни пресуди не се наведуваат автоматски. За секој предмет мора да се проверат официјалниот item, бројот на предметот, фактичката матрица, правниот став, конечноста и тековната применливост пред да се третира како authority."
     );
   }
+  if(comparative) lines.push("",...propertyAdversarialAnalysis());
   lines.push(
     "",
     "HUMAN GATE",
@@ -103,7 +106,7 @@ function conceptAnswer({caseLawRequested=false}={}){
   return lines.join("\n");
 }
 
-function draftAnswer({caseLawRequested=false}={}){
+function draftAnswer({caseLawRequested=false,comparative=false}={}){
   return [
     "ТУЖБА ЗА УТВРДУВАЊЕ ПРАВО НА СОПСТВЕНОСТ ПО ОСНОВ НА ОДРЖУВАЧКА",
     "",
@@ -146,6 +149,7 @@ function draftAnswer({caseLawRequested=false}={}){
       "Не внесувај конкретен број на предмет без проверен официјален item-level извор. Одлуката мора да биде фактички споредлива и да го обработува токму член 124/125, совесноста, законитоста и почетокот/континуитетот на владението.",
       ""
     ] : []),
+    ...(comparative ? [...propertyAdversarialAnalysis(),""] : []),
     "HUMAN GATE ПРЕД ПОДНЕСУВАЊЕ",
     "Провери: надлежност, пасивна легитимација, точниот катастарски идентитет, правниот интерес, почетокот на владението, совесноста, законитоста ако се бара пократок рок, прекини/застои, претходници, јавни книги, евентуална државна/јавна сопственост и важечката верзија на законите.",
     "",
@@ -155,9 +159,12 @@ function draftAnswer({caseLawRequested=false}={}){
 
 export function formatPropertyPrescriptionAnswer(query){
   if(!isPropertyPrescriptionQuery(query)) return null;
-  return asksDraft(query)
-    ? draftAnswer({caseLawRequested:asksCaseLaw(query)})
-    : conceptAnswer({caseLawRequested:asksCaseLaw(query)});
+  const comparative=requestsPropertyComparativeAnalysis(query);
+  const caseLawRequested=asksCaseLaw(query);
+  const drafting=comparative ? requestsPropertyPleading(query) : asksDraft(query);
+  return drafting
+    ? draftAnswer({caseLawRequested,comparative})
+    : conceptAnswer({caseLawRequested,comparative});
 }
 
 export function propertyPrescriptionLegalSources(){

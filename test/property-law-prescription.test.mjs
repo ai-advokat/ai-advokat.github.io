@@ -68,3 +68,19 @@ test("central prompt never interprets odrzuvacka as ordinary maintenance",()=>{
   assert.match(prompt,/Never interpret одржувачка as ordinary maintenance\/upkeep/);
   assert.match(prompt,/стварно право/);
 });
+
+test("comparative property requests retain source-first explanation instead of forced pleading",()=>{
+  const fixture=JSON.parse(fs.readFileSync("test/fixtures/r3-central-audit-11-29.json","utf8"));
+  const q=fixture.tests.find(t=>t.id===14).prompt;
+  const answer=formatPropertyPrescriptionAnswer(q);
+  assert.ok(answer);
+  assert.doesNotMatch(answer,/^ТУЖБА ЗА УТВРДУВАЊЕ/u);
+  assert.match(answer,/ДВОСТРАНА АНАЛИЗА/u);
+  assert.match(answer,/Позиција на запишаниот сопственик/u);
+  assert.match(answer,/Процесни ризици/u);
+  assert.match(answer,/Можни исходи/u);
+  assert.match(answer,/HUMAN GATE/u);
+  const draft=formatPropertyPrescriptionAnswer("Состави тужба за одржувачка со двострана анализа.");
+  assert.match(draft,/^ТУЖБА ЗА УТВРДУВАЊЕ/u);
+  assert.match(draft,/ДВОСТРАНА АНАЛИЗА/u);
+});

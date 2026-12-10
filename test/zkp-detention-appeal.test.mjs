@@ -65,3 +65,12 @@ test("chat runtime routes detention appeals before generic AI drafting",()=>{
   assert.match(chat,/ZKP source-first · членови 164, 165, 167, 169–174 · deterministic\/no-model · Human Gate/);
   assert.match(chat,/Deterministic legal fallback · без model call · Human Gate required/);
 });
+
+test("detention analysis retains evidence gate and both parties' conditional arguments",()=>{
+  const fixture=JSON.parse(fs.readFileSync("test/fixtures/r3-central-audit-11-29.json","utf8"));
+  const q=fixture.tests.find(t=>t.id===21).prompt;
+  assert.equal(isZkpDetentionAppealRequest(q),true);
+  const answer=formatZkpDetentionAppealAnswer({title:"Закон за кривичната постапка"},fixtures);
+  for(const term of ["ДВОСТРАНА АНАЛИЗА","бегство","Обвинителството","Пропорционалност","алтернативни мерки","ЕСЧП","HUDOC","Human Gate"])assert.ok(answer.includes(term),term);
+  assert.equal(formatZkpDetentionAppealAnswer({title:"Закон за кривичната постапка"},fixtures.filter(x=>x.articleNumber!=="167")),null);
+});

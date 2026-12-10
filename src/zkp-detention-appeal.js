@@ -1,3 +1,5 @@
+import {detentionAdversarialAnalysis} from "./source-first-adversarial-analysis.js";
+
 export const ZKP_DETENTION_APPEAL_VERSION="AI_ADVOCAT_ZKP_DETENTION_APPEAL_V1";
 export const ZKP_DETENTION_APPEAL_ARTICLES=Object.freeze(["164","165","167","169","170","171","172","173","174"]);
 
@@ -81,6 +83,8 @@ export function formatZkpDetentionAppealAnswer(instrument,articles=[]){
     "- Член 165: која конкретна законска основа за притвор е применета и со кои факти е поткрепена.",
     "- Член 167 став (2): решението мора да ги наведе фактите и доказите за основаното сомневање, образложените причини за секоја поединечна притворска основа и причините зошто целта не може да се постигне со друга мерка.",
     "- Член 173: дали причините за притвор престанале, дали натамошниот притвор е несразмерен или дали иста цел може да се постигне со поблага мерка.",
+    "",
+    ...detentionAdversarialAnalysis(),
     "",
     "3. Работен текст на жалбата",
     "",
