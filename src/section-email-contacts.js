@@ -1,6 +1,6 @@
 // Section contact routing, not transport or runtime agent creation.
 import { MAILBOX_REGISTRY, resolveMailboxIdentity } from "./agent-email-registry.js";
-export const SECTION_EMAIL_REVISION = "2026-12-11.r2";
+export const SECTION_EMAIL_REVISION = "2026-12-11.r3";
 const rows = [
   [
     "info",
@@ -10,9 +10,9 @@ const rows = [
   ],
   [
     "zoran",
-    "authors/zoran-stojankic/index.html",
+    "index.html",
     "Зоран Стојанкиќ",
-    "internal"
+    "author_profile"
   ],
   [
     "sande",
@@ -129,12 +129,12 @@ export const SECTION_EMAIL_MAP = Object.freeze(rows.map(([id,page,title,visibili
   const mailbox = resolveMailboxIdentity(id);
   if (!mailbox) throw new Error("unknown_section_mailbox:" + id);
   return Object.freeze({id,page,title,visibility,address:mailbox.address,
-    directContact:visibility === "public" && mailbox.sendVerified && mailbox.receiveVerified,
+    directContact:(visibility === "public" || visibility === "author_profile") && mailbox.sendVerified && mailbox.receiveVerified,
     autoDispatch:false});
 }));
 export function sectionContact(id) {
   return SECTION_EMAIL_MAP.find(row => row.id === id) ?? null;
 }
 export function sectionContactCoverage() {
-  return Object.freeze({total:MAILBOX_REGISTRY.length,mapped:SECTION_EMAIL_MAP.length,publicSections:SECTION_EMAIL_MAP.filter(row=>row.visibility==="public").length,internalOnly:SECTION_EMAIL_MAP.filter(row=>row.visibility==="internal").length,manualContactLinks:SECTION_EMAIL_MAP.filter(row=>row.directContact).length,autoDispatch:false});
+  return Object.freeze({total:MAILBOX_REGISTRY.length,mapped:SECTION_EMAIL_MAP.length,publicSections:SECTION_EMAIL_MAP.filter(row=>row.visibility==="public").length,authorProfileOnly:SECTION_EMAIL_MAP.filter(row=>row.visibility==="author_profile").length,internalOnly:SECTION_EMAIL_MAP.filter(row=>row.visibility==="internal").length,manualContactLinks:SECTION_EMAIL_MAP.filter(row=>row.directContact).length,autoDispatch:false});
 }
