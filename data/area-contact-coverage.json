@@ -1,0 +1,407 @@
+{
+  "revision": "2026-12-11.r4",
+  "base": "a5f918ea1dff6c22bcea1ae2cf6e38428f59d1e2",
+  "scope": "Main HTML sections and associated public/operational navigation only; no changes to source guides, PDFs or offline prototypes.",
+  "pages": {
+    "academy/index.html": {
+      "ids": [
+        "academy"
+      ],
+      "mode": "existing"
+    },
+    "agent-architecture.html": {
+      "ids": [
+        "support",
+        "security"
+      ]
+    },
+    "ai-contract.html": {
+      "ids": [
+        "dogovori"
+      ],
+      "mode": "contract"
+    },
+    "ai-use-policy.html": {
+      "ids": [
+        "security",
+        "research"
+      ]
+    },
+    "authors/zoran-stojankic/index.html": {
+      "ids": [
+        "research"
+      ],
+      "author": true
+    },
+    "books/priracnik-krivicni-predmeti/index.html": {
+      "ids": [
+        "research",
+        "billing"
+      ]
+    },
+    "bot/index.html": {
+      "ids": [
+        "advokat",
+        "support"
+      ],
+      "mode": "bot"
+    },
+    "case-law-curation.html": {
+      "ids": [
+        "sudija",
+        "research"
+      ]
+    },
+    "case-law-metadata.html": {
+      "ids": [
+        "sudija",
+        "research"
+      ]
+    },
+    "casepilot-workspace.html": {
+      "ids": [
+        "casepilot",
+        "support"
+      ]
+    },
+    "casepilot/index.html": {
+      "ids": [
+        "casepilot"
+      ]
+    },
+    "connector-library.html": {
+      "ids": [
+        "research",
+        "support"
+      ]
+    },
+    "consolidator/index.html": {
+      "ids": [
+        "konsolidator",
+        "monitoring"
+      ]
+    },
+    "contract-intelligence.html": {
+      "ids": [
+        "dogovori"
+      ]
+    },
+    "document-router.html": {
+      "ids": [
+        "casepilot",
+        "support"
+      ]
+    },
+    "echr-crosswalk.html": {
+      "ids": [
+        "sudija",
+        "research"
+      ]
+    },
+    "fact-evidence-graph.html": {
+      "ids": [
+        "casepilot",
+        "analizator"
+      ]
+    },
+    "gold-set-review-gate.html": {
+      "ids": [
+        "security",
+        "sudija"
+      ]
+    },
+    "governance.html": {
+      "ids": [
+        "security",
+        "research"
+      ]
+    },
+    "guides/index.html": {
+      "ids": [
+        "research",
+        "advokat"
+      ]
+    },
+    "guides/record.html": {
+      "ids": [
+        "research",
+        "advokat"
+      ]
+    },
+    "guides/zkp-commentary-usage/index.html": {
+      "ids": [
+        "research",
+        "advokat"
+      ]
+    },
+    "guides/zkp-commentary/index.html": {
+      "ids": [
+        "research",
+        "advokat"
+      ]
+    },
+    "hybrid-legal-intelligence.html": {
+      "ids": [
+        "konsolidator",
+        "analizator",
+        "prediktor"
+      ]
+    },
+    "hybrid-matter-command.html": {
+      "ids": [
+        "casepilot",
+        "analizator"
+      ]
+    },
+    "judicial-practice.html": {
+      "ids": [
+        "sudija"
+      ]
+    },
+    "kolumni/digitalna-zarabotka/index.html": {
+      "ids": [
+        "danoci",
+        "research"
+      ]
+    },
+    "kolumni/index.html": {
+      "ids": [
+        "research"
+      ]
+    },
+    "legal-ai-suite.html": {
+      "ids": [
+        "konsolidator",
+        "analizator",
+        "prediktor"
+      ]
+    },
+    "legal-command-center.html": {
+      "ids": [
+        "casepilot",
+        "monitoring",
+        "support"
+      ]
+    },
+    "legal-notice.html": {
+      "ids": [
+        "security",
+        "info"
+      ]
+    },
+    "membership.html": {
+      "ids": [
+        "billing",
+        "office"
+      ],
+      "mode": "existing"
+    },
+    "offline.html": {
+      "ids": [
+        "support"
+      ]
+    },
+    "open-legal-sources.html": {
+      "ids": [
+        "konsolidator",
+        "research"
+      ]
+    },
+    "operating-desk.html": {
+      "ids": [
+        "office",
+        "support"
+      ]
+    },
+    "partners/index.html": {
+      "ids": [
+        "partners"
+      ]
+    },
+    "privacy-policy.html": {
+      "ids": [
+        "security"
+      ]
+    },
+    "proactive-agent-runtime.html": {
+      "ids": [
+        "support",
+        "security"
+      ]
+    },
+    "proactive-legal-agents.html": {
+      "ids": [
+        "advokat",
+        "izvrsitel",
+        "notar",
+        "danoci",
+        "mediator"
+      ]
+    },
+    "professional-library/index.html": {
+      "ids": [
+        "research"
+      ]
+    },
+    "professional-tools.html": {
+      "ids": [
+        "support",
+        "analizator"
+      ]
+    },
+    "public-legal-data-services.html": {
+      "ids": [
+        "research",
+        "monitoring"
+      ]
+    },
+    "scholar/index.html": {
+      "ids": [
+        "research"
+      ],
+      "author": true
+    },
+    "scholar/ai-legal-practice-judiciary/index.html": {
+      "ids": [
+        "research",
+        "sudija"
+      ]
+    },
+    "scholar/digital-earnings/index.html": {
+      "ids": [
+        "research",
+        "danoci"
+      ]
+    },
+    "scholar/electronic-ai-evidence/index.html": {
+      "ids": [
+        "research",
+        "sudija"
+      ]
+    },
+    "scholar/laskarci/index.html": {
+      "ids": [
+        "research",
+        "sudija"
+      ]
+    },
+    "scholar/mobile-phone-privilege/index.html": {
+      "ids": [
+        "research",
+        "advokat"
+      ]
+    },
+    "scholar/sindzir/index.html": {
+      "ids": [
+        "research",
+        "sudija"
+      ]
+    },
+    "sluzben-vesnik/index.html": {
+      "ids": [
+        "konsolidator",
+        "monitoring"
+      ]
+    },
+    "sluzben-vesnik/pretplata.html": {
+      "ids": [
+        "monitoring",
+        "support"
+      ]
+    },
+    "summit/index.html": {
+      "ids": [
+        "academy",
+        "partners"
+      ]
+    },
+    "zoki-legal-ai-guide.html": {
+      "ids": [
+        "research",
+        "support"
+      ]
+    }
+  },
+  "home": {
+    "top": [
+      "info",
+      "support"
+    ],
+    "official-promo": [
+      "info"
+    ],
+    "featured-foreigners": [
+      "advokat"
+    ],
+    "featured-command": [
+      "casepilot",
+      "support"
+    ],
+    "featured-echr": [
+      "sudija"
+    ],
+    "sources": [
+      "research"
+    ],
+    "lawsCard": [
+      "konsolidator"
+    ],
+    "casesCard": [
+      "sudija"
+    ],
+    "echrCard": [
+      "sudija",
+      "research"
+    ],
+    "versionsCard": [
+      "konsolidator",
+      "monitoring"
+    ],
+    "citationsCard": [
+      "research"
+    ],
+    "documentsCard": [
+      "casepilot"
+    ],
+    "zpp-timeline": [
+      "konsolidator",
+      "monitoring"
+    ],
+    "ai-advokat-chat": [
+      "advokat",
+      "support"
+    ],
+    "foreigners-services": [
+      "advokat"
+    ],
+    "research": [
+      "research"
+    ],
+    "ecosystem-academy": [
+      "academy"
+    ],
+    "ecosystem-summit": [
+      "academy",
+      "partners"
+    ],
+    "ecosystem-partners": [
+      "partners"
+    ],
+    "publications": [
+      "research"
+    ],
+    "zoran-publications-hub": [
+      "research"
+    ],
+    "about": [
+      "security"
+    ]
+  },
+  "excluded": {
+    "ai-contract-dpro14r.html": "Preserve the canonical offline prototype unchanged.",
+    "mvp-v2/index.html": "Preserve isolated integration lab unchanged."
+  },
+  "excludedPrefix": {
+    "guides/fulltext/": "Preserve individual governed/derived guide editions; catalogue and record pages have contacts. Their generation workflow is separate."
+  }
+}
