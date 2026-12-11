@@ -99,7 +99,7 @@ export function shouldUseDeterministicFormalDraftRecovery(text,{userText="",allo
   // Do not replace an actual matter or a governed document with a fictional
   // example. Mere mentions in the narrative do not constitute party fields.
   if(allowFictionalPartyRecovery && isFictionalPublicFalseInformationLawsuitRequest(input)
-      && input.length<=250 && !/[\d:„“"«»]|\b(?:анонимиз|реалн|вистинск)/iu.test(input)){
+      && input.length<=250 && !/[\d:„“"«»]|(?:^|[^\p{L}])(?:анонимиз|реалн|вистинск)/iu.test(input)){
     const claimant=/^[ \t]*(?:\d+[.)][ \t]*)?тужител(?:от)?[ \t]*(?:[:–—-]|$)/imu.test(clean);
     const defendant=/^[ \t]*(?:\d+[.)][ \t]*)?тужен(?:иот)?[ \t]*(?:[:–—-]|$)/imu.test(clean);
     if(!claimant || !defendant) return true;
