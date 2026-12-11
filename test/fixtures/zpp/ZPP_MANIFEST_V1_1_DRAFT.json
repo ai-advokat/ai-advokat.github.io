@@ -5,13 +5,20 @@
     "validator": "mk-legal-corpus-validator-v1.1.0",
     "engine": "mk-amendment-engine-v1.0.0",
     "rule": "Every value that must be read from an official Службен весник PDF stays 'UNRESOLVED — HUMAN REVIEW NEEDED'. The validator STOPs on each of them (test A7). Keys starting with '_' are ignored by the validator.",
-    "open_items": ["HR-1 official PDFs + sha256", "HR-2 counts/gaps/lettered/repealed/transitional", "HR-3 Constitutional Court exhaustive check", "HR-4 7/2011 keeps original numbering", "HR-5 151/2026 application date", "HR-6 pending proceedings after 2027-01-18", "HR-7 124/2015 provisions applied from 2015-07-31", "HR-8 production instrument_versions values"]
+    "open_items": [
+      "HR-1 official PDFs + sha256",
+      "HR-2 counts/gaps/lettered/repealed/transitional",
+      "HR-3 Constitutional Court exhaustive check",
+      "HR-4 7/2011 keeps original numbering",
+      "HR-5 151/2026 application date",
+      "HR-6 pending proceedings after 2027-01-18",
+      "HR-7 124/2015 provisions applied from 2015-07-31",
+      "HR-8 production instrument_versions values"
+    ]
   },
-
   "instrument_key": "mk:zpp",
   "version_label": "applicable-track-79/2005-through-124/2015",
   "version_class": "reference_consolidation",
-
   "expected_article_count": "UNRESOLVED — HUMAN REVIEW NEEDED",
   "expected_first_article": "1",
   "expected_last_article": "UNRESOLVED — HUMAN REVIEW NEEDED",
@@ -23,7 +30,6 @@
     "starts_at_article": "UNRESOLVED — HUMAN REVIEW NEEDED"
   },
   "acknowledged_warnings": [],
-
   "source": {
     "url": "UNRESOLVED — HUMAN REVIEW NEEDED (https URL of the official Сл. весник 7/2011 PDF)",
     "sha256": "UNRESOLVED — HUMAN REVIEW NEEDED",
@@ -34,7 +40,12 @@
     {
       "role": "official_consolidation",
       "title": "Закон за парничната постапка (пречистен текст)",
-      "consolidates": ["79/2005", "110/2008", "83/2009", "116/2010"],
+      "consolidates": [
+        "79/2005",
+        "110/2008",
+        "83/2009",
+        "116/2010"
+      ],
       "issue_number": "7/2011",
       "issue_date": "2011-01-20",
       "url": "UNRESOLVED — HUMAN REVIEW NEEDED",
@@ -53,24 +64,141 @@
     }
   ],
   "_source_chain_note": "Only sources whose text enters the corpus belong in source_chain. 79/2005, 110/2008, 83/2009 and 116/2010 are reached through the official consolidation 7/2011 and are listed under 'consolidates'. No Constitutional Court decision with a text effect was found (HR-3); if one is found it is added here with role 'constitutional_court' and applied as an operation.",
-
   "legal_status": "needs_version_review",
   "human_gate": {
     "status": "pending",
     "approved_by": null,
     "approved_at": null
   },
-
   "validity": {
     "valid_from": "2016-01-31",
     "application_from": null,
     "valid_to": "2027-01-18"
   },
   "_validity_note": "valid_to is EXCLUSIVE (last applicable day 2027-01-17). Same window as production per the 2026-10-01 brief and migration 0024 (proposal). Not decided here: HR-5, HR-6, HR-7.",
-
   "other_versions": [
-    { "version_label": "future-application-151/2026", "valid_from": "2027-01-18", "application_from": null, "valid_to": null }
+    {
+      "version_label": "future-application-151/2026",
+      "valid_from": "2027-01-18",
+      "application_from": null,
+      "valid_to": null
+    }
   ],
-
-  "min_extraction_confidence": 0.95
+  "min_extraction_confidence": 0.95,
+  "_source_intake_r1": {
+    "revision": "2026-12-11.r1",
+    "status": "HELD_SOURCE_EVIDENCE_NOT_FOR_IMPORT",
+    "local_bundle": {
+      "name": "AI_ADVOKAT_ZPP_SOURCE_EVIDENCE_R1_2026-12-11.zip",
+      "sha256": "4dfbdb7cf701ad89d53c3c012a7396da6c53acac2abe8a0948642943d0c154cc",
+      "repository_contains_bundle": false
+    },
+    "origin": "Three operator-supplied PDFs; local SHA-256 and heading index checked. Official download byte equality and legal consolidation not certified.",
+    "sources": [
+      {
+        "issue": "7/2011",
+        "role": "official_consolidation",
+        "pages": 109,
+        "sha256": "37fa87b817a367b0d0c536da9b0cb79b2e2bc41ae9db224468cdb18aa0efd3b0",
+        "numeric_headings": 477,
+        "lettered_headings": 9,
+        "explicit_deleted_markers": [
+          "237",
+          "243",
+          "281"
+        ],
+        "unresolved_gap": [
+          "317"
+        ]
+      },
+      {
+        "issue": "124/2015",
+        "role": "amendment",
+        "pages": 8,
+        "sha256": "ba11ccbf00ae2d6c5db4b548af5120f12c5364e35a6038c5fdc6280023ebe238",
+        "numbered_amending_provisions": 51,
+        "nested_lettered_headings": 6
+      },
+      {
+        "issue": "151/2026",
+        "role": "new_law",
+        "pages": 123,
+        "sha256": "1a7ea80d71c1363e7479728cf20e1ef890677b33a4b7661efd13518f1128b135",
+        "numeric_headings": 519,
+        "first": "1",
+        "last": "519",
+        "gaps": [],
+        "duplicates": []
+      }
+    ],
+    "old_article_candidates": [
+      {
+        "number": "184",
+        "pages": [
+          45,
+          45
+        ],
+        "paragraphs": 4,
+        "body_sha256": "54cdbd2b64268ef696a1ea0d653bcf91d11dd35c7057fdcd44b933ebf409aaea",
+        "new_law_related_article": "183"
+      },
+      {
+        "number": "274",
+        "pages": [
+          63,
+          64
+        ],
+        "paragraphs": 4,
+        "body_sha256": "b1fd2801b1cc870f4aa9d5327493dc99ed5657dcaa078b1453e6c89cc2640e92",
+        "new_law_related_article": "284"
+      },
+      {
+        "number": "322",
+        "pages": [
+          75,
+          75
+        ],
+        "paragraphs": 3,
+        "body_sha256": "6be3179d5a7cd88a06dd5f8d87708a64df02738c52c6f62236a61d117119b8c9",
+        "new_law_related_article": "342"
+      }
+    ],
+    "target_date": "2026-11-11",
+    "amendment_scan": "No numeric mention of 184, 274 or 322 in supplied 124/2015 extraction. Not exhaustive legal-effect review.",
+    "application": {
+      "ldbis_metadata": "2027-01-18",
+      "secondary_commentary": "2027-01-16",
+      "new_law_transitional_articles": [
+        517,
+        518,
+        519
+      ],
+      "digital_exception_months": 18,
+      "automatic_cutover_authorized": false
+    },
+    "additional_source_findings": [
+      {
+        "source": "https://ldbis.pravda.gov.mk/PregledNaZakon.aspx?id=74234",
+        "finding": "Official metadata for 151/2026 reports 18 January 2027."
+      },
+      {
+        "source": "https://ldbis.pravda.gov.mk/PregledNaZakon.aspx?id=10692",
+        "finding": "Metadata identifies original 79/2005; do not treat as 7/2011 PDF."
+      },
+      {
+        "source": "https://ustavensud.mk/2026/10/%D1%83-%D0%B1%D1%80-106-2026/",
+        "finding": "Indexed decision dated 7 October 2026: no proceedings instituted for article 461(2)-(4); old law still applied at decision time. Full page retrieval unavailable, exhaustive review pending."
+      }
+    ],
+    "checks": {
+      "local_bundle_integrity": "PASS",
+      "native_corpus_validation": "NOT_RUN",
+      "amendment_plan": "NOT_COMPLETE",
+      "constitutional_review": "NOT_COMPLETE",
+      "d1_import": "NOT_RUN",
+      "live_free_runtime": "NOT_RUN"
+    },
+    "human_gate": "pending",
+    "production_authorized": false
+  }
 }
