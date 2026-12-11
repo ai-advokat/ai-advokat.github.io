@@ -440,3 +440,37 @@ test("RQ30 explicit Article 12 source gap never needs a model",()=>{
   assert.match(worker,/sourceMode:"legal_instrument_not_identified_no_model"/);
   assert.match(worker,/provider:"canonical_corpus_no_model"/);
 });
+
+
+test("RQ31 long fictional public-information draft with omitted party fields recovers",()=>{
+  const q="Да те замолам да ми направиш Тужба за лиферување на лажни информации во јавност, со измислени имиња, однапред многу ти благодарам ,Сашо";
+  const wrong=[
+    "ТУЖБА",
+    "1. ПОДНОСИТЕЛ",
+    "Име и презиме: Лице А",
+    "2. ОПОНУТ",
+    "Име и презиме: Лице Б",
+    "3. Фактичка основа",
+    "Тужителот тврди дека е објавена невистинита информација. Тужениот е споменат во раскажувањето, но нема правилно означено поле за странка.",
+    ...Array(6).fill(0).map((_,i)=>"Доказ "+(i+1)+": Работен опис на измислениот пример; фактичките тврдења, содржината и досегот на објавата мора да се проверат."),
+    "ЧОВЕЧКА ПРОВЕРКА: правната основа и надлежноста треба да се утврдат."
+  ].join("\n\n");
+  assert.ok(cleanFormalDraftForExport(wrong).length>=500);
+  assert.equal(shouldUseDeterministicFormalDraftRecovery(wrong,{userText:q}),false);
+  assert.equal(shouldUseDeterministicFormalDraftRecovery(wrong,{userText:q,allowFictionalPartyRecovery:true}),true);
+  const recovered=deterministicFictionalPublicFalseInformationDraftFallback({userText:q});
+  const verdict=macedonianDeliveryVerdict(recovered,{userText:q});
+  assert.equal(verdict.deliver,true);
+  assert.match(verdict.text,/^Тужител:/mu);
+  assert.match(verdict.text,/^Тужен:/mu);
+  assert.match(verdict.text,/ЦЕЛОСНО ИЗМИСЛЕНИ ПОДАТОЦИ/u);
+  assert.match(verdict.text,/ЧОВЕЧКА ПРОВЕРКА/u);
+  assert.equal(shouldUseDeterministicFormalDraftRecovery(recovered,{userText:q,allowFictionalPartyRecovery:true}),false);
+  assert.equal(shouldUseDeterministicFormalDraftRecovery(wrong,{userText:"Направи тужба за лажни информации во јавност.",allowFictionalPartyRecovery:true}),false);
+  assert.equal(shouldUseDeterministicFormalDraftRecovery(wrong,{userText:"Направи тужба за лажни информации во јавност со измислени имиња. Факти: објава на 11.12.2026.",allowFictionalPartyRecovery:true}),false);
+});
+
+test("RQ32 fictional party recovery is wired only for source-free requests",()=>{
+  const worker=fs.readFileSync("src/index.js","utf8");
+  assert.match(worker,/allowFictionalPartyRecovery:!converted\.documents\.length && !safeHistory\.length && !governed/);
+});
