@@ -200,5 +200,564 @@
     },
     "human_gate": "pending",
     "production_authorized": false
+  },
+  "_source_intake_r2": {
+    "revision": "2026-12-11.r2",
+    "supersedes": "_source_intake_r1 counts and 317 gap only; original evidence preserved",
+    "status": "HELD_REVIEW_NOT_FOR_IMPORT",
+    "local_bundle": {
+      "name": "AI_ADVOKAT_ZPP_SOURCE_EVIDENCE_R2_2026-12-11.zip",
+      "sha256": "4e1da5c876188b79d3e7f694dc08011e4be4a31b255fab46768953d0df18b222",
+      "repository_contains_bundle": false
+    },
+    "correction_317": {
+      "page": 73,
+      "text_layer": "Член З17",
+      "visual_heading": "Член 317",
+      "paragraphs": 4,
+      "original_text_sha256": "3ddd27cc511eb2f211728f984a9593aa4fb7ca9cc6f1697d4e86f48b022bd636",
+      "corrected_text_sha256": "40e431f9e50b97134cb1a7b7800f6e830729dfed39c7c1bdcd3833e5e779840c",
+      "numeric_identities": 481,
+      "numbered_text_headings": 478,
+      "explicit_deleted_markers": [
+        "237",
+        "243",
+        "281"
+      ],
+      "lettered_headings": 9,
+      "unresolved_numeric_gaps": []
+    },
+    "amendment_review": {
+      "act_provisions": 51,
+      "text_or_structure_directives": 49,
+      "transition_commencement": 2,
+      "inserted_articles": [
+        "215-а",
+        "217-а",
+        "217-б",
+        "217-в",
+        "217-г",
+        "418-а",
+        "428-а",
+        "428-б",
+        "428-в"
+      ],
+      "explicit_deletion": "419",
+      "direct_target_overlap_with_old_184_274_322_317": [],
+      "all_applied": false,
+      "register": [
+        {
+          "amendment_article": 1,
+          "existing_targets_or_anchors": [
+            "6"
+          ],
+          "new_article_numbers": [],
+          "candidate_operation_class": "textual_edit",
+          "status": "DRAFT_REVIEW_NOT_APPLIED"
+        },
+        {
+          "amendment_article": 2,
+          "existing_targets_or_anchors": [
+            "36"
+          ],
+          "new_article_numbers": [],
+          "candidate_operation_class": "textual_edit",
+          "status": "DRAFT_REVIEW_NOT_APPLIED"
+        },
+        {
+          "amendment_article": 3,
+          "existing_targets_or_anchors": [
+            "88"
+          ],
+          "new_article_numbers": [],
+          "candidate_operation_class": "textual_edit",
+          "status": "DRAFT_REVIEW_NOT_APPLIED"
+        },
+        {
+          "amendment_article": 4,
+          "existing_targets_or_anchors": [
+            "90"
+          ],
+          "new_article_numbers": [],
+          "candidate_operation_class": "textual_edit",
+          "status": "DRAFT_REVIEW_NOT_APPLIED"
+        },
+        {
+          "amendment_article": 5,
+          "existing_targets_or_anchors": [
+            "96"
+          ],
+          "new_article_numbers": [],
+          "candidate_operation_class": "textual_edit",
+          "status": "DRAFT_REVIEW_NOT_APPLIED"
+        },
+        {
+          "amendment_article": 6,
+          "existing_targets_or_anchors": [
+            "98"
+          ],
+          "new_article_numbers": [],
+          "candidate_operation_class": "textual_edit",
+          "status": "DRAFT_REVIEW_NOT_APPLIED"
+        },
+        {
+          "amendment_article": 7,
+          "existing_targets_or_anchors": [
+            "107"
+          ],
+          "new_article_numbers": [],
+          "candidate_operation_class": "textual_edit",
+          "status": "DRAFT_REVIEW_NOT_APPLIED"
+        },
+        {
+          "amendment_article": 8,
+          "existing_targets_or_anchors": [
+            "115"
+          ],
+          "new_article_numbers": [],
+          "candidate_operation_class": "heading_and_replace_article",
+          "status": "DRAFT_REVIEW_NOT_APPLIED"
+        },
+        {
+          "amendment_article": 9,
+          "existing_targets_or_anchors": [
+            "115-а"
+          ],
+          "new_article_numbers": [],
+          "candidate_operation_class": "insert_renumber_edit_paragraph",
+          "status": "DRAFT_REVIEW_NOT_APPLIED"
+        },
+        {
+          "amendment_article": 10,
+          "existing_targets_or_anchors": [
+            "119-а"
+          ],
+          "new_article_numbers": [],
+          "candidate_operation_class": "heading_only",
+          "status": "DRAFT_REVIEW_NOT_APPLIED"
+        },
+        {
+          "amendment_article": 11,
+          "existing_targets_or_anchors": [
+            "126"
+          ],
+          "new_article_numbers": [],
+          "candidate_operation_class": "textual_edit",
+          "status": "DRAFT_REVIEW_NOT_APPLIED"
+        },
+        {
+          "amendment_article": 12,
+          "existing_targets_or_anchors": [
+            "180"
+          ],
+          "new_article_numbers": [],
+          "candidate_operation_class": "textual_edit",
+          "status": "DRAFT_REVIEW_NOT_APPLIED"
+        },
+        {
+          "amendment_article": 13,
+          "existing_targets_or_anchors": [
+            "194"
+          ],
+          "new_article_numbers": [],
+          "candidate_operation_class": "textual_edit",
+          "status": "DRAFT_REVIEW_NOT_APPLIED"
+        },
+        {
+          "amendment_article": 14,
+          "existing_targets_or_anchors": [
+            "215"
+          ],
+          "new_article_numbers": [],
+          "candidate_operation_class": "heading_only",
+          "status": "DRAFT_REVIEW_NOT_APPLIED"
+        },
+        {
+          "amendment_article": 15,
+          "existing_targets_or_anchors": [
+            "215"
+          ],
+          "new_article_numbers": [
+            "215-а"
+          ],
+          "candidate_operation_class": "insert_article",
+          "status": "DRAFT_REVIEW_NOT_APPLIED"
+        },
+        {
+          "amendment_article": 16,
+          "existing_targets_or_anchors": [
+            "217"
+          ],
+          "new_article_numbers": [],
+          "candidate_operation_class": "multiple_paragraph_edits",
+          "status": "DRAFT_REVIEW_NOT_APPLIED"
+        },
+        {
+          "amendment_article": 17,
+          "existing_targets_or_anchors": [
+            "217"
+          ],
+          "new_article_numbers": [
+            "217-а",
+            "217-б",
+            "217-в",
+            "217-г"
+          ],
+          "candidate_operation_class": "insert_articles_and_heading",
+          "status": "DRAFT_REVIEW_NOT_APPLIED"
+        },
+        {
+          "amendment_article": 18,
+          "existing_targets_or_anchors": [
+            "229"
+          ],
+          "new_article_numbers": [],
+          "candidate_operation_class": "textual_edit",
+          "status": "DRAFT_REVIEW_NOT_APPLIED"
+        },
+        {
+          "amendment_article": 19,
+          "existing_targets_or_anchors": [
+            "244"
+          ],
+          "new_article_numbers": [],
+          "candidate_operation_class": "replace_article",
+          "status": "DRAFT_REVIEW_NOT_APPLIED"
+        },
+        {
+          "amendment_article": 20,
+          "existing_targets_or_anchors": [
+            "261"
+          ],
+          "new_article_numbers": [],
+          "candidate_operation_class": "textual_edit",
+          "status": "DRAFT_REVIEW_NOT_APPLIED"
+        },
+        {
+          "amendment_article": 21,
+          "existing_targets_or_anchors": [
+            "287"
+          ],
+          "new_article_numbers": [],
+          "candidate_operation_class": "replace_and_insert_paragraphs",
+          "status": "DRAFT_REVIEW_NOT_APPLIED"
+        },
+        {
+          "amendment_article": 22,
+          "existing_targets_or_anchors": [
+            "290"
+          ],
+          "new_article_numbers": [],
+          "candidate_operation_class": "textual_edit",
+          "status": "DRAFT_REVIEW_NOT_APPLIED"
+        },
+        {
+          "amendment_article": 23,
+          "existing_targets_or_anchors": [
+            "298"
+          ],
+          "new_article_numbers": [],
+          "candidate_operation_class": "textual_edit",
+          "status": "DRAFT_REVIEW_NOT_APPLIED"
+        },
+        {
+          "amendment_article": 24,
+          "existing_targets_or_anchors": [
+            "324"
+          ],
+          "new_article_numbers": [],
+          "candidate_operation_class": "multiple_paragraph_edits",
+          "status": "DRAFT_REVIEW_NOT_APPLIED"
+        },
+        {
+          "amendment_article": 25,
+          "existing_targets_or_anchors": [
+            "343"
+          ],
+          "new_article_numbers": [],
+          "candidate_operation_class": "item_edit_and_insert",
+          "status": "DRAFT_REVIEW_NOT_APPLIED"
+        },
+        {
+          "amendment_article": 26,
+          "existing_targets_or_anchors": [
+            "348"
+          ],
+          "new_article_numbers": [],
+          "candidate_operation_class": "textual_edit",
+          "status": "DRAFT_REVIEW_NOT_APPLIED"
+        },
+        {
+          "amendment_article": 27,
+          "existing_targets_or_anchors": [
+            "352"
+          ],
+          "new_article_numbers": [],
+          "candidate_operation_class": "textual_edit",
+          "status": "DRAFT_REVIEW_NOT_APPLIED"
+        },
+        {
+          "amendment_article": 28,
+          "existing_targets_or_anchors": [
+            "354"
+          ],
+          "new_article_numbers": [],
+          "candidate_operation_class": "textual_edit",
+          "status": "DRAFT_REVIEW_NOT_APPLIED"
+        },
+        {
+          "amendment_article": 29,
+          "existing_targets_or_anchors": [
+            "417"
+          ],
+          "new_article_numbers": [],
+          "candidate_operation_class": "chapter_heading_only",
+          "status": "DRAFT_REVIEW_NOT_APPLIED"
+        },
+        {
+          "amendment_article": 30,
+          "existing_targets_or_anchors": [
+            "417"
+          ],
+          "new_article_numbers": [],
+          "candidate_operation_class": "heading_only",
+          "status": "DRAFT_REVIEW_NOT_APPLIED"
+        },
+        {
+          "amendment_article": 31,
+          "existing_targets_or_anchors": [
+            "417"
+          ],
+          "new_article_numbers": [],
+          "candidate_operation_class": "textual_edit",
+          "status": "DRAFT_REVIEW_NOT_APPLIED"
+        },
+        {
+          "amendment_article": 32,
+          "existing_targets_or_anchors": [
+            "417-а"
+          ],
+          "new_article_numbers": [],
+          "candidate_operation_class": "replace_article",
+          "status": "DRAFT_REVIEW_NOT_APPLIED"
+        },
+        {
+          "amendment_article": 33,
+          "existing_targets_or_anchors": [
+            "418"
+          ],
+          "new_article_numbers": [],
+          "candidate_operation_class": "replace_article",
+          "status": "DRAFT_REVIEW_NOT_APPLIED"
+        },
+        {
+          "amendment_article": 34,
+          "existing_targets_or_anchors": [
+            "418"
+          ],
+          "new_article_numbers": [
+            "418-а"
+          ],
+          "candidate_operation_class": "insert_article",
+          "status": "DRAFT_REVIEW_NOT_APPLIED"
+        },
+        {
+          "amendment_article": 35,
+          "existing_targets_or_anchors": [
+            "419"
+          ],
+          "new_article_numbers": [],
+          "candidate_operation_class": "delete_article",
+          "status": "DRAFT_REVIEW_NOT_APPLIED"
+        },
+        {
+          "amendment_article": 36,
+          "existing_targets_or_anchors": [
+            "420"
+          ],
+          "new_article_numbers": [],
+          "candidate_operation_class": "multiple_paragraph_edits",
+          "status": "DRAFT_REVIEW_NOT_APPLIED"
+        },
+        {
+          "amendment_article": 37,
+          "existing_targets_or_anchors": [
+            "421"
+          ],
+          "new_article_numbers": [],
+          "candidate_operation_class": "textual_edit",
+          "status": "DRAFT_REVIEW_NOT_APPLIED"
+        },
+        {
+          "amendment_article": 38,
+          "existing_targets_or_anchors": [
+            "422"
+          ],
+          "new_article_numbers": [],
+          "candidate_operation_class": "multiple_paragraph_edits",
+          "status": "DRAFT_REVIEW_NOT_APPLIED"
+        },
+        {
+          "amendment_article": 39,
+          "existing_targets_or_anchors": [
+            "423"
+          ],
+          "new_article_numbers": [],
+          "candidate_operation_class": "multiple_paragraph_edits",
+          "status": "DRAFT_REVIEW_NOT_APPLIED"
+        },
+        {
+          "amendment_article": 40,
+          "existing_targets_or_anchors": [
+            "424"
+          ],
+          "new_article_numbers": [],
+          "candidate_operation_class": "multiple_paragraph_edits",
+          "status": "DRAFT_REVIEW_NOT_APPLIED"
+        },
+        {
+          "amendment_article": 41,
+          "existing_targets_or_anchors": [
+            "425",
+            "426",
+            "427",
+            "428"
+          ],
+          "new_article_numbers": [],
+          "candidate_operation_class": "multi_article_edit",
+          "status": "DRAFT_REVIEW_NOT_APPLIED"
+        },
+        {
+          "amendment_article": 42,
+          "existing_targets_or_anchors": [
+            "428"
+          ],
+          "new_article_numbers": [
+            "428-а",
+            "428-б",
+            "428-в"
+          ],
+          "candidate_operation_class": "insert_articles_and_heading",
+          "status": "DRAFT_REVIEW_NOT_APPLIED"
+        },
+        {
+          "amendment_article": 43,
+          "existing_targets_or_anchors": [
+            "430"
+          ],
+          "new_article_numbers": [],
+          "candidate_operation_class": "textual_edit",
+          "status": "DRAFT_REVIEW_NOT_APPLIED"
+        },
+        {
+          "amendment_article": 44,
+          "existing_targets_or_anchors": [
+            "432"
+          ],
+          "new_article_numbers": [],
+          "candidate_operation_class": "textual_edit",
+          "status": "DRAFT_REVIEW_NOT_APPLIED"
+        },
+        {
+          "amendment_article": 45,
+          "existing_targets_or_anchors": [
+            "435"
+          ],
+          "new_article_numbers": [],
+          "candidate_operation_class": "multiple_paragraph_edits",
+          "status": "DRAFT_REVIEW_NOT_APPLIED"
+        },
+        {
+          "amendment_article": 46,
+          "existing_targets_or_anchors": [
+            "438"
+          ],
+          "new_article_numbers": [],
+          "candidate_operation_class": "textual_edit",
+          "status": "DRAFT_REVIEW_NOT_APPLIED"
+        },
+        {
+          "amendment_article": 47,
+          "existing_targets_or_anchors": [
+            "461"
+          ],
+          "new_article_numbers": [],
+          "candidate_operation_class": "renumber_and_insert_paragraphs",
+          "status": "DRAFT_REVIEW_NOT_APPLIED"
+        },
+        {
+          "amendment_article": 48,
+          "existing_targets_or_anchors": [
+            "467"
+          ],
+          "new_article_numbers": [],
+          "candidate_operation_class": "textual_edit",
+          "status": "DRAFT_REVIEW_NOT_APPLIED"
+        },
+        {
+          "amendment_article": 49,
+          "existing_targets_or_anchors": [
+            "473"
+          ],
+          "new_article_numbers": [],
+          "candidate_operation_class": "textual_edit",
+          "status": "DRAFT_REVIEW_NOT_APPLIED"
+        },
+        {
+          "amendment_article": 50,
+          "existing_targets_or_anchors": [],
+          "new_article_numbers": [],
+          "candidate_operation_class": "transition",
+          "status": "DRAFT_REVIEW_NOT_APPLIED"
+        },
+        {
+          "amendment_article": 51,
+          "existing_targets_or_anchors": [],
+          "new_article_numbers": [],
+          "candidate_operation_class": "commencement",
+          "status": "DRAFT_REVIEW_NOT_APPLIED"
+        }
+      ]
+    },
+    "date_review": {
+      "article50": "Case filing date matters; preserve transitional law.",
+      "article51": "Source states the new point 17 in article 343(2) was added by amendment article 11; actual adding directive is article 25. Do not silently fix; legal review required.",
+      "earlier_application_conditional_amending_articles": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "ldbis_application_from": "2027-01-18",
+      "secondary_application_from": "2027-01-16",
+      "automatic_cutover_authorized": false
+    },
+    "court_screening": [
+      {
+        "case": "У.бр.123/2021",
+        "date": "2022-09-27",
+        "finding": "Dismissed initiative concerning 146(2),(3); no text change in this ruling.",
+        "url": "https://ustavensud.mk/2022/09/%D1%83-%D0%B1%D1%80-1232021/"
+      },
+      {
+        "case": "У.бр.147/2024",
+        "date": "2024-10-02",
+        "finding": "Official session report states dismissal concerning 146(3),410-а,429-а; no text change in reported disposition.",
+        "url": "https://ustavensud.mk/2024/10/%D1%81%D0%BE%D0%BE%D0%BF%D1%88%D1%82%D0%B5%D0%BD%D0%B8%D0%B5-%D0%BF%D0%BE-%D0%BE%D0%B4%D1%80%D0%B6%D0%B0%D0%BD%D0%B0%D1%82%D0%B0-26-%D1%81%D0%B5%D0%B4%D0%BD%D0%B8%D1%86%D0%B0/"
+      }
+    ],
+    "checks": {
+      "local_r1_verifier": "PASS",
+      "local_r2_verifier": "PASS",
+      "zip_integrity": "PASS",
+      "native_amendment_engine": "NOT_RUN",
+      "native_corpus_validator": "NOT_RUN",
+      "constitutional_review": "PARTIAL",
+      "official_pdf_byte_match": "NOT_VERIFIED",
+      "d1_import": "NOT_RUN",
+      "live_free_runtime": "NOT_RUN"
+    },
+    "human_gate": "pending",
+    "production_authorized": false
   }
 }
