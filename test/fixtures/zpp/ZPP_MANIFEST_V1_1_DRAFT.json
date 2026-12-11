@@ -759,5 +759,87 @@
     },
     "human_gate": "pending",
     "production_authorized": false
+  },
+  "_source_intake_r3": {
+    "revision": "2026-12-11.r3",
+    "status": "HELD_DRAFT_OPERATIONS_NOT_FOR_IMPORT",
+    "parent_evidence_sha256": "4e1da5c876188b79d3e7f694dc08011e4be4a31b255fab46768953d0df18b222",
+    "local_bundle": {
+      "name": "AI_ADVOKAT_ZPP_OPERATION_DRAFT_R3_2026-12-11.zip",
+      "sha256": "d7661b58d2ea994851204a1b12704f7d31e117b575e320ecafe31150a96d8d5a",
+      "repository_contains_bundle": false
+    },
+    "draft_operations_sha256": "7153e208b8747ee38ce806ad164a7bece49d58f53f374011ed4c05c4bb9a4ccb",
+    "report_sha256": "f7a07edc3f313fca289d86220fe761f6e1a0860d3081b1abbde275ea9a174dbb",
+    "reviewed_directives": 51,
+    "unblocked_candidate_directives": 37,
+    "blocked_directives": [
+      8,
+      9,
+      10,
+      14,
+      17,
+      24,
+      25,
+      28,
+      29,
+      30,
+      31,
+      42,
+      50,
+      51
+    ],
+    "candidate_native_shaped_operations": 72,
+    "local_checked_text_operations": 70,
+    "non_text_records_not_applied": 2,
+    "protected_old_articles_unchanged": [
+      "184",
+      "274",
+      "317",
+      "322"
+    ],
+    "blockers": {
+      "structural_headings": [
+        8,
+        10,
+        14,
+        17,
+        29,
+        30,
+        42
+      ],
+      "paragraph_numbering": [
+        9
+      ],
+      "literal_target_missing": [
+        24
+      ],
+      "literal_duplication": [
+        31
+      ],
+      "punctuation_review": [
+        28
+      ],
+      "transition_or_reference": [
+        25,
+        50,
+        51
+      ],
+      "court_review": "partial",
+      "official_source_byte_matching": "unverified"
+    },
+    "verification": {
+      "source_integrity": "PASS",
+      "local_draft_reproduction": "PASS",
+      "negative_literal_tests": "3/3 PASS",
+      "zip_crc": "PASS",
+      "native_parser_engine_validator": "NOT_RUN",
+      "staging_d1": "NOT_RUN",
+      "live_free_runtime": "NOT_RUN"
+    },
+    "human_gate": "pending",
+    "production_authorized": false,
+    "runtime_enabled": false,
+    "native_input_generated": false
   }
 }
