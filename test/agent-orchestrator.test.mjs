@@ -918,3 +918,15 @@ test("case prediction and whole-case follow-ups stay in governed legal strategy 
     assert.equal(plan.legalIntelligenceEngine.authority_and_human_gate.human_review_required,true,q);
   }
 });
+
+test("orchestrator distinguishes mailbox inventory evidence from locked notification dispatch", () => {
+  const readiness = orchestratorRuntimeReadiness({});
+  assert.equal(readiness.mailboxCommunication.provisioned,20);
+  assert.equal(readiness.mailboxCommunication.agentMailboxes,11);
+  assert.equal(readiness.mailboxCommunication.manualRoundTrips,2);
+  assert.equal(readiness.mailboxCommunication.automatedTransportVerified,0);
+  assert.equal(readiness.mailboxCommunication.liveProviderQuery,false);
+  assert.equal(readiness.mailboxCommunication.automatedDispatch,"locked_no_mailbox_transport");
+  assert.equal(readiness.internalNotifications.dispatch,"locked_no_runtime_entrypoint");
+  assert.equal(readiness.humanGate,"required");
+});

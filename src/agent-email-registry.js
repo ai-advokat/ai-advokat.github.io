@@ -1,5 +1,7 @@
 // Communication registry v1 — inventory, not provisioning or sending authority.
+// Notification template version is unchanged; inventory evidence has its own revision.
 export const EMAIL_REGISTRY_VERSION = "1.0.0";
+export const MAILBOX_INVENTORY_REVISION = "2026-12-11.r1";
 export const MAILBOX_DOMAIN = "aiadvokat16.mk";
 export const NOTIFICATION_DOMAIN = "notify.aiadvokat16.mk";
 export const INTERNAL_DESTINATION = "aiadvokat16@gmail.com";
@@ -105,11 +107,57 @@ const rows = [
     "Законски промени"
   ]
 ];
-export const MAILBOX_REGISTRY = Object.freeze(rows.map(([id, kind, label]) => Object.freeze({
-  id, kind, label, address: id + "@" + MAILBOX_DOMAIN,
-  status: "awaiting_provider_provisioning",
-  receiveVerified: false, sendVerified: false
-})));
+// Operator-supplied Telekom List User, 2026-12-11: 21 total accounts including
+// admin. Latest pages 1-20 show every registry identity except zoran, which
+// was explicitly present on the preceding complete 17-account list that day.
+// This is a dated evidence snapshot, not a live provider query.
+const latestListed = new Set([
+  "academy","advokat","billing","casepilot","danoci","dogovori","info",
+  "izvrsitel","konsolidator","mediator","monitoring","notar","office",
+  "partners","research","sande","security","sudija","support"
+]);
+const manualTests = Object.freeze({
+  info: Object.freeze({date:"2026-12-10", route:"external_gmail_round_trip"}),
+  konsolidator: Object.freeze({date:"2026-12-11", route:"internal_info_round_trip"})
+});
+export const MAILBOX_REGISTRY = Object.freeze(rows.map(([id, kind, label]) => {
+  const provisioningEvidence = latestListed.has(id) ? "operator_list_user_2026_12_11"
+    : id === "zoran" ? "operator_prior_list_user_2026_12_11" : null;
+  const manualTest = Object.hasOwn(manualTests,id) ? manualTests[id] : null;
+  return Object.freeze({
+    id, kind, label, address: id + "@" + MAILBOX_DOMAIN,
+    status: provisioningEvidence ? "provisioned_operator_evidence" : "awaiting_provider_provisioning",
+    provisioningEvidence, manualTest,
+    receiveVerified: manualTest !== null, sendVerified: manualTest !== null,
+    automatedTransportVerified: false
+  });
+}));
+export const MAILBOX_PROVIDER_SNAPSHOT = Object.freeze({
+  date:"2026-12-11", source:"operator_telekom_admin_list",
+  totalAccounts:21, adminAccounts:1, maxAccounts:50, remainingAccounts:29,
+  liveQuery:false
+});
+
+// Exact canonical identities only. No mapping from jurisdiction roles or
+// free-text addresses; no credential, transport, or dispatch permission.
+export function resolveMailboxIdentity(id) {
+  return typeof id === "string" ? MAILBOX_REGISTRY.find(row => row.id === id) ?? null : null;
+}
+export function mailboxCommunicationReadiness() {
+  return Object.freeze({
+    revision:MAILBOX_INVENTORY_REVISION,
+    evidenceDate:MAILBOX_PROVIDER_SNAPSHOT.date,
+    evidenceSource:MAILBOX_PROVIDER_SNAPSHOT.source,
+    liveProviderQuery:false,
+    total:MAILBOX_REGISTRY.length,
+    provisioned:MAILBOX_REGISTRY.filter(row => row.status === "provisioned_operator_evidence").length,
+    agentMailboxes:MAILBOX_REGISTRY.filter(row => row.kind === "agent" && row.status === "provisioned_operator_evidence").length,
+    manualRoundTrips:MAILBOX_REGISTRY.filter(row => row.receiveVerified && row.sendVerified).length,
+    automatedTransportVerified:0,
+    automatedDispatch:"locked_no_mailbox_transport",
+    humanGate:"required"
+  });
+}
 export const NOTIFICATION_IDENTITIES = Object.freeze([
   "system", "analizator", "prediktor", "academy",
   ...MAILBOX_REGISTRY.filter(r => r.kind === "agent").map(r => r.id)

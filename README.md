@@ -122,12 +122,12 @@ User-facing help, Human Gate explanation, privacy-safe usage, membership onboard
 
 - Official domain: `aiadvokat16.mk`
 - Application: https://app.aiadvokat16.mk/
-- Intended primary contact: `info@aiadvokat16.mk` — awaiting mailbox provisioning and send/receive verification; not yet a working contact address.
+- Intended primary contact: `info@aiadvokat16.mk` — operator-provided WebMail round-trip with Gmail verified 10 December 2026; public contact link change requires separate approval.
 - Temporary working contact: aiadvokat16@gmail.com.
 - Legacy contact (delivery not reverified in this release): aiadvokat@outlook.com.
 - System notification domain: `notify.aiadvokat16.mk` — outbound REST test delivered on 9 December 2026, as reported by the operator; not an inbound mailbox service.
 
-The target inventory of 20 domain mailboxes is recorded in [`src/agent-email-registry.js`](src/agent-email-registry.js). Switch public contact links only after provider provisioning and individual delivery verification. Do not send confidential case material to general contact or notification addresses.
+The dated inventory of 20 domain mailboxes is recorded in [`src/agent-email-registry.js`](src/agent-email-registry.js). On 11 December 2026, operator-provided admin evidence shows 21 accounts including admin; manual round trips recorded for info and konsolidator only. Programmatic mailbox communication is not enabled. Switch public contact links only after individual delivery verification and Human Gate. Do not send confidential case material to general contact or notification addresses.
 
 ## Legal integrity
 
