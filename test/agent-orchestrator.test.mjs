@@ -921,8 +921,8 @@ test("case prediction and whole-case follow-ups stay in governed legal strategy 
 
 test("orchestrator distinguishes mailbox inventory evidence from locked notification dispatch", () => {
   const readiness = orchestratorRuntimeReadiness({});
-  assert.equal(readiness.mailboxCommunication.provisioned,20);
-  assert.equal(readiness.mailboxCommunication.agentMailboxes,11);
+  assert.equal(readiness.mailboxCommunication.provisioned,22);
+  assert.equal(readiness.mailboxCommunication.agentMailboxes,13);
   assert.equal(readiness.mailboxCommunication.manualRoundTrips,2);
   assert.equal(readiness.mailboxCommunication.automatedTransportVerified,0);
   assert.equal(readiness.mailboxCommunication.liveProviderQuery,false);

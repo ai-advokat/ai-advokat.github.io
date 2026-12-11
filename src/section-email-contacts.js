@@ -1,6 +1,6 @@
 // Section contact routing, not transport or runtime agent creation.
 import { MAILBOX_REGISTRY, resolveMailboxIdentity } from "./agent-email-registry.js";
-export const SECTION_EMAIL_REVISION = "2026-12-11.r1";
+export const SECTION_EMAIL_REVISION = "2026-12-11.r2";
 const rows = [
   [
     "info",
@@ -121,7 +121,9 @@ const rows = [
     "consolidator/index.html",
     "Следење законски промени",
     "public"
-  ]
+  ],
+  ["analizator", "index.html", "Правен анализатор", "public"],
+  ["prediktor", "index.html", "Правен предиктор", "public"]
 ];
 export const SECTION_EMAIL_MAP = Object.freeze(rows.map(([id,page,title,visibility]) => {
   const mailbox = resolveMailboxIdentity(id);
