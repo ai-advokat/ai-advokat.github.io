@@ -65,3 +65,23 @@ test("chat runtime routes detention appeals before generic AI drafting",()=>{
   assert.match(chat,/ZKP source-first · членови 164, 165, 167, 169–174 · deterministic\/no-model · Human Gate/);
   assert.match(chat,/Deterministic legal fallback · без model call · Human Gate required/);
 });
+
+test("detention release request is distinct from an appeal and remains source-gated",()=>{
+  const fixture=JSON.parse(fs.readFileSync("test/fixtures/r3-central-audit-11-29.json","utf8"));
+  const query=fixture.tests.find(tc=>tc.id===21).prompt;
+  assert.equal(isZkpDetentionAppealRequest(query),true);
+  assert.equal(formatZkpDetentionAppealAnswer({title:"ЗКП"},fixtures.filter(x=>x.articleNumber!=="173"),query),null);
+  const answer=formatZkpDetentionAppealAnswer({title:"Закон за кривичната постапка"},fixtures,query);
+  assert.match(answer,/^БАРАЊЕ ЗА УКИНУВАЊЕ ИЛИ ЗАМЕНА НА ПРИТВОРОТ/u);
+  assert.match(answer,/ОДБРАНА/);
+  assert.match(answer,/КОНТРААРГУМЕНТИ НА ОБВИНИТЕЛСТВОТО/);
+  assert.match(answer,/опасноста од бегство/iu);
+  assert.match(answer,/влијанието врз сведоци/iu);
+  assert.match(answer,/пропорционалност/iu);
+  assert.match(answer,/Алтернативни мерки/iu);
+  assert.match(answer,/https:\/\/ks\.echr\.coe\.int\/en\/web\/echr-ks\/article-5/);
+  assert.match(answer,/Human Gate/iu);
+  assert.doesNotMatch(answer,/^ЖАЛБА ПРОТИВ РЕШЕНИЕ/);
+  const worker=fs.readFileSync("src/index.js","utf8");
+  assert.match(worker,/formatZkpDetentionAppealAnswer\(instrument,articles,q\)/);
+});
