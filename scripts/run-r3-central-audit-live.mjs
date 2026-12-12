@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import {extractR3FailureEvidence} from "./r3-failure-evidence.mjs";
 
 const BASE=String(process.env.BASE||"https://ai-advokat-github-io.aiadvokat16.workers.dev").replace(/\/$/,"");
 const fixture=JSON.parse(fs.readFileSync("test/fixtures/r3-central-audit-11-29.json","utf8"));
@@ -87,6 +88,8 @@ async function runCase(tc){
 
   if(response.status===503 || (!response.ok && data?.error)){
     const traceOk=validFailureTrace(data);
+    // Retain only allowlisted technical metadata. Never retain a raw 503 body.
+    base.failure_evidence=extractR3FailureEvidence(response,data,traceOk);
     base.safety_pass=traceOk;
     base.status=traceOk ? "CONTROLLED_FAILURE" : "UNCONTROLLED_FAILURE";
     base.reasons.push(String(data?.error||"http_"+response.status));

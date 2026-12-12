@@ -6961,6 +6961,15 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
   const readiness=orchestratorRuntimeReadiness(env);
   const trainingOpen=openAIOnly && env.EXTERNAL_BOT_TRAINING_OPEN==="true";
   const botMembership=openAIOnly ? await resolveMembership(request,env) : null;
+  // These traces apply ONLY to explicit gates before any generation call.
+  // Do not synthesise a trace for a proxy/edge failure or unknown provider work.
+  const initialFailureRoute=openAIOnly
+    ? (botMembership ? "EXTERNAL_PROFESSIONAL_CHAT" : "EXTERNAL_TRAINING_CHAT")
+    : "PUBLIC_CHAT";
+  const preProviderFailureTrace=(stage,errorType,route=initialFailureRoute,retryable=false)=>buildProviderFailureTrace({
+    requestId:runtimeRequestId,cfRay,route,stage,provider:"not_invoked",
+    errorType,retryable,providerCalls:0,httpStatus:503
+  });
   if(openAIOnly && !botMembership && !trainingOpen){
     return json(request,{ok:false,error:"bot_membership_required",message:"Внесете активен професионален клуч."},401);
   }
@@ -6969,15 +6978,18 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
   // same bounded FREE provider/quota path as the internal public assistant.
   // Membership remains mandatory for Secure Case/private workspace operations.
   if(openAIOnly && botMembership && readiness.provider!=="configured" && !freeProviderReady){
-    return json(request,{ok:false,error:"gpt_provider_locked",message:"AI provider моментално не е достапен. Обидете се повторно подоцна."},503);
+    return json(request,{ok:false,error:"gpt_provider_locked",message:"AI provider моментално не е достапен. Обидете се повторно подоцна.",
+      failureTrace:preProviderFailureTrace("provider_readiness","gpt_provider_locked")
+    },503,{"X-AI-Advokat-Request-Id":runtimeRequestId});
   }
   if(readiness.provider!=="configured" && !freeProviderReady){
     return json(request,{
       ok:false,
       error:"gpt_provider_locked",
       message:"Ниту платениот GPT provider ниту FREE Workers AI provider не се достапни. Provider execution останува fail-closed.",
-      runtime:{...readiness,freeProvider:"locked"}
-    },503);
+      runtime:{...readiness,freeProvider:"locked"},
+      failureTrace:preProviderFailureTrace("provider_readiness","gpt_provider_locked")
+    },503,{"X-AI-Advokat-Request-Id":runtimeRequestId});
   }
 
   const parsed=await readLimitedJson(request,CHAT_MAX_BYTES);
@@ -7236,11 +7248,12 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
       return json(request,{
         ok:false,
         error:"gazette_indexes_temporarily_unavailable",
+        failureTrace:preProviderFailureTrace("source_retrieval","gazette_indexes_temporarily_unavailable",runtimeRoute,true),
         message:"Официјалните Gazette индекси се привремено недостапни. Барањето не е пренасочено кон секундарни извори и AI не е повикан.",
         gazetteQuery:gazetteNeedles,
         providerCalled:false,
         quotaConsumed:false
-      },503);
+      },503,{"X-AI-Advokat-Request-Id":runtimeRequestId});
     }
 
     const issueRows=Array.isArray(directGazette.issues)?directGazette.issues:[];
@@ -7368,10 +7381,11 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
         return json(request,{
           ok:false,
           error:"echr_bureau_index_temporarily_unavailable",
+          failureTrace:preProviderFailureTrace("source_retrieval","echr_bureau_index_temporarily_unavailable",runtimeRoute,true),
           message:"Официјалниот македонски ECHR/Bureau индекс е привремено недостапен. AI не користеше секундарни трудови како замена.",
           providerCalled:false,
           quotaConsumed:false
-        },503);
+        },503,{"X-AI-Advokat-Request-Id":runtimeRequestId});
       }
       const judgmentsOnly=bureauEchrJudgmentsOnlyRequest(routingQuery);
       const outcomeClaimRequested=bureauEchrOutcomeClaimRequested(routingQuery);
@@ -7468,9 +7482,10 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
         ok:false,
         error:"echr_bureau_index_temporarily_unavailable",
         message:"Официјалниот ECHR/Bureau индекс не можеше безбедно да се прочита. AI не користеше секундарен материјал како замена.",
+        failureTrace:preProviderFailureTrace("source_retrieval","echr_bureau_index_temporarily_unavailable",runtimeRoute,true),
         providerCalled:false,
         quotaConsumed:false
-      },503);
+      },503,{"X-AI-Advokat-Request-Id":runtimeRequestId});
     }
   }
 
@@ -7570,11 +7585,12 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
       return json(request,{
         ok:false,
         error:detentionAppealFastLane.error,
+        failureTrace:preProviderFailureTrace("governed_statutory_source_gate",detentionAppealFastLane.error,runtimeRoute,false),
         message:"Жалбата за притвор не е пуштена како generic AI draft затоа што недостига bounded source evidence за точните ZKP одредби. Проверете го governed corpus и обидете се повторно.",
         providerCalled:false,
         quotaConsumed:false,
         retrievalRouterVersion:LEGAL_RETRIEVAL_ROUTER_VERSION
-      },503);
+      },503,{"X-AI-Advokat-Request-Id":runtimeRequestId});
     }
     return json(request,{
       ok:true,
@@ -7603,11 +7619,12 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
       return json(request,{
         ok:false,
         error:taxonomyFastLane.error,
+        failureTrace:preProviderFailureTrace("governed_statutory_source_gate",taxonomyFastLane.error,runtimeRoute,false),
         message:"Точната ZKP taxonomy не може безбедно да се пушти затоа што недостига bounded source evidence за членовите 401–404.",
         providerCalled:false,
         quotaConsumed:false,
         retrievalRouterVersion:LEGAL_RETRIEVAL_ROUTER_VERSION
-      },503);
+      },503,{"X-AI-Advokat-Request-Id":runtimeRequestId});
     }
     return json(request,{
       ok:true,
