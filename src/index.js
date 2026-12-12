@@ -6339,7 +6339,10 @@ async function runFreeWorkersAIChat(env,{q,attachments=[],history=[],corpusConte
   let deterministicLanguageFallbackUsed=false;
   let deterministicLanguageFallbackReason=null;
 
-  if(formalDraft && shouldUseDeterministicFormalDraftRecovery(finalText,{userText:q})){
+  if(formalDraft && shouldUseDeterministicFormalDraftRecovery(finalText,{
+    userText:q,
+    allowFictionalPartyRecovery:!converted.documents.length && !safeHistory.length && !governed
+  })){
     const fallbackText=
       deterministicFictionalPublicFalseInformationDraftFallback({userText:q})
       || deterministicFormalDraftCapacityFallback({userText:q});

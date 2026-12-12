@@ -80,12 +80,15 @@ export function isFictionalPublicFalseInformationLawsuitRequest(userText){
 const FORMAL_DRAFT_RECOVERY_REQUEST_RE=/(?:изработи|подготви|направи|напиши|состави|работен\s+нацрт|судск(?:а|о)\s+наплат|ту[жѓ]б|жалб|приговор|опомена|поднесок|полномош|правно\s+мислење)/iu;
 
 function normalisedMonetaryAmounts(text){
-  return [...String(text||"").normalize("NFKC").matchAll(/\d{1,3}(?:[.\s]\d{3})+(?:,\d+)?|\d{4,}/gu)]
+  // Mask calendar dates before comparing amounts so a year cannot trigger recovery.
+  const withoutDates=String(text||"").normalize("NFKC")
+    .replace(/(?<!\d)(?:0?[1-9]|[12]\d|3[01])([./-])(?:0?[1-9]|1[0-2])\1\d{4}(?!\d)/gu," ");
+  return [...withoutDates.matchAll(/\d{1,3}(?:[.\s]\d{3})+(?:,\d+)?|\d{4,}/gu)]
     .map(match=>String(match[0]||"").replace(/\D/gu,""))
     .filter(Boolean);
 }
 
-export function shouldUseDeterministicFormalDraftRecovery(text,{userText=""}={}){
+export function shouldUseDeterministicFormalDraftRecovery(text,{userText="",allowFictionalPartyRecovery=false}={}){
   const input=String(userText||"").normalize("NFKC");
   if(!isFormalLegalDraftRequest(input) || !FORMAL_DRAFT_RECOVERY_REQUEST_RE.test(input)) return false;
 
@@ -93,6 +96,17 @@ export function shouldUseDeterministicFormalDraftRecovery(text,{userText=""}={})
   // A requested legal instrument that ends before a minimally usable structure
   // is complete is treated as an incomplete provider generation, not a valid draft.
   if(clean.length<500) return true;
+
+  // A long, grammatical answer can still omit a mandatory party section.
+  // The extra recovery lane is opt-in from the source-free FREE call site.
+  // Do not replace an actual matter or a governed document with a fictional
+  // example. Mere mentions in the narrative do not constitute party fields.
+  if(allowFictionalPartyRecovery && isFictionalPublicFalseInformationLawsuitRequest(input)
+      && input.length<=250 && !/[\d:„“"«»]|(?:^|[^\p{L}])(?:анонимиз|реалн|вистинск)/iu.test(input)){
+    const claimant=/^[ \t]*(?:\d+[.)][ \t]*)?тужител(?:от)?[ \t]*(?:[:–—-]|$)/imu.test(clean);
+    const defendant=/^[ \t]*(?:\d+[.)][ \t]*)?тужен(?:иот)?[ \t]*(?:[:–—-]|$)/imu.test(clean);
+    if(!claimant || !defendant) return true;
+  }
 
   // User-supplied monetary facts are evidence, not optional prose. If a formal
   // draft silently loses such a fact, recover with the bounded deterministic
