@@ -65,3 +65,25 @@ test("public pack reduces pending units without bypassing completion or persisti
   assert.match(live,/timeout:120000/);
   assert.match(live,/translationState==="ready"/);
 });
+
+test("Albanian ordinary words and No Voice are not misclassified as case identifiers",()=>{
+  const inv=buildPublicUiInventory({sourceRevision:"c".repeat(40),language:"sq",sources:[
+    "Notarised copy","No Voice","Enter the legal norm","No. C-123/45","48 hours"
+  ]});
+  const review={language:"sq",sourceRevision:inv.sourceRevision,inventorySha256:inv.inventorySha256,
+    review:{status:"approved",reviewedBy:"TEST FIXTURE ONLY",reviewedAt:"2026-12-12"},
+    entries:[
+      {source:"Notarised copy",text:"Kopje e noterizuar"},
+      {source:"No Voice",text:"Pa zë"},
+      {source:"Enter the legal norm",text:"Shënoni normën juridike"},
+      {source:"No. C-123/45",text:"No. C-123/45"},
+      {source:"48 hours",text:"48 orë"}
+    ]
+  };
+  const pack=compileReviewedPublicUiPack(inv,review);
+  assert.equal(validateReviewedPublicUiPack(pack,"sq")["Notarised copy"],"Kopje e noterizuar");
+  for(const [source,text] of [["No. C-123/45","No. D-123/45"],["48 hours","24 orë"]]){
+    assert.throws(()=>compileReviewedPublicUiPack(inv,{...review,entries:review.entries.map(r=>r.source===source?{source,text}:r)}));
+  }
+  assert.throws(()=>compileReviewedPublicUiPack(inv,{...review,review:{status:"pending"}}));
+});
