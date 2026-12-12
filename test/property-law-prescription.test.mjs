@@ -4,6 +4,7 @@ import fs from "node:fs";
 import {
   PROPERTY_LAW_PRESCRIPTION_VERSION,
   isPropertyPrescriptionQuery,
+  isPropertyPrescriptionDraftRequest,
   formatPropertyPrescriptionAnswer,
   propertyPrescriptionLegalSources
 } from "../src/property-law-prescription.js";
@@ -67,4 +68,21 @@ test("central prompt never interprets odrzuvacka as ordinary maintenance",()=>{
   assert.match(prompt,/MACEDONIAN LEGAL TERM RESOLUTION — ОДРЖУВАЧКА/);
   assert.match(prompt,/Never interpret одржувачка as ordinary maintenance\/upkeep/);
   assert.match(prompt,/стварно право/);
+});
+
+test("property dispute analysis does not mistake competing arguments for a lawsuit",()=>{
+  const fixture=JSON.parse(fs.readFileSync("test/fixtures/r3-central-audit-11-29.json","utf8"));
+  const query=fixture.tests.find(tc=>tc.id===14).prompt;
+  assert.equal(isPropertyPrescriptionDraftRequest(query),false);
+  assert.equal(isPropertyPrescriptionDraftRequest("Состави тужба за утврдување сопственост по одржувачка"),true);
+  const answer=formatPropertyPrescriptionAnswer(query);
+  assert.match(answer,/^ОДРЖУВАЧКА/);
+  assert.match(answer,/Владетел:/);
+  assert.match(answer,/Запишан сопственик:/);
+  assert.match(answer,/Сведоци:/);
+  assert.match(answer,/Вештачење:/);
+  assert.match(answer,/АЛТЕРНАТИВНИ ИСХОДИ/);
+  assert.match(answer,/не се дава процент на успех/iu);
+  assert.doesNotMatch(answer,/^ТУЖБА ЗА УТВРДУВАЊЕ/);
+  assert.match(worker,/const propertyDraft=isPropertyPrescriptionDraftRequest\(routingQuery\)/);
 });

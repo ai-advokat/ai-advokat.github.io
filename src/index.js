@@ -195,6 +195,7 @@ import {
 import {
   PROPERTY_LAW_PRESCRIPTION_VERSION,
   isPropertyPrescriptionQuery,
+  isPropertyPrescriptionDraftRequest,
   formatPropertyPrescriptionAnswer,
   propertyPrescriptionLegalSources
 } from "./property-law-prescription.js";
@@ -3170,7 +3171,7 @@ async function zkpDetentionAppealFastLane(env,q){
     attachReviewedArticleRepresentation("mk:zkp",normalizeArticle(row),{referenceDate:null}),
     {referenceDate:null}
   ));
-  const answer=formatZkpDetentionAppealAnswer(instrument,articles);
+  const answer=formatZkpDetentionAppealAnswer(instrument,articles,q);
   if(!answer) return {ok:false,error:"zkp_detention_source_gap",instrument,decision,articleCount:articles.length};
   const versionInfo=summarizeVersion(decision.version,articles.length);
   const legalSources=articles.map(article=>({
@@ -7476,7 +7477,7 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
   if(isPropertyPrescriptionQuery(routingQuery)){
     const answer=formatPropertyPrescriptionAnswer(routingQuery);
     if(answer){
-      const propertyDraft=isFormalLegalDraftRequest(routingQuery);
+      const propertyDraft=isPropertyPrescriptionDraftRequest(routingQuery);
       return json(request,{
         ok:true,
         answer,
