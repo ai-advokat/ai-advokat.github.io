@@ -12,6 +12,9 @@ on:
       - "test/proactive-dual-conversation.test.mjs"
       - "scripts/translator-layered-live-smoke.mjs"
       - "scripts/translator-browser-candidate-regression.mjs"
+      - "scripts/build-ui-translation-pack.mjs"
+      - "assets/ui-translation-pack.mjs"
+      - "data/ui-translations/**"
       - "scripts/dual-chat-browser-candidate-regression.mjs"
       - ".github/workflows/translator-layered-production-acceptance.yml"
   workflow_run:
@@ -63,6 +66,15 @@ jobs:
       - name: Verify candidate real-browser MK-to-SQ translation and partial-state truth
         if: ${{ github.event_name == 'pull_request' }}
         run: node scripts/translator-browser-candidate-regression.mjs
+
+      - name: Upload clean public UI source inventory for review
+        if: ${{ github.event_name == 'pull_request' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-ui-translation-inventory-sq
+          retention-days: 30
+          if-no-files-found: error
+          path: /tmp/ui-translation-inventory-sq.json
 
       - name: Verify R19 internal and external chat browsers survive blocked optional guides
         if: ${{ github.event_name == 'pull_request' }}

@@ -3,7 +3,9 @@
 // This is *not* a live provider acceptance substitute.
 import assert from "node:assert/strict";
 import {createServer} from "node:http";
-import {readFile} from "node:fs/promises";
+import {readFile,writeFile} from "node:fs/promises";
+import {execFileSync} from "node:child_process";
+import {buildPublicUiInventory} from "./build-ui-translation-pack.mjs";
 import path from "node:path";
 import {chromium} from "playwright-core";
 
@@ -42,6 +44,10 @@ try{
     page.on("pageerror",e=>pageErrors.push(String(e?.message||e).slice(0,300)));
     page.on("console",m=>{if(m.type()==="error")pageErrors.push(m.text().slice(0,220));});
     let requests=0;
+    const publicInventorySources=new Set();
+    // The inventory represents only the clean local public fixture, never a
+    // real user session. Disable any pre-existing pack for this baseline.
+    await page.route("**/data/ui-translations/*.json",route=>route.fulfill({status:404,body:"No pack in baseline fixture"}));
     let activeTranslationRequests=0;
     let peakTranslationRequests=0;
     let manualRetry=false;
@@ -60,6 +66,7 @@ try{
       if(scenario==="complete") await new Promise(resolve=>setTimeout(resolve,300));
       let items=[];
       try{items=JSON.parse(req.postData()||"{}").items||[];}catch{}
+      if(scenario==="complete") for(const row of items) publicInventorySources.add(row.text);
       const forcedFailure=["partial","rtl-partial"].includes(scenario)&&n>12&&!manualRetry;
       const malformedRows=scenario==="row-mismatch"&&n>12;
       network.push({batch:n,count:items.length,status:forcedFailure?503:200,malformedRows});
@@ -120,6 +127,10 @@ try{
       assert.ok(state.shell.includes(translatedMarker)||state.nav.includes(translatedMarker),"visible shell remained untranslated");
       assert.equal(String(state.shell).trim(),(translatedMarker+originalTopLine.slice(0,24)).trim(),
         "reordered row IDs corrupted the translated top-line source");
+      const sourceRevision=execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim();
+      const inventory=buildPublicUiInventory({sourceRevision,language:targetLanguage,sources:[...publicInventorySources]});
+      await writeFile("/tmp/ui-translation-inventory-sq.json",JSON.stringify(inventory,null,2)+"\n");
+      console.log(JSON.stringify({publicUiInventory:true,sourceRevision,language:targetLanguage,units:inventory.sources.length,inventorySha256:inventory.inventorySha256}));
     }else{
       assert.equal(state.state,"partial",JSON.stringify({state,network}));
       assert.equal(state.scope,"visible_shell_partial");

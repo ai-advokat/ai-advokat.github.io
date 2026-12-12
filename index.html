@@ -3181,7 +3181,26 @@
   }
 
   function uiTranslationCache(){
-    try{return JSON.parse(localStorage.getItem(UI_TRANSLATION_CACHE_PREFIX+siteLanguage)||"{}")||{};}catch{return {};}
+    const safe=Object.create(null);
+    try{
+      const stored=JSON.parse(localStorage.getItem(UI_TRANSLATION_CACHE_PREFIX+siteLanguage)||"{}");
+      if(stored&&typeof stored==="object"&&!Array.isArray(stored)){
+        for(const [source,text] of Object.entries(stored)){
+          if(typeof text==="string"&&text.trim()) safe[source]=text;
+        }
+      }
+    }catch{}
+    return safe;
+  }
+  let reviewedPublicUiPackPromise=null;
+  function reviewedPublicUiPack(){
+    if(!reviewedPublicUiPackPromise){
+      // Read only a same-origin, reviewed static pack. No user text is sent.
+      reviewedPublicUiPackPromise=import("/assets/ui-translation-pack.mjs")
+        .then(module=>module.loadReviewedPublicUiPack(siteLanguage))
+        .catch(()=>Object.create(null));
+    }
+    return reviewedPublicUiPackPromise;
   }
   function saveUiTranslationCache(cache){
     try{localStorage.setItem(UI_TRANSLATION_CACHE_PREFIX+siteLanguage,JSON.stringify(cache));}catch{}
@@ -3265,7 +3284,12 @@
     try{
       showUiTranslationStatus("Се подготвува преводот…");
       const units=collectUiTranslationUnits();
-      const cache=uiTranslationCache();
+      const liveCache=uiTranslationCache();
+      const publicPack=await reviewedPublicUiPack();
+      const cache=Object.assign(Object.create(null),liveCache,publicPack);
+      document.documentElement.dataset.translationPackMatches=String(
+        new Set(units.filter(unit=>Object.hasOwn(publicPack,unit.source)).map(unit=>unit.source)).size
+      );
       // The old all-or-nothing page transaction stayed blank for minutes while
       // hundreds of lower-page paragraphs consumed the UI translation budget.
       // Prioritise the visible shell and the explicitly selected language panel.
@@ -3396,8 +3420,13 @@
               continue;
             }
             uiTranslationFailureStreak=0;
-            items.forEach(item=>{cache[item.text]=byId.get(item.id);});
-            saveUiTranslationCache(cache);
+            items.forEach(item=>{
+              cache[item.text]=byId.get(item.id);
+              liveCache[item.text]=cache[item.text];
+            });
+            // Reviewed static entries are not copied to persistent browser
+            // cache; a changed/withdrawn pack must take effect on reload.
+            saveUiTranslationCache(liveCache);
             commitPriorityShell();
             // Once the priority shell is verified, progressively apply each
             // completed batch instead of hiding already validated translations
