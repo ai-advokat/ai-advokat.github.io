@@ -42,7 +42,11 @@ test("R24: browser maps translated text by exact row IDs, not array positions",(
 test("R24: client translation is bounded, quota-faithful and cannot falsely mark READY",()=>{
   const home=readFileSync("index.html","utf8");
   assert.match(home,/UI_TRANSLATION_MAX_ITEM_CHARS=1200/);
-  assert.match(home,/UI_TRANSLATION_PASS_BUDGET_MS=90000/);
+  // R4: 105s internal processing ceiling; live acceptance remains 120s.
+  assert.match(home,/UI_TRANSLATION_PASS_BUDGET_MS=105000/);
+  const live=readFileSync("scripts/translator-layered-live-smoke.mjs","utf8");
+  assert.match(live,/timeout:120000/);
+  assert.match(home,/UI_TRANSLATION_CLIENT_CONCURRENCY=6/);
   assert.match(home,/UI_TRANSLATION_REQUEST_TIMEOUT_MS=25000/);
   assert.match(home,/signal:AbortSignal\.timeout\(Math\.min\(UI_TRANSLATION_REQUEST_TIMEOUT_MS,remainingMs\)\)/);
   assert.match(home,/if\(translationFailed\|\|missingSources\.length\)/);

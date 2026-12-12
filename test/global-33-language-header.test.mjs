@@ -24,10 +24,11 @@ test("global and chat language selectors share one preference key",()=>{
 test("all non-MK languages including English use the bounded full-interface translation endpoint",()=>{
   assert.match(home,/\/api\/ui-translate/);
   assert.match(home,/translateGlobalInterface/);
-  // Keep contract assertions aligned with the bounded R20 batch budget.
+  // R4: six bounded browser requests; server-side limits remain unchanged.
   assert.match(home,/UI_TRANSLATION_BATCH_ITEMS=24/);
   assert.match(home,/UI_TRANSLATION_BATCH_CHARS=4800/);
-  assert.match(home,/UI_TRANSLATION_CLIENT_CONCURRENCY=3/);
+  assert.match(home,/UI_TRANSLATION_CLIENT_CONCURRENCY=6/);
+  assert.match(home,/Math\.min\(UI_TRANSLATION_CLIENT_CONCURRENCY,batches\.length\)/);
   assert.match(home,/batch\.length>=UI_TRANSLATION_BATCH_ITEMS/);
   assert.match(home,/nextChars>UI_TRANSLATION_BATCH_CHARS/);
   assert.match(home,/UI_TRANSLATION_PROVIDER_BACKOFF_MS=5000/);
