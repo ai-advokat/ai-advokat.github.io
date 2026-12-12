@@ -3149,11 +3149,13 @@
   const UI_TRANSLATION_CACHE_PREFIX="aiadvokat-ui-translations-v1:";
   const UI_TRANSLATION_BATCH_ITEMS=24;
   const UI_TRANSLATION_BATCH_CHARS=4800;
-  // Three bounded requests concurrently avoid minutes of serial UI translation.
-  // Server-side item concurrency and hourly caps remain independently enforced.
-  const UI_TRANSLATION_CLIENT_CONCURRENCY=3;
+  // R4: live evidence 48955511716 (attempt 2) completed only 17/32 batches
+  // within the previous 90s pass, with all returned responses HTTP 200.
+  // Six bounded browser requests improve throughput; Worker item concurrency,
+  // payload limits and the 48/hour per-language cap remain unchanged.
+  const UI_TRANSLATION_CLIENT_CONCURRENCY=6;
   const UI_TRANSLATION_MAX_ITEM_CHARS=1200; // matches Worker request validator
-  const UI_TRANSLATION_PASS_BUDGET_MS=90000;
+  const UI_TRANSLATION_PASS_BUDGET_MS=105000; // leaves 15s within the unchanged 120s live acceptance
   const UI_TRANSLATION_REQUEST_TIMEOUT_MS=25000;
   const UI_TRANSLATION_PROVIDER_BACKOFF_MS=5000;
   const UI_TRANSLATION_RATE_LIMIT_BACKOFF_MS=60000;

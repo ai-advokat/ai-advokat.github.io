@@ -42,6 +42,8 @@ try{
     page.on("pageerror",e=>pageErrors.push(String(e?.message||e).slice(0,300)));
     page.on("console",m=>{if(m.type()==="error")pageErrors.push(m.text().slice(0,220));});
     let requests=0;
+    let activeTranslationRequests=0;
+    let peakTranslationRequests=0;
     let manualRetry=false;
     await page.route("https://ai-advokat-github-io.aiadvokat16.workers.dev/**",async route=>{
       const req=route.request(),url=req.url();
@@ -50,6 +52,12 @@ try{
         return;
       }
       const n=++requests;
+      activeTranslationRequests+=1;
+      peakTranslationRequests=Math.max(peakTranslationRequests,activeTranslationRequests);
+      try{
+      // A deliberately non-instant transport tests that the six-worker pool
+      // actually overlaps requests; it is not a production latency estimate.
+      if(scenario==="complete") await new Promise(resolve=>setTimeout(resolve,300));
       let items=[];
       try{items=JSON.parse(req.postData()||"{}").items||[];}catch{}
       const forcedFailure=["partial","rtl-partial"].includes(scenario)&&n>12&&!manualRetry;
@@ -63,6 +71,9 @@ try{
         const translations=items.map(row=>({id:String(row.id),text:translatedMarker+String(row.text||"").slice(0,24)})).reverse();
         if(malformedRows && translations.length) translations.pop();
         await route.fulfill({status:200,contentType:"application/json",headers:{"access-control-allow-origin":"*"},body:JSON.stringify({ok:true,translations,provider:"fixture"})});
+      }
+      }finally{
+        activeTranslationRequests-=1;
       }
     });
     // Reproduce the user's actual selector change instead of just writing localStorage.
@@ -100,7 +111,9 @@ try{
     assert.ok(plannedBatches>0&&plannedBatches<=48,
       "page translation requires "+plannedBatches+" batches, exceeding the 48/hour language cap");
     assert.ok(requests<=48,"browser exceeded the 48/hour language cap");
+    assert.ok(peakTranslationRequests<=6,"browser exceeded bounded six-request concurrency");
     if(scenario==="complete"){
+      assert.equal(peakTranslationRequests,Math.min(6,plannedBatches),"delayed transport did not exercise the full bounded request pool");
       assert.equal(state.state,"ready",JSON.stringify({state,network}));
       assert.equal(state.lang,"sq","completed translation must identify its language");
       assert.equal(state.dir,"ltr","completed Albanian translation must be LTR");
@@ -117,7 +130,7 @@ try{
       if(scenario==="row-mismatch") assert.ok(network.some(row=>row.malformedRows),
         "missing-ID fixture never exercised response integrity guard");
     }
-    report.push({scenario,...state,translationRequests:requests,failedResponses:network.filter(r=>r.status!==200).length,nonFatalPageErrors:pageErrors.slice(0,5)});
+    report.push({scenario,...state,translationRequests:requests,peakTranslationRequests,failedResponses:network.filter(r=>r.status!==200).length,nonFatalPageErrors:pageErrors.slice(0,5)});
     if(scenario==="partial"){
       // A real DOM mutation may not silently reset a failed translation pass.
       // The explicit retry must preserve verified cache entries and finish only
