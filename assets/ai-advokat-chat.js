@@ -173,7 +173,7 @@
     languages:AI_ADVOCAT_LANGUAGES.map(x=>x.code)
   });
   bindLanguageSelector();
-  const voiceRuntimePromise=import("/assets/ai-advokat-voice.mjs?v=20261109-voice-r4")
+  const voiceRuntimePromise=import("/assets/ai-advokat-voice.mjs?v=20261109-voice-r4&resilience=20261213-r5")
     .then(mod=>mod.createAIAdvokatVoiceRuntime(window,{
       lang:selectedSpeechLocale(),
       transcriptionEndpoint:CHAT_API_BASE+"/api/voice/transcribe"

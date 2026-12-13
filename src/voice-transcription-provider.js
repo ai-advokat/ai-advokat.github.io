@@ -1,5 +1,16 @@
 export const VOICE_TRANSCRIPTION_MODEL="@cf/openai/whisper-large-v3-turbo";
 
+// Free Workers AI allocation resets at 00:00 UTC; a retry hint is not a
+// guarantee that service will be available after that time.
+export function voiceTranscriptionRetryAfterSeconds(error,now=Date.now()){
+  if(error==="voice_transcription_capacity_exhausted"){
+    const next=new Date(now);
+    next.setUTCHours(24,0,0,0);
+    return Math.max(1,Math.ceil((next.getTime()-now)/1000));
+  }
+  return error==="voice_transcription_provider_rate_limited"?60:0;
+}
+
 // Categorise upstream failures without returning provider raw error messages,
 // transcribed audio, credentials or service internals to a public client.
 export function classifyVoiceTranscriptionFailure(error){

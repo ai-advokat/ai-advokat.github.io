@@ -51,6 +51,22 @@ await check("public_chat_bundle_routes_voice_to_worker",async()=>{
   return {bundle:bundleUrl.pathname,bytes:js.length};
 });
 
+await check("external_chat_bundle_routes_voice_to_worker",async()=>{
+  const botUrl=new URL("/bot/",ROOT_URL);
+  botUrl.searchParams.set("mic_live",Date.now().toString());
+  const response=await fetch(botUrl,{headers:{"cache-control":"no-cache"},signal:AbortSignal.timeout(30000)});
+  if(!response.ok) throw new Error("external_bot_http_"+response.status);
+  const html=await response.text();
+  const match=html.match(/<script[^>]+src="([^"]*standalone-bot\.js[^"]*)"/i);
+  if(!match) throw new Error("external_bundle_not_found");
+  const url=new URL(match[1],botUrl);url.searchParams.set("mic_live",Date.now().toString());
+  const bundle=await fetch(url,{headers:{"cache-control":"no-cache"},signal:AbortSignal.timeout(30000)});
+  if(!bundle.ok) throw new Error("external_bundle_http_"+bundle.status);
+  const js=await bundle.text();
+  if(!js.includes('transcriptionEndpoint:base+"/api/voice/transcribe"')) throw new Error("external_voice_worker_endpoint_not_wired");
+  return {bundle:url.pathname,bytes:js.length};
+});
+
 await check("voice_cors_preflight",async()=>{
   const response=await fetch(WORKER_BASE+"/api/voice/transcribe",{
     method:"OPTIONS",
@@ -86,10 +102,16 @@ await check("workers_ai_whisper_live_transcription",async()=>{
   });
   let data=null;
   try{data=await response.json();}catch{}
-  if(response.status!==200) throw new Error("transcribe_http_"+response.status+":"+JSON.stringify(data));
+  if(response.status!==200){
+    // A quota refusal is a real live failure, not a successful transcript.
+    throw new Error("transcribe_http_"+response.status+":"+JSON.stringify({
+      ok:data?.ok===true,error:data?.error||null,retryAfter:response.headers.get("retry-after")
+    }));
+  }
   if(data?.ok!==true) throw new Error("transcribe_not_ok:"+JSON.stringify(data));
   const text=String(data?.text||"").trim();
   if(text.length<3) throw new Error("transcript_empty_or_too_short");
+  if(!/microphone/i.test(text)||!/test/i.test(text)) throw new Error("fixture_words_not_recognised");
   if(data?.provider!=="workers_ai") throw new Error("unexpected_provider:"+String(data?.provider||""));
   if(String(data?.model||"")!=="@cf/openai/whisper-large-v3-turbo"){
     throw new Error("unexpected_model:"+String(data?.model||""));
@@ -107,7 +129,7 @@ await check("workers_ai_whisper_live_transcription",async()=>{
   };
 });
 
-report.pass=report.checks.length===3&&report.checks.every(x=>x.pass===true);
+report.pass=report.checks.length===4&&report.checks.every(x=>x.pass===true);
 report.summary={
   passed:report.checks.filter(x=>x.pass).length,
   failed:report.checks.filter(x=>!x.pass).length

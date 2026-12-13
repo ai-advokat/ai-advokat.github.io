@@ -389,9 +389,9 @@ window.AIAdvokatExternalVoiceConversation=Object.freeze({
   mode:"half_duplex_auto_send_auto_speak",
   language:"mk-MK"
 });
-const voiceRuntimeReady=import("./ai-advokat-voice.mjs?v=20261109-voice-r4")
+const voiceRuntimeReady=import("./ai-advokat-voice.mjs?v=20261109-voice-r4&resilience=20261213-r5")
   .then(mod=>{
-    voiceRuntime=mod.createAIAdvokatVoiceRuntime(window,{lang:selectedSpeechLocale()});
+    voiceRuntime=mod.createAIAdvokatVoiceRuntime(window,{lang:selectedSpeechLocale(),transcriptionEndpoint:base+"/api/voice/transcribe"});
     return voiceRuntime;
   })
   .catch(error=>{

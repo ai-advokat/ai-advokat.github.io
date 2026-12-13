@@ -1,4 +1,19 @@
 export const AI_ADVOCAT_VOICE_VERSION="AI_ADVOCAT_VOICE_R4";
+export const AI_ADVOCAT_VOICE_RESILIENCE_VERSION="AI_ADVOCAT_VOICE_RESILIENCE_R5";
+const VOICE_CAPTURE_LIMIT_MS=45000;
+const VOICE_UPLOAD_LIMIT_MS=90000;
+
+export function voiceCloudRetryDelayMs(error,retryAfter,now=Date.now()){
+  if(!["voice_transcription_capacity_exhausted","voice_transcription_provider_rate_limited","rate_limited"].includes(error)) return 0;
+  const raw=String(retryAfter??"").trim();
+  if(/^\d+$/.test(raw)&&Number(raw)>0) return Math.min(86400,Number(raw))*1000;
+  if(error==="voice_transcription_capacity_exhausted"){
+    const next=new Date(now);
+    next.setUTCHours(24,0,0,0);
+    return Math.max(1000,next.getTime()-now);
+  }
+  return 60000;
+}
 
 export function splitSpeechText(value,{maxChars=260,maxChunks=48}={}){
   const text=String(value||"")
@@ -76,6 +91,10 @@ function setButtonState(button,state){
     button.classList.add("is-requesting");
     button.title="Се бара дозвола за микрофон…";
     button.setAttribute("aria-label","Се бара дозвола за микрофон");
+  }else if(state==="processing"){
+    button.classList.add("is-requesting");
+    button.title="Се обработува гласовниот внес…";
+    button.setAttribute("aria-label","Се обработува гласовниот внес");
   }else if(state==="listening"){
     button.classList.add("is-listening");
     button.title="Запри диктирање";
@@ -92,38 +111,23 @@ export function createAIAdvokatVoiceRuntime(win=globalThis,{lang="mk-MK",transcr
   const mediaDevices=win?.navigator?.mediaDevices||null;
   const MediaRecorderCtor=win?.MediaRecorder||null;
   const recorderFallbackSupported=Boolean(mediaDevices?.getUserMedia&&MediaRecorderCtor&&win?.fetch);
-  let activeRecognition=null;
-  let activeRecorder=null;
-  let activeRecorderStream=null;
-  let activeRecorderTimer=null;
+  let activeMicrophoneSession=null;
   let speechGeneration=0;
   let activeSpeakButton=null;
   let microphonePermissionState="unknown";
   let browserRecognitionUnavailable=false;
+  let recognitionLocale="";
+  let cloudRetryAt=0;
+  let cloudBlockedReason="";
 
   const setStatus=(status,value)=>{
     if(typeof status==="function") status(String(value||""));
     else if(status && "textContent" in status) status.textContent=String(value||"");
   };
 
+  // Programmatic stop cancels rather than submitting stale audio.
   function stopRecognition(){
-    if(activeRecognition){
-      const rec=activeRecognition;
-      activeRecognition=null;
-      try{
-        if(typeof rec.abort==="function") rec.abort();
-        else rec.stop?.();
-      }catch{}
-    }
-    if(activeRecorder){
-      const recorder=activeRecorder;
-      activeRecorder=null;
-      try{if(recorder.state!=="inactive") recorder.stop();}catch{}
-    }
-    if(activeRecorderTimer){
-      try{win.clearTimeout?.(activeRecorderTimer);}catch{}
-      activeRecorderTimer=null;
-    }
+    activeMicrophoneSession?.cancel();
   }
 
   async function ensureMicrophonePermission(status){
@@ -176,156 +180,215 @@ export function createAIAdvokatVoiceRuntime(win=globalThis,{lang="mk-MK",transcr
       return true;
     };
 
-    const startRecorderFallback=async()=>{
-      if(activeRecorder){
-        stopRecognition();
-        setStatus(status,"Микрофонот е запрен. Транскрипцијата се обработува…");
-        return;
-      }
-      setButtonState(button,"requesting");
-      let stream=null;
-      try{
-        stream=await mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,channelCount:1}});
-        activeRecorderStream=stream;
-        const preferred=MediaRecorderCtor.isTypeSupported?.("audio/webm;codecs=opus")
-          ?"audio/webm;codecs=opus"
-          :(MediaRecorderCtor.isTypeSupported?.("audio/webm")?"audio/webm":"");
-        const recorder=preferred?new MediaRecorderCtor(stream,{mimeType:preferred}):new MediaRecorderCtor(stream);
-        const chunks=[];
-        activeRecorder=recorder;
-        recorder.ondataavailable=event=>{if(event?.data?.size) chunks.push(event.data);};
-        recorder.onerror=()=>{
-          setStatus(status,"Снимањето не успеа. Проверете ги дозволите за микрофон и обидете се повторно.");
-        };
-        recorder.onstop=async()=>{
-          activeRecorder=null;
-          if(activeRecorderTimer){try{win.clearTimeout?.(activeRecorderTimer);}catch{} activeRecorderTimer=null;}
-          try{activeRecorderStream?.getTracks?.().forEach(track=>track.stop?.());}catch{}
-          activeRecorderStream=null;
-          setButtonState(button,"requesting");
-          try{
-            const blob=new Blob(chunks,{type:recorder.mimeType||"audio/webm"});
-            if(!blob.size) throw new Error("empty_audio");
-            setStatus(status,"🎙 Говорот е снимен. Се транскрибира без трајно складирање…");
-            const locale=String(typeof language==="function"?language():language||lang||"mk-MK");
-            const response=await win.fetch(String(transcriptionEndpoint||"/api/voice/transcribe"),{
-              method:"POST",
-              headers:{"Content-Type":blob.type||"audio/webm","X-Voice-Language":locale},
-              body:blob
-            });
-            const payload=await response.json().catch(()=>({}));
-            if(!response.ok||payload?.ok!==true) throw new Error(payload?.error||"transcription_failed");
-            const text=String(payload?.text||"").trim();
-            if(!commitTranscript(text)) throw new Error("empty_transcript");
-            setStatus(status,"✓ Говорот е транскрибиран. Проверете го текстот и испратете.");
-          }catch(error){
-            const reason=String(error?.message||error||"");
-            setStatus(status,reason==="rate_limited"||reason==="voice_transcription_provider_rate_limited"
-              ?"Гласовниот сервис има ограничување на барања. Обидете се повторно подоцна или пишувајте."
-              :reason==="voice_transcription_capacity_exhausted"
-                ?"Дневната квота за гласовно препознавање на сервисот е исцрпена. Пробајте ја browser диктацијата или продолжете со пишување."
-                :reason==="voice_transcription_upstream_timeout"
-                  ?"Гласовниот сервис не одговори навреме. Не е добиен транскрипт; можете да продолжите со пишување."
-                  :"Гласовната транскрипција не успеа. Не е добиен транскрипт; можете да продолжите со пишување.");
-          }finally{
-            setButtonState(button,"idle");
-            button.title=dictationLabel();
-            button.setAttribute("aria-label",dictationLabel());
-          }
-        };
-        recorder.start(250);
-        setButtonState(button,"listening");
-        setStatus(status,"🎙 Микрофонот е активен — зборувајте. Притиснете повторно за стоп. Ако Web Speech не е достапен, аудиото се транскрибира преку Workers AI без трајно складирање.");
-        activeRecorderTimer=win.setTimeout?.(()=>{if(activeRecorder===recorder) stopRecognition();},45000)||null;
-      }catch(error){
-        try{stream?.getTracks?.().forEach(track=>track.stop?.());}catch{}
-        activeRecorder=null;
-        activeRecorderStream=null;
-        setButtonState(button,"idle");
-        setStatus(status,microphonePermissionErrorMessage(error));
-      }
-    };
+    const cloudBlocked=()=>Date.now()<cloudRetryAt;
+    const cloudMessage=()=>cloudBlockedReason==="voice_transcription_capacity_exhausted"
+      ?"Дневната AI квота за серверско препознавање е исцрпена. Нема да испратиме нова снимка до обновувањето на квотата. Ако диктацијата на прелистувачот е недостапна, продолжете со пишување."
+      :"Серверското препознавање е привремено ограничено. Почекајте или продолжете со пишување.";
 
     const start=async()=>{
-      if(activeRecognition||activeRecorder){
-        stopRecognition();
+      if(activeMicrophoneSession){
+        if(activeMicrophoneSession.button===button && button.dataset.voiceState==="listening") activeMicrophoneSession.finish();
         return;
       }
-      // A browser speech-service network failure must not trap future user clicks
-      // on the same broken service. Start recording only on the NEXT user click.
-      if(!SpeechRecognitionCtor || (browserRecognitionUnavailable && recorderFallbackSupported)) return startRecorderFallback();
-      if(button.dataset.voiceState==="requesting") return;
+      const locale=String(typeof language==="function"?language():language||lang||"mk-MK");
+      if(locale!==recognitionLocale){
+        recognitionLocale=locale;
+        browserRecognitionUnavailable=false;
+      }
+      let stream=null,recorder=null,recognition=null,timer=null,controller=null;
+      let committed=false,finishing=false;
+      const session={button,finish:()=>{},cancel:()=>{}};
+      activeMicrophoneSession=session;
+      const current=()=>activeMicrophoneSession===session;
+      const clearTimer=()=>{
+        if(timer!==null){try{win.clearTimeout?.(timer);}catch{} timer=null;}
+      };
+      const stopStream=()=>{
+        const owned=stream;stream=null;
+        try{owned?.getTracks?.().forEach(track=>track.stop?.());}catch{}
+      };
+      const endSession=(cancel=false)=>{
+        if(!current()) return;
+        // Invalidate before stopping: stale events cannot change a new chat.
+        activeMicrophoneSession=null;
+        clearTimer();
+        if(cancel){
+          try{controller?.abort();}catch{}
+          try{if(recognition){if(typeof recognition.abort==="function") recognition.abort();else recognition.stop?.();}}catch{}
+          try{if(recorder&&recorder.state!=="inactive") recorder.stop();}catch{}
+        }
+        stopStream();
+        setButtonState(button,"idle");
+        button.title=dictationLabel();
+        button.setAttribute("aria-label",dictationLabel());
+      };
+      session.cancel=()=>endSession(true);
+      const fail=message=>{
+        if(!current()) return;
+        endSession(true);
+        setStatus(status,message);
+      };
       setButtonState(button,"requesting");
-      const permissionGranted=await ensureMicrophonePermission(status);
-      if(!permissionGranted){
-        setButtonState(button,"idle");
-        button.title=dictationLabel();
-        button.setAttribute("aria-label",dictationLabel());
+      if(!await ensureMicrophonePermission(status)){
+        if(current()) endSession(true);
         return;
       }
+      if(!current()) return;
 
-      const rec=new SpeechRecognitionCtor();
-      activeRecognition=rec;
-      let committed=false;
-      const recognitionLang=typeof language==="function"?language():language||lang;
-      rec.lang=String(recognitionLang||lang);
-      rec.continuous=false;
-      rec.interimResults=true;
-      rec.maxAlternatives=1;
+      const startRecorderFallback=async()=>{
+        if(cloudBlocked()){fail(cloudMessage());return;}
+        setStatus(status,"Серверска диктација: јавниот говор ќе се испрати до Workers AI. Не диктирајте доверливи предмети. Снимката не се зачувува во апликацијата.");
+        try{
+          const acquired=await mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,channelCount:1}});
+          if(!current()){
+            try{acquired?.getTracks?.().forEach(track=>track.stop?.());}catch{}
+            return;
+          }
+          stream=acquired;
+          const preferred=["audio/webm;codecs=opus","audio/webm","audio/ogg;codecs=opus","audio/mp4"]
+            .find(type=>MediaRecorderCtor.isTypeSupported?.(type))||"";
+          recorder=new MediaRecorderCtor(stream,{...(preferred?{mimeType:preferred}:{}),audioBitsPerSecond:24000});
+          const chunks=[];
+          recorder.ondataavailable=event=>{if(current()&&event?.data?.size) chunks.push(event.data);};
+          recorder.onerror=()=>fail("Снимањето не успеа. Проверете ги дозволите и микрофонот.");
+          recorder.onstop=async()=>{
+            if(!current()) return;
+            finishing=true;
+            clearTimer();
+            stopStream();
+            setButtonState(button,"processing");
+            try{
+              const blob=new (win.Blob||Blob)(chunks,{type:recorder.mimeType||"audio/webm"});
+              if(!blob.size) throw new Error("empty_audio");
+              if(blob.size>2*1024*1024) throw new Error("audio_too_large");
+              const mime=String(blob.type||"audio/webm").split(";")[0].trim().toLowerCase();
+              if(!["audio/webm","audio/ogg","audio/wav","audio/x-wav","audio/mp4","audio/mpeg"].includes(mime)) throw new Error("unsupported_audio_type");
+              const Controller=win.AbortController||globalThis.AbortController;
+              controller=new Controller();
+              timer=win.setTimeout?.(()=>fail("Гласовниот сервис не одговори навреме. Не е добиен транскрипт; можете да продолжите со пишување."),VOICE_UPLOAD_LIMIT_MS)??null;
+              setStatus(status,"🎙 Говорот е снимен. Се транскрибира преку Workers AI без складирање во апликацијата…");
+              const response=await win.fetch(String(transcriptionEndpoint||"/api/voice/transcribe"),{
+                method:"POST",
+                headers:{"Content-Type":mime,"X-Voice-Language":locale},
+                body:blob,signal:controller.signal,credentials:"omit",cache:"no-store"
+              });
+              if(!current()) return;
+              const payload=await response.json().catch(()=>({}));
+              if(!current()) return;
+              if(!response.ok||payload?.ok!==true){
+                const reason=String(payload?.error||"transcription_failed");
+                const wait=voiceCloudRetryDelayMs(reason,response.headers?.get?.("Retry-After"));
+                if(wait){cloudRetryAt=Date.now()+wait;cloudBlockedReason=reason;}
+                throw new Error(reason);
+              }
+              const text=String(payload?.text||"").trim();
+              if(!text) throw new Error("empty_transcript");
+              endSession();
+              commitTranscript(text);
+              setStatus(status,"✓ Говорот е транскрибиран. Проверете го текстот пред правна употреба.");
+            }catch(error){
+              if(!current()) return;
+              browserRecognitionUnavailable=false;
+              const reason=String(error?.message||error||"");
+              fail(cloudBlocked()
+                ?cloudMessage()
+                :reason==="voice_transcription_upstream_timeout"
+                  ?"Гласовниот сервис не одговори навреме. Не е добиен транскрипт; можете да продолжите со пишување."
+                  :reason==="audio_too_large"
+                    ?"Снимката е предолга. Обидете се со пократко диктирање."
+                    :reason==="empty_transcript"||reason==="empty_audio"
+                      ?"Не е препознаен говор. Обидете се повторно."
+                      :"Гласовната транскрипција не успеа. Не е добиен транскрипт; можете да продолжите со пишување.");
+            }
+          };
+          session.finish=()=>{
+            if(!current()||finishing) return;
+            finishing=true;clearTimer();
+            setButtonState(button,"processing");
+            try{if(recorder.state!=="inactive") recorder.stop();else fail("Нема активна снимка.");}
+            catch{fail("Снимањето не можеше безбедно да се запре.");}
+          };
+          recorder.start(250);
+          if(!current()||finishing) return;
+          setButtonState(button,"listening");
+          setStatus(status,"🎙 Микрофонот е активен — зборувајте. Притиснете повторно за стоп. Серверската транскрипција користи Workers AI.");
+          timer=win.setTimeout?.(()=>session.finish(),VOICE_CAPTURE_LIMIT_MS)??null;
+        }catch(error){if(current()) fail(microphonePermissionErrorMessage(error));}
+      };
 
-      rec.onstart=()=>{
-        microphonePermissionState="granted";
-        setButtonState(button,"listening");
-        setStatus(status,"🎙 Микрофонот е активен · "+rec.lang+" — зборувајте.");
-      };
-      rec.onresult=event=>{
-        let finalText="";
-        let interim="";
-        for(let i=event.resultIndex||0;i<(event.results?.length||0);i++){
-          const part=String(event.results[i]?.[0]?.transcript||"").trim();
-          if(!part) continue;
-          if(event.results[i].isFinal) finalText+=(finalText?" ":"")+part;
-          else interim+=(interim?" ":"")+part;
-        }
-        if(interim) setStatus(status,"🎙 Слушам: "+interim.slice(0,120));
-        if(finalText && !committed){
-          committed=true;
-          commitTranscript(finalText);
-          setStatus(status,"✓ Диктирањето е внесено. Проверете го текстот и испратете.");
-        }
-      };
-      let recognitionError="";
-      rec.onerror=event=>{
-        recognitionError=String(event?.error||"unknown");
-        if(recognitionError==="not-allowed"||recognitionError==="service-not-allowed") microphonePermissionState="denied";
-        if(["network","language-not-supported"].includes(recognitionError) && recorderFallbackSupported){
-          browserRecognitionUnavailable=true;
-          setStatus(status,"Гласовниот сервис на прелистувачот е недостапен. Притиснете повторно на микрофонот за снимање со дозвола и серверска транскрипција; ако и тој сервис е недостапен, користете пишување.");
-        }else{
-          setStatus(status,speechRecognitionErrorMessage(recognitionError));
-        }
-      };
-      rec.onend=()=>{
-        if(activeRecognition===rec) activeRecognition=null;
-        setButtonState(button,"idle");
-        button.title=dictationLabel();
-        button.setAttribute("aria-label",dictationLabel());
-        if(!committed && !recognitionError){
-          setStatus(status,"Микрофонот е запрен. Притиснете 🎙 за ново гласовно внесување.");
-        }
-      };
-      try{
-        setStatus(status,microphonePermissionState==="granted"
-          ?"🎙 Го вклучувам микрофонот…"
-          :"🎙 Го вклучувам микрофонот. Ако browser-от побара дозвола, изберете Allow / Дозволи.");
-        rec.start();
-      }catch(error){
-        activeRecognition=null;
-        setButtonState(button,"idle");
-        button.title=dictationLabel();
-        button.setAttribute("aria-label",dictationLabel());
-        setStatus(status,microphonePermissionErrorMessage(error));
+      // A new click can retry native speech if the server is blocked.
+      // Do not automatically start a recording after a browser error.
+      if(!SpeechRecognitionCtor || (browserRecognitionUnavailable && recorderFallbackSupported && !cloudBlocked())){
+        if(!recorderFallbackSupported){fail("Гласовното внесување не е поддржано.");return;}
+        return startRecorderFallback();
       }
+      try{
+        const rec=new SpeechRecognitionCtor();
+        recognition=rec;
+        rec.lang=locale;
+        rec.continuous=false;
+        rec.interimResults=true;
+        rec.maxAlternatives=1;
+        let local=false;
+        // Use an already available language pack only. No automatic install.
+        if("processLocally" in rec && typeof SpeechRecognitionCtor.available==="function"){
+          try{
+            const availability=await SpeechRecognitionCtor.available({langs:[locale],processLocally:true});
+            if(!current()) return;
+            if(availability==="available"){rec.processLocally=true;local=true;}
+          }catch{}
+        }
+        if(!current()) return;
+        session.finish=()=>{
+          if(!current()||finishing) return;
+          finishing=true;
+          setButtonState(button,"processing");
+          try{if(typeof rec.stop==="function") rec.stop();else rec.abort?.();}
+          catch{fail("Диктирањето не можеше да се запре.");}
+        };
+        rec.onstart=()=>{
+          if(!current()) return;
+          microphonePermissionState="granted";
+          setButtonState(button,"listening");
+          setStatus(status,"🎙 Микрофонот е активен · "+locale+(local?" · локално препознавање":" · препознавање преку прелистувачот")+" — зборувајте.");
+        };
+        rec.onresult=event=>{
+          if(!current()||committed) return;
+          let finalText="",interim="";
+          for(let i=event.resultIndex||0;i<(event.results?.length||0);i++){
+            const part=String(event.results[i]?.[0]?.transcript||"").trim();
+            if(!part) continue;
+            if(event.results[i].isFinal) finalText+=(finalText?" ":"")+part;
+            else interim+=(interim?" ":"")+part;
+          }
+          if(interim) setStatus(status,"🎙 Слушам: "+interim.slice(0,120));
+          if(finalText){
+            committed=true;
+            browserRecognitionUnavailable=false;
+            commitTranscript(finalText);
+            if(current()) setStatus(status,"✓ Диктирањето е внесено. Проверете го текстот пред правна употреба.");
+          }
+        };
+        rec.onerror=event=>{
+          if(!current()) return;
+          const error=String(event?.error||"unknown");
+          if(error==="not-allowed") microphonePermissionState="denied";
+          if(["network","language-not-supported","service-not-allowed"].includes(error)&&recorderFallbackSupported){
+            browserRecognitionUnavailable=true;
+            fail(cloudBlocked()?cloudMessage():"Гласовниот сервис на прелистувачот е недостапен. Притиснете повторно на микрофонот за снимање со дозвола и серверска транскрипција; не диктирајте доверливи предмети.");
+          }else fail(speechRecognitionErrorMessage(error));
+        };
+        rec.onend=()=>{
+          if(!current()) return;
+          endSession();
+          if(!committed) setStatus(status,"Микрофонот е запрен. Притиснете 🎙 за ново гласовно внесување.");
+        };
+        setStatus(status,local
+          ?"🎙 Се вклучува локалното препознавање на уредот…"
+          :"🎙 Се вклучува диктацијата. Прелистувачот може да користи свој онлајн сервис; не диктирајте доверливи предмети. Ако се побара дозвола, изберете Allow / Дозволи.");
+        rec.start();
+        if(current()) timer=win.setTimeout?.(()=>fail("Диктирањето е запрено поради истечено време. Обидете се повторно."),VOICE_CAPTURE_LIMIT_MS+5000)??null;
+      }catch(error){if(current()) fail(microphonePermissionErrorMessage(error));}
     };
 
     button.addEventListener("click",start);
@@ -629,12 +692,14 @@ export function createAIAdvokatVoiceRuntime(win=globalThis,{lang="mk-MK",transcr
 
   return Object.freeze({
     version:AI_ADVOCAT_VOICE_VERSION,
+    resilienceVersion:AI_ADVOCAT_VOICE_RESILIENCE_VERSION,
     capabilities:Object.freeze({
       dictation:Boolean(SpeechRecognitionCtor||recorderFallbackSupported),
       speechOutput:Boolean(synth&&Utterance),
       audioSave:Boolean(mediaDevices?.getDisplayMedia&&win?.MediaRecorder&&win?.MediaStream),
       browserSpeechRecognition:Boolean(SpeechRecognitionCtor),
       workersAITranscriptionFallback:Boolean(recorderFallbackSupported),
+      onDeviceRecognitionFeature:Boolean(typeof SpeechRecognitionCtor?.available==="function"),
       languages:Object.freeze(["mk-MK","en-US"]),
       language:lang,
       transcriptionEndpoint:String(transcriptionEndpoint||"/api/voice/transcribe")
