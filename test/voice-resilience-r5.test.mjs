@@ -141,3 +141,16 @@ test("R5 real Worker route reports capacity honestly, exposes Retry-After and do
   assert.match(response.headers.get("Access-Control-Expose-Headers"),/Retry-After/i);
   assert.equal(calls,1);
 });
+
+test("R5.1 actual chat reset, thread switch, and membership changes cancel the active voice session",()=>{
+  const root=fs.readFileSync("assets/ai-advokat-chat.js","utf8");
+  const ext=fs.readFileSync("assets/standalone-bot.js","utf8");
+  assert.match(root,/function cancelVoiceTurn\(\)\{\s*activeVoiceRuntime\?\.stopRecognition\(\)/);
+  assert.match(root,/newChatBtn\.addEventListener\("click",\(\)=>\{\s*cancelVoiceTurn\(\);/);
+  assert.match(root,/if\(currentId!==c\.id\) cancelVoiceTurn\(\);currentId=c\.id/);
+  assert.match(root,/if\(currentId!==t\.id\) cancelVoiceTurn\(\);currentId=t\.id/);
+  assert.match(root,/async function forgetProfessionalAccess\(\)\{\s*cancelVoiceTurn\(\);/);
+  assert.match(ext,/function reset\(\) \{\s*cancelVoiceTurn\(\);/);
+  assert.match(ext,/function cancelVoiceTurn\(\)\{\s*voiceRuntime\?\.stopRecognition\(\);/);
+  for(const source of [root,ext]) assert.match(source,/window\.addEventListener\("pagehide",cancelVoiceTurn\)/);
+});
