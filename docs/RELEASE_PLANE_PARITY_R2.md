@@ -17,3 +17,6 @@
 
 ## Verification and rollback
 Run node --test test/pages-release-parity-r2.test.mjs and the existing repository suite. Post-deployment root smoke must pass on the same exact release. Revert this PR if needed. Do not replace a failed live check with a permissive condition.
+
+## R2.1 — compatibility of existing release gates
+Initial candidate CI: 2269/2271 tests passed; the full suite and security suite failed the existing CasePilot Excel and Hybrid R2 workflow-level marker contracts. Retain the original explicit live grep checks for those modules in addition to the strict byte verifier. No test changed or disabled. All six new deterministic tests passed on the first candidate. The R2.1 revision must pass CI before release approval.

@@ -76,6 +76,9 @@ jobs:
           deadline=$((SECONDS+600))
           for i in $(seq 1 120); do
             if node scripts/verify-pages-release-parity.mjs "$EXPECTED_RELEASE_SHA" "$GITHUB_RUN_ID-$i" \
+              && grep -q 'Hybrid Legal Intelligence R2' /tmp/pages-hybrid.html \
+              && grep -q 'Lawyer View' /tmp/pages-hybrid.html \
+              && grep -q 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' /tmp/pages-casepilot-ui.js \
               && grep -qx "source_main_sha=$EXPECTED_RELEASE_SHA" /tmp/pages-release.txt; then
               ok=1
               break
