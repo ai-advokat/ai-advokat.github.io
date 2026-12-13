@@ -389,9 +389,9 @@ window.AIAdvokatExternalVoiceConversation=Object.freeze({
   mode:"half_duplex_auto_send_auto_speak",
   language:"mk-MK"
 });
-const voiceRuntimeReady=import("./ai-advokat-voice.mjs?v=20261109-voice-r4")
+const voiceRuntimeReady=import("./ai-advokat-voice.mjs?v=20261109-voice-r4&resilience=20261213-r5")
   .then(mod=>{
-    voiceRuntime=mod.createAIAdvokatVoiceRuntime(window,{lang:selectedSpeechLocale()});
+    voiceRuntime=mod.createAIAdvokatVoiceRuntime(window,{lang:selectedSpeechLocale(),transcriptionEndpoint:base+"/api/voice/transcribe"});
     return voiceRuntime;
   })
   .catch(error=>{
@@ -645,7 +645,14 @@ async function guideMatches(q, signal) {
     return window.AIAdvokatGuideRouter?.routeGuides(q,[...records.values()],{limit:3,minScore:10}) || [];
   } catch { return []; }
 }
+function cancelVoiceTurn(){
+  voiceRuntime?.stopRecognition();
+  voiceRuntime?.stopSpeaking();
+  voiceConversationPending=false;
+}
+window.addEventListener("pagehide",cancelVoiceTurn);
 function reset() {
+  cancelVoiceTurn();
   generation++; pending?.abort(); pending = null; history = []; sessionId = crypto.randomUUID();
   $('useLocalGuides').checked = false;
   $('messages').replaceChildren(welcome.cloneNode(true)); $('question').value = ''; $('question').style.height = '';
@@ -674,7 +681,7 @@ $('loginForm').onsubmit = async event => {
   } catch { $('loginStatus').textContent = 'Клучот не е активен или услугата не е достапна. Обидете се повторно.'; }
   finally { $('loginSubmit').disabled = false; }
 };
-$('newChat').onclick = () => { voiceRuntime?.stopSpeaking(); voiceRuntime?.stopRecognition(); reset(); status(key ? 'Нов разговор · професионален пристап.' : 'Нов разговор · TRAINING режим без шифра.'); };
+$('newChat').onclick = () => { reset(); status(key ? 'Нов разговор · професионален пристап.' : 'Нов разговор · TRAINING режим без шифра.'); };
 $('logout').onclick = () => { $('useLocalGuides').checked = false; key = ''; forgetDeviceAccess(deviceStorage); reset(); $('login').close(); status('Професионалниот клуч е отстранет. TRAINING режимот без шифра останува достапен.'); };
 $('stop').onclick = () => pending?.abort();
 $('question').oninput = () => {
