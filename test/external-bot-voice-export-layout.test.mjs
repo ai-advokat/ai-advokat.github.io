@@ -12,7 +12,7 @@ const worker=fs.readFileSync("src/index.js","utf8");
 test("external voice conversation remains selected-language dictation -> auto send -> auto speak",()=>{
   assert.match(core,/mode:"half_duplex_auto_send_auto_speak"/);
   assert.match(core,/language:"mk-MK"/);
-  assert.match(core,/createAIAdvokatVoiceRuntime\(window,\{lang:selectedSpeechLocale\(\)\}\)/);
+  assert.match(core,/createAIAdvokatVoiceRuntime\(window,\{lang:selectedSpeechLocale\(\),transcriptionEndpoint:base\+"\/api\/voice\/transcribe"\}\)/);
   assert.match(core,/voiceConversationPending=true/);
   assert.match(core,/requestSubmit\(\)/);
   assert.match(core,/voice\?\.speak\?\.\(spokenAnswer,\{status,langOverride:selectedSpeechLocale\(\)\}\)/);

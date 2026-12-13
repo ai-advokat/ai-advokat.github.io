@@ -172,12 +172,20 @@
     mode:"half_duplex_auto_send_auto_speak",
     languages:AI_ADVOCAT_LANGUAGES.map(x=>x.code)
   });
+  let activeVoiceRuntime=null;
+  function cancelVoiceTurn(){
+    activeVoiceRuntime?.stopRecognition();
+    activeVoiceRuntime?.stopSpeaking();
+    setVoiceStatus("");
+  }
+  window.addEventListener("pagehide",cancelVoiceTurn);
   bindLanguageSelector();
-  const voiceRuntimePromise=import("/assets/ai-advokat-voice.mjs?v=20261109-voice-r4")
+  const voiceRuntimePromise=import("/assets/ai-advokat-voice.mjs?v=20261109-voice-r4&resilience=20261213-r5")
     .then(mod=>mod.createAIAdvokatVoiceRuntime(window,{
       lang:selectedSpeechLocale(),
       transcriptionEndpoint:CHAT_API_BASE+"/api/voice/transcribe"
     }))
+    .then(voice=>{activeVoiceRuntime=voice;return voice;})
     .catch(error=>{
       console.error("ai_advokat_voice_runtime_failed",error);
       if(micBtn){micBtn.disabled=true;micBtn.title="Гласовниот модул не е достапен.";}
@@ -231,7 +239,7 @@
       .forEach(c=>{
         const row=document.createElement("div");row.className="ai-chat-history-row"+(c.id===currentId?" active":"");
         const open=document.createElement("button");open.type="button";open.className="ai-chat-history-open";open.textContent=c.title;open.title=c.title;
-        open.onclick=()=>{currentId=c.id;attachments=[];renderAttachments();render();save();};
+        open.onclick=()=>{if(currentId!==c.id) cancelVoiceTurn();currentId=c.id;attachments=[];renderAttachments();render();save();};
         const rename=document.createElement("button");rename.type="button";rename.className="ai-chat-history-rename";rename.textContent="⋯";rename.title="Преименувај разговор";rename.setAttribute("aria-label","Преименувај разговор");
         rename.onclick=event=>{event.stopPropagation();renameChatThread(c.id);};
         row.append(open,rename);historyEl.append(row);
@@ -916,6 +924,7 @@
   }
   async function activateProfessionalAccess(candidate,{remember=false}={}){
     const data=await verifyProfessionalKey(candidate,{signal:AbortSignal.timeout(20000)});
+    cancelVoiceTurn();
     storeMembershipKey(candidate);
     activeMembership=data.membership||{};
     const storage=accessStorage();
@@ -943,6 +952,7 @@
     }
   }
   async function forgetProfessionalAccess(){
+    cancelVoiceTurn();
     storeMembershipKey("");activeMembership=null;
     const storage=accessStorage();
     const mod=await accessModule().catch(()=>null);
@@ -1353,6 +1363,7 @@
   sendBtn.addEventListener("click",()=>send());
   stopBtn.addEventListener("click",()=>abortController?.abort());
   newChatBtn.addEventListener("click",()=>{
+    cancelVoiceTurn();
     const c=newState();chats.set(c.id,c);currentId=c.id;attachments=[];renderAttachments();render();save();input.focus();
   });
   function requestedExportFormats(value){
@@ -2537,7 +2548,7 @@
     const matching=[...chats.values()].filter(t=>!q||String(t.title||"").toLocaleLowerCase("mk").includes(q)||(t.messages||[]).some(m=>String(m?.text||"").toLocaleLowerCase("mk").includes(q))).slice(0,8);
     if(matching.length){
       const label=document.createElement("div");label.className="ai-workspace-search-group";label.textContent="Разговори";host.append(label);
-      matching.forEach(t=>{const b=document.createElement("button");b.type="button";b.textContent=t.title;b.onclick=()=>{currentId=t.id;dialog.close();render();save();};host.append(b);});
+      matching.forEach(t=>{const b=document.createElement("button");b.type="button";b.textContent=t.title;b.onclick=()=>{if(currentId!==t.id) cancelVoiceTurn();currentId=t.id;dialog.close();render();save();};host.append(b);});
     }
     const tools=[
       ["Правен асистент","assistant"],["Анализатор","analyzer"],["Консолидатор","consolidator"],["Предиктор","predictor"],

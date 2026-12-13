@@ -1,4 +1,4 @@
-import { runVoiceTranscriptionAI } from "./voice-transcription-provider.js";
+import { runVoiceTranscriptionAI, voiceTranscriptionRetryAfterSeconds } from "./voice-transcription-provider.js";
 import { handleLegalAlarm } from "./legal-alarm.js";
 import {
   CASE_LAW_CURATION_VERSION,
@@ -2427,7 +2427,9 @@ async function handleVoiceTranscription(request,env){
   if(!result.ok){
     if(result.detail) console.error("voice_transcription_failed",result.detail);
     const status=result.error==="empty_transcript" ? 422 : 503;
-    return json(request,{ok:false,error:result.error||"voice_transcription_failed"},status);
+    const retryAfter=voiceTranscriptionRetryAfterSeconds(result.error);
+    return json(request,{ok:false,error:result.error||"voice_transcription_failed"},status,
+      retryAfter?{"Retry-After":String(retryAfter)}:{});
   }
   return json(request,{
     ok:true,
@@ -2445,7 +2447,7 @@ function corsHeaders(request) {
     "Access-Control-Allow-Methods": "GET,HEAD,POST,DELETE,OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Membership-Key, X-File-Name, X-Page-Count, X-Voice-Language",
     "Access-Control-Max-Age": "86400",
-    "Access-Control-Expose-Headers": "Content-Disposition, X-AI-Advokat-Export-Mode, X-AI-Advokat-Request-Id",
+    "Access-Control-Expose-Headers": "Content-Disposition, X-AI-Advokat-Export-Mode, X-AI-Advokat-Request-Id, Retry-After",
     "Vary": "Origin"
   };
 

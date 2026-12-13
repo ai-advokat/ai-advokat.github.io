@@ -37,6 +37,7 @@ const listen=()=>new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
 const close=()=>new Promise(resolve=>server.close(resolve));
 let browser;
 const evidence=[];
+const voiceEvidence=[];
 try{
   await listen();
   const origin="http://127.0.0.1:"+server.address().port;
@@ -48,12 +49,47 @@ try{
   for(const testcase of cases){
     const ctx=await browser.newContext({locale:"mk-MK",serviceWorkers:"block"});
     const page=await ctx.newPage();
-    let calls=0,lastRequest=null;
+    let calls=0,lastRequest=null,voiceCalls=0,holdVoice=true,releaseVoice=null,markVoiceUpload=null;
+    // Use the actual chat UI and module in Chromium, but a synthetic microphone.
+    // No real microphone, audio provider, account or paid request is used.
+    await page.addInitScript(()=>{
+      const probe=window.__voiceFixture={streams:0,stops:0,recorders:0};
+      for(const name of ["SpeechRecognition","webkitSpeechRecognition"]){
+        Object.defineProperty(window,name,{value:undefined,configurable:true});
+      }
+      Object.defineProperty(navigator.mediaDevices,"getUserMedia",{configurable:true,value:async()=>{
+        probe.streams++;
+        return {getTracks:()=>[{stop(){probe.stops++;}}]};
+      }});
+      Object.defineProperty(window,"MediaRecorder",{configurable:true,value:class{
+        static isTypeSupported(type){return type.startsWith("audio/webm");}
+        constructor(stream,opts={}){probe.recorders++;this.state="inactive";this.mimeType=opts.mimeType||"audio/webm";}
+        start(){this.state="recording";this.ondataavailable?.({data:new Blob(["synthetic voice fixture"],{type:this.mimeType})});}
+        stop(){if(this.state==="inactive")return;this.state="inactive";queueMicrotask(()=>this.onstop?.());}
+      }});
+    });
     const browserErrors=[];
     page.on("pageerror",error=>browserErrors.push(String(error?.message||error).slice(0,250)));
     await page.route("https://ai-advokat-github-io.aiadvokat16.workers.dev/**",async route=>{
       const req=route.request(),url=req.url();
-      if(url.includes(testcase.endpoint)){
+      if(new URL(url).pathname==="/api/voice/transcribe"){
+        const headers={"access-control-allow-origin":"*","access-control-allow-methods":"POST, OPTIONS","access-control-allow-headers":"content-type,x-voice-language"};
+        if(req.method()==="OPTIONS"){await route.fulfill({status:204,headers});return;}
+        assert.equal(req.method(),"POST");
+        voiceCalls++;
+        if(holdVoice){
+          const waiting=new Promise(resolve=>{releaseVoice=resolve;});
+          markVoiceUpload?.();
+          await waiting;
+        }
+        // The first upload is deliberately completed late after cancellation.
+        // The browser may have aborted the intercepted request already.
+        await route.fulfill({status:200,contentType:"application/json",headers,body:JSON.stringify({
+          ok:true,text:"Што е полномошно во општа правна смисла?",provider:"workers_ai",
+          model:"@cf/openai/whisper-large-v3-turbo",retention:"no_application_storage",
+          humanGate:"review_transcript_before_legal_use"
+        })}).catch(()=>{});
+      }else if(url.includes(testcase.endpoint)){
         calls++;
         try{lastRequest=JSON.parse(req.postData()||"{}");}catch{}
         const answer=testcase.label==="internal"
@@ -99,14 +135,59 @@ try{
     assert.ok(lastRequest.history.some(x=>x.role==="assistant"&&String(x.text).includes(expected)),
       testcase.label+" lost previous assistant response across conversational turns");
     evidence.push({bot:testcase.label,providerResponse:"mocked",apiRequests:calls,explicitFollowUpSends:1,autonomousRequests:0,elapsedMs:elapsed,slowGuideBudgetMs:3500});
+
+    // R5.1: exercise actual application reset handlers, not just runtime mocks.
+    const micSelector=testcase.label==="internal"?"#aiChatMic":"#mic";
+    const newSelector=testcase.label==="internal"?"#aiChatNew":"#newChat";
+    const mic=page.locator(micSelector);
+    const waitVoiceState=state=>page.waitForFunction(({selector,state})=>
+      document.querySelector(selector)?.dataset.voiceState===state,{selector:micSelector,state},{timeout:10000});
+    await page.waitForFunction(selector=>Boolean(document.querySelector(selector)?.dataset.voiceConversation),micSelector,{timeout:15000});
+    await page.fill(testcase.input,"");
+    await mic.click();await waitVoiceState("listening");
+    await page.locator(newSelector).evaluate(el=>el.click());
+    await waitVoiceState("idle");
+    assert.equal(await page.evaluate(()=>window.__voiceFixture.stops),1,testcase.label+" did not release the cancelled capture");
+    assert.equal(voiceCalls,0,testcase.label+" uploaded audio after a new chat");
+    assert.equal(calls,2,testcase.label+" sent a stale chat request");
+
+    await mic.click();await waitVoiceState("listening");
+    const uploadStarted=new Promise(resolve=>{markVoiceUpload=resolve;});
+    await mic.click();
+    let uploadTimer;
+    try{
+      await Promise.race([uploadStarted,new Promise((_,reject)=>{uploadTimer=setTimeout(()=>reject(new Error(testcase.label+" voice upload not routed to Worker")),10000);})]);
+    }finally{clearTimeout(uploadTimer);}
+    await waitVoiceState("processing");
+    await page.locator(newSelector).evaluate(el=>el.click());
+    await waitVoiceState("idle");
+    assert.equal(typeof releaseVoice,"function");
+    releaseVoice();holdVoice=false;
+    await page.waitForTimeout(250);
+    assert.equal(await page.locator(testcase.input).inputValue(),"",testcase.label+" accepted stale transcript after reset");
+    assert.equal(calls,2,testcase.label+" auto-submitted stale audio");
+    assert.equal(voiceCalls,1);
+    assert.equal(await page.evaluate(()=>window.__voiceFixture.stops),2);
+
+    // A subsequent legitimate dictation must still work after cancellation.
+    await mic.click();await waitVoiceState("listening");
+    await mic.click();
+    await page.waitForFunction(({selector,text})=>(document.querySelector(selector)?.textContent||"").includes(text),
+      {selector:testcase.messages,text:expected},{timeout:14000});
+    assert.equal(voiceCalls,2,testcase.label+" did not perform exactly one new voice upload");
+    assert.equal(calls,3,testcase.label+" did not perform exactly one intended dictated chat request");
+    assert.match(String(lastRequest?.q||""),/полномошно/u);
+    assert.equal(await page.evaluate(()=>window.__voiceFixture.stops),3);
+    voiceEvidence.push({bot:testcase.label,fixture:"synthetic_media_mock_provider",cancelledBeforeUpload:true,lateUploadDiscarded:true,recovery:true,voiceUploads:voiceCalls,dictatedChatRequests:calls-2});
     await ctx.close();
   }
   console.log("R19 CANDIDATE DUAL-CHAT BROWSER PREFLIGHT: PASS");
-  console.log(JSON.stringify({evidence,abortedSlowGuides},null,2));
+  console.log("R5.1 ACTUAL CHAT UI MICROPHONE CANCELLATION: PASS");
+  console.log(JSON.stringify({evidence,voiceEvidence,abortedSlowGuides},null,2));
 }catch(error){
   console.error("R19 CANDIDATE DUAL-CHAT BROWSER PREFLIGHT: FAIL");
   console.error(String(error?.stack||error));
-  console.error(JSON.stringify({evidence,abortedSlowGuides},null,2));
+  console.error(JSON.stringify({evidence,voiceEvidence,abortedSlowGuides},null,2));
   process.exitCode=1;
 }finally{
   if(browser)await browser.close().catch(()=>{});

@@ -5,6 +5,14 @@ on:
     branches: ["main"]
     paths:
       - "scripts/microphone-live-transcription.mjs"
+      - "assets/ai-advokat-voice.mjs"
+      - "assets/ai-advokat-chat.js"
+      - "assets/standalone-bot.js"
+      - "src/voice-transcription-provider.js"
+      - "src/index.js"
+      - "test/voice-runtime.test.mjs"
+      - "test/voice-resilience-r5.test.mjs"
+      - "test/external-bot-voice-export-layout.test.mjs"
       - ".github/workflows/microphone-live-transcription-acceptance.yml"
   workflow_run:
     workflows: ["AI Advokat production runtime sync"]
@@ -34,7 +42,11 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Enforce deterministic candidate voice resilience
+        run: node --no-warnings --test test/voice-runtime.test.mjs test/voice-resilience-r5.test.mjs test/r21-provider-recovery.test.mjs test/external-bot-voice-export-layout.test.mjs
+
       - name: Generate a bounded synthetic microphone fixture
+        if: ${{ github.event_name != 'pull_request' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -47,14 +59,6 @@ jobs:
           test "$(stat -c %s /tmp/ai-advokat-mic-test.wav)" -lt 2097152
           node --check scripts/microphone-live-transcription.mjs
 
-      - name: Collect pre-deploy microphone evidence on PR
-        if: ${{ github.event_name == 'pull_request' }}
-        env:
-          LIVE_ROOT_URL: https://ai-advokat.github.io/
-          LIVE_WORKER_BASE: https://ai-advokat-github-io.aiadvokat16.workers.dev
-          MIC_AUDIO_FILE: /tmp/ai-advokat-mic-test.wav
-        run: node scripts/microphone-live-transcription.mjs || true
-
       - name: Enforce microphone transcription after production deploy
         if: ${{ github.event_name == 'workflow_run' || github.event_name == 'workflow_dispatch' }}
         env:
@@ -64,7 +68,7 @@ jobs:
         run: node scripts/microphone-live-transcription.mjs
 
       - name: Upload microphone evidence
-        if: always()
+        if: ${{ always() && github.event_name != 'pull_request' }}
         uses: actions/upload-artifact@v4
         with:
           name: ai-advokat-microphone-live-transcription
