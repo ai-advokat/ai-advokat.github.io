@@ -66,60 +66,29 @@ jobs:
           grep -q 'microphonePermissionErrorMessage' assets/ai-advokat-voice.mjs
           echo "RELEASE SOURCE CONTRACT: PASS"
 
-      - name: Verify GitHub Pages serves R14 dual-bot toolkit parity bundles
+      - name: Verify GitHub Pages exact release marker and runtime bytes
         shell: bash
         run: |
           set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_RELEASE_SHA"
+          node --check scripts/verify-pages-release-parity.mjs
           ok=0
+          deadline=$((SECONDS+600))
           for i in $(seq 1 120); do
-            curl -fsSL --max-time 30 -H 'Cache-Control: no-cache' "https://ai-advokat.github.io/?root_smoke=$GITHUB_RUN_ID-$i" -o /tmp/pages-home.html || true
-            curl -fsSL --max-time 30 -H 'Cache-Control: no-cache' "https://ai-advokat.github.io/bot/?root_smoke=$GITHUB_RUN_ID-$i" -o /tmp/pages-bot.html || true
-            curl -fsSL --max-time 30 -H 'Cache-Control: no-cache' "https://ai-advokat.github.io/hybrid-legal-intelligence.html?root_smoke=$GITHUB_RUN_ID-$i" -o /tmp/pages-hybrid.html || true
-            curl -fsSL --max-time 30 -H 'Cache-Control: no-cache' "https://ai-advokat.github.io/hybrid-matter-command.html?root_smoke=$GITHUB_RUN_ID-$i" -o /tmp/pages-hybrid-matter.html || true
-            curl -fsSL --max-time 30 -H 'Cache-Control: no-cache' "https://ai-advokat.github.io/assets/hybrid-matter-command.js?root_smoke=$GITHUB_RUN_ID-$i" -o /tmp/pages-hybrid-matter.js || true
-            curl -fsSL --max-time 30 -H 'Cache-Control: no-cache' "https://ai-advokat.github.io/professional-tools.html?root_smoke=$GITHUB_RUN_ID-$i" -o /tmp/pages-professional-tools.html || true
-            curl -fsSL --max-time 30 -H 'Cache-Control: no-cache' "https://ai-advokat.github.io/assets/professional-tools.js?root_smoke=$GITHUB_RUN_ID-$i" -o /tmp/pages-professional-tools.js || true
-            curl -fsSL --max-time 30 -H 'Cache-Control: no-cache' "https://ai-advokat.github.io/casepilot-workspace.html?root_smoke=$GITHUB_RUN_ID-$i" -o /tmp/pages-casepilot.html || true
-            curl -fsSL --max-time 30 -H 'Cache-Control: no-cache' "https://ai-advokat.github.io/assets/casepilot-workspace-ui.js?root_smoke=$GITHUB_RUN_ID-$i" -o /tmp/pages-casepilot-ui.js || true
-            curl -fsSL --max-time 30 -H 'Cache-Control: no-cache' "https://ai-advokat.github.io/gold-set-review-gate.html?root_smoke=$GITHUB_RUN_ID-$i" -o /tmp/pages-gold.html || true
-            curl -fsSL --max-time 30 -H 'Cache-Control: no-cache' "https://ai-advokat.github.io/echr-crosswalk.html?root_smoke=$GITHUB_RUN_ID-$i" -o /tmp/pages-echr.html || true
-            curl -fsSL --max-time 30 -H 'Cache-Control: no-cache' "https://ai-advokat.github.io/assets/ai-advokat-voice.mjs?v=20261109-voice-r4&root_smoke=$GITHUB_RUN_ID-$i" -o /tmp/pages-voice.mjs || true
-            curl -fsSL --max-time 30 -H 'Cache-Control: no-cache' "https://ai-advokat.github.io/pages-release.txt?root_smoke=$GITHUB_RUN_ID-$i" -o /tmp/pages-release.txt || true
-            if grep -q 'frontend-runtime-guard.js?v=20261101-root-r1' /tmp/pages-home.html 2>/dev/null \
-              && grep -q 'ai-advokat-chat.js?v=20261109-root-r15-voice-r4-runtime' /tmp/pages-home.html 2>/dev/null \
-              && grep -q 'ai-advokat-chat.css?v=20261106-root-r15-voice' /tmp/pages-home.html 2>/dev/null \
-              && grep -q 'frontend-runtime-guard.js?v=20261101-root-r1' /tmp/pages-bot.html 2>/dev/null \
-              && grep -q 'standalone-bot.js?v=20261109-core-r15-voice-r4' /tmp/pages-bot.html 2>/dev/null \
-              && grep -q 'standalone-bot-vnext.js?v=20261107-hybrid-r2-lawyer-view' /tmp/pages-bot.html 2>/dev/null \
-              && grep -q 'standalone-bot-toolkit.js?v=20261106-toolkit-r14' /tmp/pages-bot.html 2>/dev/null \
-              && grep -q 'standalone-bot-toolkit.css?v=20261106-toolkit-r14' /tmp/pages-bot.html 2>/dev/null \
-              && grep -q 'Водилка · Како да ги користиш новите функции во надворешниот AI Advokat' /tmp/pages-bot.html 2>/dev/null \
-              && grep -q '09 · Gold Review Gate' /tmp/pages-bot.html 2>/dev/null \
-              && grep -q '10 · ECHR Crosswalk' /tmp/pages-bot.html 2>/dev/null \
-              && grep -q 'Hybrid Legal Intelligence R2' /tmp/pages-hybrid.html 2>/dev/null \
-              && grep -q 'Lawyer View' /tmp/pages-hybrid.html 2>/dev/null \
-              && grep -q 'AI_ADVOCAT_HYBRID_CONTROL_R3' /tmp/pages-hybrid.html 2>/dev/null \
-              && grep -q 'Hybrid Matter Command' /tmp/pages-hybrid-matter.html 2>/dev/null \
-              && grep -q 'WORKING_MATERIAL_HUMAN_GATE_LOCKED' /tmp/pages-hybrid-matter.js 2>/dev/null \
-              && grep -q 'Batch Review · до 100 документи' /tmp/pages-professional-tools.html 2>/dev/null \
-              && grep -q 'buildReviewTable' /tmp/pages-professional-tools.js 2>/dev/null \
-              && grep -q 'XLS · XLSX' /tmp/pages-casepilot.html 2>/dev/null \
-              && grep -q 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' /tmp/pages-casepilot-ui.js 2>/dev/null \
-              && grep -q 'Gold Set Review Gate v2.1' /tmp/pages-gold.html 2>/dev/null \
-              && grep -q 'reviewed_authority_promoted:false' /tmp/pages-gold.html 2>/dev/null \
-              && grep -q 'F0-FAST-27 · ECHR ↔ Domestic Case-Law Crosswalk' /tmp/pages-echr.html 2>/dev/null \
-              && grep -q 'PRODUCTION NO-GO' /tmp/pages-echr.html 2>/dev/null \
-              && grep -q 'AI_ADVOCAT_VOICE_R4' /tmp/pages-voice.mjs 2>/dev/null \
-              && grep -q 'getUserMedia' /tmp/pages-voice.mjs 2>/dev/null \
-              && grep -q 'microphonePermissionErrorMessage' /tmp/pages-voice.mjs 2>/dev/null \
-              && grep -qx "source_main_sha=$EXPECTED_RELEASE_SHA" /tmp/pages-release.txt 2>/dev/null; then
+            if node scripts/verify-pages-release-parity.mjs "$EXPECTED_RELEASE_SHA" "$GITHUB_RUN_ID-$i" \
+              && grep -qx "source_main_sha=$EXPECTED_RELEASE_SHA" /tmp/pages-release.txt; then
               ok=1
               break
             fi
+            if (( SECONDS >= deadline )); then break; fi
             sleep 5
           done
+          if [ "$ok" != "1" ]; then
+            echo "::error::Pages exact release verification failed. Inspect pages-release-parity.json for marker, HTTP status and per-asset SHA-256 mismatch."
+          fi
           test "$ok" = "1"
           echo "GITHUB PAGES VOICE R2 + R14 TOOLKIT PARITY ASSETS: PASS"
+          echo "GITHUB PAGES EXACT RELEASE MARKER + R5 RUNTIME BYTE PARITY: PASS"
 
       - name: Verify Worker static assets and runtime health
         shell: bash
@@ -245,7 +214,7 @@ jobs:
         run: |
           cat > /tmp/root-live-smoke-summary.txt <<EOF
           AI ADVOKAT ROOT RELIABILITY LIVE SMOKE
-          Commit: $GITHUB_SHA
+          Commit: $EXPECTED_RELEASE_SHA
           GitHub Pages Voice R2 + R14 toolkit parity assets: PASS
           Worker runtime/API plane reachable: PASS
           Production health/database: PASS
@@ -279,6 +248,11 @@ jobs:
             /tmp/pages-gold.html
             /tmp/pages-echr.html
             /tmp/pages-voice.mjs
+            /tmp/pages-root-chat.js
+            /tmp/pages-external-chat.js
+            /tmp/pages-ui-translation-pack.mjs
+            /tmp/pages-release.txt
+            /tmp/pages-release-parity.json
             /tmp/worker-home.html
             /tmp/worker-bot.html
             /tmp/worker-voice.mjs
