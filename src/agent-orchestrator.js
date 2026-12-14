@@ -870,6 +870,7 @@ export async function runOpenAIOrchestrator(env, {
   reasoningEffort=null,
   deadlineAt=null,
   capacityFallbackMode=false,
+  boundedFreeCapacityResponse=false,
   chiefOnlyRecoveryMode=false,
   priorChiefRecovery=null
 }={}) {
@@ -1067,9 +1068,21 @@ export async function runOpenAIOrchestrator(env, {
     tools.push(governedWebSearchTool(webAllowedDomains));
   }
 
+  // Only the explicitly bounded FREE handoff gets the compact response contract.
+  // Keep the original source context, provider budget, tool and release gates.
+  const compactFreeResponse=capacityFallbackMode===true && boundedFreeCapacityResponse===true;
+  const instructions=orchestratorInstructions(plan)+(compactFreeResponse ? [
+    "",
+    "BOUNDED FREE CAPACITY RESPONSE (one provider pass; no new external research):",
+    "The output-token budget includes reasoning tokens and visible text. Reason economically and prioritise a short, directly useful answer that can finish within the existing budget.",
+    "Aim for 80-120 visible words for ordinary responses and 120-160 for formal drafting requests when possible. Avoid restating the question, repeated headings, and generic boilerplate.",
+    "Do not omit material source locators, uncertainty, current-law limitations, jurisdiction, or Human Gate safeguards to meet the length target. Never invent missing legal authority.",
+    "If a complete and safe formal draft cannot fit, explicitly label the result as a bounded working outline, identify what remains missing, and do not represent it as complete or ready for submission. The normal professional pleading-depth contract still applies outside this bounded FREE capacity mode.",
+    "Do not claim that specialists, external research, or independent verification ran when they did not. No autonomous legal action or approval."
+  ].join("\n") : "");
   const body={
     model,
-    instructions:orchestratorInstructions(plan),
+    instructions,
     reasoning:{effort:capacityFallbackMode
       ? "low"
       : (["low","medium","high"].includes(String(reasoningEffort || ""))

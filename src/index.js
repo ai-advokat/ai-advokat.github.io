@@ -8592,7 +8592,8 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
           : maxOutputTokens,
         reasoningEffort:freeCapacityHandoff ? "low" : reasoningEffort,
         deadlineAt:professionalRequestDeadlineAt,
-        capacityFallbackMode:freeCapacityHandoff!==null
+        capacityFallbackMode:freeCapacityHandoff!==null,
+        boundedFreeCapacityResponse:freeCapacityHandoff!==null
       });
 
   // Deterministic canonical retrieval does not consume AI-generation quota.
