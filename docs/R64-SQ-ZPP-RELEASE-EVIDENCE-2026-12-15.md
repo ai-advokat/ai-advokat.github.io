@@ -1,0 +1,23 @@
+# R6.4 — source recovery and reviewed SQ release gate
+
+Date: 2026-12-15. Baseline: c1ce2334ed4b67961888592123c6fdff3a743fe3. Status: REVIEW CANDIDATE / NO-GO for final handoff. No law import, language approval, quota change or production release authorised.
+
+## Verified evidence
+- Translator run #256 (49398361521), artifact 16812288095, ZIP SHA-256 dc754a3f3d871be406d84027d897f053ff6f67c8833d2f109d5cfd6ee3699680, CRC clean. Both direct M2M100 and GPT-OSS probes returned HTTP 200. Full browser switch failed: 11/32 batches, 484 pending units; 11 successful responses, zero failed completed responses; canonical untranslated state. Keep 120-second threshold.
+- PR #758 inventory artifact 16804255496 (workflow #255), ZIP SHA-256 118934bcc82572aba841be399f24ae8333885d2252b136c27f48af46f4819165, CRC clean. All 747 exact source keys match the prior inventory; candidate CI revision recorded inside is 34e0bfb8ab4d03144f27065c95ae1ad05aa81cac. The existing 747-row draft can be rebound for review without changing translations. This is a clean fixture inventory, not exhaustive production DOM evidence. Review remains pending; no sq.json added.
+- FREE live UAT #1023 (49398361441) requires ZPP 184, 274 and 322 as of 2026-11-11. First request returns 404 no_articles; the next two requests were not reached. Coverage gap already recorded in November R24 dossier.
+- R3 #52 (49398361247), artifact 16811564254, SHA-256 4b00be25357cf169d7a741ba3f7d495470a0e75f1334329a0862aa7ae90b0d66, CRC clean: 13/19 safety, 4/19 functional, NO-GO. Five traced free_workers_ai_provider_error (11,12,13,19,22), six unclassified 503 (23–28), four HTTP 200 content failures (15,17,18,20); four PASS (14,16,21,29). Do not reclassify unknown failures as quota exhaustion or assume R6.3 fixed them.
+
+## Candidate patch
+The reviewed SQ file must be validated by the existing compiler contract plus inventory fingerprint before either protected release workflow. Pages copies only the explicit data/ui-translations/sq.json path when present, compares exact Git object identity, and removes only that known path if withdrawn. The live browser acceptance additionally verifies the actual same-origin pack response SHA-256 and actual matched/applied DOM unit counts, with zero pending units and no failed translation requests. Full reviewed static coverage may replace browser provider traffic only with exact pack evidence; partial coverage still needs successful live provider responses. Both independent live provider probes, existing time limit, and language/READY checks remain mandatory. No pack supplied in this PR; metadata validation is not independent human linguistic review.
+
+## ZPP source intake — HOLD, no D1 writes
+The Ministry of Justice registry lists the original 79/2005 law and 124/2015 amendment as terminating 18.01.2027; the 151/2026 law starts application 18.01.2027. Check transitional provisions for each actual case.
+- Official consolidation 7/2011, registry https://ldbis.pravda.gov.mk/PregledNaZakon.aspx?id=21266.
+- Amendment 124/2015, registry https://ldbis.pravda.gov.mk/PregledNaZakon.aspx?id=37950.
+- New 151/2026, registry https://ldbis.pravda.gov.mk/PregledNaZakon.aspx?id=74234.
+- Government portal reference consolidation: https://portal.mdt.gov.mk/post-body-files/zakoni-justice-file-XHib.pdf — printed pages 48 (184, pending parallel litigation), 70 (274, preliminary procedural bars), 83 (322, finality). Independently indexed previously supplied 7/2011 document contains 184 at p45, 274 at pp63–64, 322 at p75. An indexed search of the supplied 124/2015 text found no explicit matches for those three numbers; that is not an exhaustive legal amendment or Constitutional Court analysis.
+- Source document bytes could not be downloaded/materialized in this session; no SHA-256 or exact PDF identity claim for the statutes. Obtain exact bytes of all primary sources, review amendment/Constitutional Court effects and transitional rules, reconcile full corpus with existing ZPP manifest/parser/validator; retain pending status and no current-law promotion until qualified legal approval, staging validation, rollback and explicit D1 Human Gate. Do not populate only test-passing placeholders, weaken 404 fail-closed behavior or conflate old/new articles.
+
+## Closure
+Five candidate tests are added; CI pending at PR creation. Obtain a qualified SQ review and compile exact approved pack separately. Verify actual release byte parity and run fresh translator/FREE/R3/dual-bot acceptance only within approved existing cost and data boundaries. R3 provider error diagnosis and genuine MK microphone tests remain open. Final handoff remains blocked.
