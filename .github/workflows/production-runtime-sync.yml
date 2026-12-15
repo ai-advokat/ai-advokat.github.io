@@ -83,6 +83,7 @@ jobs:
           node --check assets/ai-advokat-voice.mjs
           node --check src/legal-retrieval-router.js
           node --check src/zkp-judgment-taxonomy.js
+          node scripts/verify-reviewed-ui-release-pack.mjs
           npm run verify
           node <<'NODE'
           const fs=require("fs");

@@ -1,4 +1,6 @@
 import fs from "node:fs";
+import {readOptionalSqReleasePack,sha256,sqBrowserProof,SQ_PACK_PATH} from "./verify-reviewed-ui-release-pack.mjs";
+const expectedPack=readOptionalSqReleasePack();
 
 const API_BASE=process.env.LIVE_TRANSLATOR_BASE||"https://ai-advokat-github-io.aiadvokat16.workers.dev";
 const ROOT_URL=process.env.LIVE_ROOT_URL||"https://ai-advokat.github.io/";
@@ -79,6 +81,7 @@ await probeTranslation({
 async function browserLayer(){
   const startedAt=Date.now();
   const network=[];
+  const packProbes=[];
   let browser=null,page=null,error=null;
   try{
     const {chromium}=await import("playwright-core");
@@ -99,6 +102,14 @@ async function browserLayer(){
     });
     page=await context.newPage();
     page.on("response",async response=>{
+      const responseUrl=new URL(response.url());
+      if(responseUrl.origin===new URL(ROOT_URL).origin&&responseUrl.pathname==="/"+SQ_PACK_PATH){
+        packProbes.push((async()=>{
+          try{return {status:response.status(),sha256:response.status()===200?sha256(await response.body()):null};}
+          catch{return {status:response.status(),sha256:null};}
+        })());
+        return;
+      }
       if(!response.url().includes("/api/ui-translate")) return;
       let body=null;
       try{body=await response.json();}catch{}
@@ -146,6 +157,10 @@ async function browserLayer(){
       translationTarget:document.documentElement.dataset.translationTarget||null,
       translationState:document.documentElement.dataset.translationState||null,
       translationScope:document.documentElement.dataset.translationScope||null,
+      collectedUnits:Number(document.documentElement.dataset.translationCollectedUnits||0),
+      packMatchedUnits:Number(document.documentElement.dataset.translationPackMatchedUnits||0),
+      packAppliedUnits:Number(document.documentElement.dataset.translationPackAppliedUnits||0),
+      pendingUnits:Number(document.documentElement.dataset.translationPendingUnits||0),
       visibleStatus:document.getElementById("uiTranslationStatus")?.textContent?.trim()||null
     }));
     const sourceFingerprints=[
@@ -169,20 +184,22 @@ async function browserLayer(){
     await page.screenshot({path:"/tmp/translator-layered-browser.png",fullPage:false});
     const successfulResponses=network.filter(x=>x.status===200&&x.ok===true);
     const failedResponses=network.filter(x=>x.status!==200||x.ok!==true);
+    const observedPacks=await Promise.all(packProbes);
+    const proof=sqBrowserProof({expectedPack,observedPacks,state,successfulResponses:successfulResponses.length,failedResponses:failedResponses.length});
     const pass=state.globalLanguage==="sq"
       && state.chatLanguage==="sq"
       && state.documentLanguage==="sq"
       && state.translationTarget==="sq"
       && state.translationState==="ready"
       && remaining.length===0
-      && successfulResponses.length>0
-      && failedResponses.length===0;
+      && proof.pass;
     report.layers.push({
       name:"layer_3_live_mk_to_sq_atomic_browser_switch",
       pass,
       latencyMs:Date.now()-startedAt,
       state,
       remainingSourceFingerprints:remaining,
+      reviewedPackProof:{expectedPack,observedPacks,...proof},
       successfulTranslationResponses:successfulResponses.length,
       failedTranslationResponses:failedResponses.length,
       translationResponses:network

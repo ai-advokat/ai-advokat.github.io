@@ -170,6 +170,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          node scripts/verify-reviewed-ui-release-pack.mjs
           git fetch origin gh-pages:refs/remotes/origin/gh-pages
           rm -rf /tmp/ai-advokat-gh-pages
           git worktree add --detach /tmp/ai-advokat-gh-pages origin/gh-pages
@@ -247,6 +248,13 @@ jobs:
             assets/guide-vault.js
             service-worker.js
           )
+          # Exact optional approved SQ pack only; never copy a draft or a directory glob.
+          sq_pack=data/ui-translations/sq.json
+          if test -f "$sq_pack"; then
+            files+=("$sq_pack")
+          else
+            git -C /tmp/ai-advokat-gh-pages rm --ignore-unmatch -- "$sq_pack"
+          fi
           for f in "${files[@]}"; do
             mkdir -p "/tmp/ai-advokat-gh-pages/$(dirname "$f")"
             cp "$f" "/tmp/ai-advokat-gh-pages/$f"
@@ -275,6 +283,13 @@ jobs:
             test "$main_blob" = "$pages_blob"
             echo "$f: $main_blob"
           done
+          sq_pack=data/ui-translations/sq.json
+          if git cat-file -e "$GITHUB_SHA:$sq_pack" 2>/dev/null; then
+            test "$(git rev-parse "$GITHUB_SHA:$sq_pack")" = "$(git rev-parse "origin/gh-pages:$sq_pack")"
+          elif git cat-file -e "origin/gh-pages:$sq_pack" 2>/dev/null; then
+            echo "Unexpected stale SQ pack on gh-pages" >&2
+            exit 1
+          fi
           pages_release="$(git show origin/gh-pages:pages-release.txt | sed -n 's/^source_main_sha=//p' | head -n1)"
           test "$pages_release" = "$GITHUB_SHA"
           echo "PAGES RELEASE SHA: $pages_release"
