@@ -3284,9 +3284,12 @@
     try{
       showUiTranslationStatus("Се подготвува преводот…");
       const units=collectUiTranslationUnits();
+      document.documentElement.dataset.translationCollectedUnits=String(units.length);
+      document.documentElement.dataset.translationPackAppliedUnits="0";
       const liveCache=uiTranslationCache();
       const publicPack=await reviewedPublicUiPack();
       const cache=Object.assign(Object.create(null),liveCache,publicPack);
+      document.documentElement.dataset.translationPackMatchedUnits=String(units.filter(unit=>Object.hasOwn(publicPack,unit.source)).length);
       document.documentElement.dataset.translationPackMatches=String(
         new Set(units.filter(unit=>Object.hasOwn(publicPack,unit.source)).map(unit=>unit.source)).size
       );
@@ -3486,6 +3489,12 @@
         return;
       }
       applyUnits(units);
+      document.documentElement.dataset.translationPackAppliedUnits=String(units.filter(unit=>{
+        if(!Object.hasOwn(publicPack,unit.source))return false;
+        const actual=unit.kind==="text"?unit.node?.nodeValue:unit.el?.getAttribute(unit.attr);
+        const connected=unit.kind==="text"?unit.node?.isConnected:unit.el?.isConnected;
+        return connected===true&&actual===publicPack[unit.source];
+      }).length);
       uiTranslationInitialCommitDone=true;
       document.documentElement.dataset.translationState="ready";
       document.documentElement.dataset.translationScope="all_collected_ui_units";
