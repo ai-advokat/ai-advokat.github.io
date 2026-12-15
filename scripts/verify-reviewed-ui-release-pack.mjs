@@ -38,9 +38,10 @@ export function sqBrowserProof({expectedPack=null,observedPacks=[],state={},succ
     &&Number.isSafeInteger(collected)&&collected>0&&pending===0;
   const exactPack=Boolean(expectedPack&&observedPacks.length>0&&observedPacks.every(row=>row.status===200&&row.sha256===expectedPack.sha256));
   const unexpectedPack=!expectedPack&&observedPacks.some(row=>row.status===200);
+  const validApplication=Number.isSafeInteger(matched)&&Number.isSafeInteger(applied)&&matched>=0&&matched<=collected&&applied===matched;
   const staticComplete=exactPack&&matched===collected&&applied===collected;
   const providerComplete=successfulResponses>0;
-  const pass=complete&&failedResponses===0&&!unexpectedPack&&(!expectedPack||exactPack)&&(staticComplete||providerComplete);
+  const pass=complete&&validApplication&&failedResponses===0&&!unexpectedPack&&(expectedPack?exactPack:matched===0)&&(staticComplete||providerComplete);
   return {pass,complete,exactPack,staticComplete,providerComplete,unexpectedPack,mode:staticComplete?"reviewed_static_pack":providerComplete?"live_or_mixed":"unverified"};
 }
 
