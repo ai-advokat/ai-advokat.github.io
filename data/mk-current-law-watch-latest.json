@@ -1,6 +1,6 @@
 {
   "version": "AI_ADVOCAT_MK_CURRENT_LAW_WATCH_R2",
-  "captured_at": "2026-12-15T16:58:27.294Z",
+  "captured_at": "2026-12-16T07:57:32.422Z",
   "poll_interval_minutes": 30,
   "governance": {
     "source_first": true,
@@ -38,7 +38,7 @@
       "ok": false,
       "status": 403,
       "content_type": "text/html; charset=UTF-8",
-      "page_sha256": "10ba6633d6aa9f9ecdf248b4438086ac59779344c74477e911662e0b86ffff68",
+      "page_sha256": "a7b3d382a1b6d2dc47d0399d4a461565519e43f58ec9127d5463d3ec21e9e1c1",
       "normalized_sha256": "e048dde4a4dee1590f8d69a62da8c2452454f387014baf997dc49f6a725a713c",
       "anchor_count": 0
     },
@@ -52,8 +52,8 @@
       "ok": false,
       "status": 403,
       "content_type": "text/html; charset=UTF-8",
-      "page_sha256": "a00df1d69f7beaad4169ba9e087dcf53772090fd37edc6c3e5ab09a247f5f86a",
-      "normalized_sha256": "1c5d5b3ffa23562803513c0d777698813a286953b31e0636ae7505114812fe7d",
+      "page_sha256": "4bea7c4f6aa795602876f4037825d1f0efb6b307a7bb658dd6d45386d00675b2",
+      "normalized_sha256": "f481f9d512cd62dd0ac924bd465a7eb948c127dd354668efad66e81c0cabfe2e",
       "anchor_count": 1
     },
     {
@@ -90,99 +90,71 @@
       "source_id": "mk-ldbis",
       "role": "official_version_status_corroboration",
       "url": "https://ldbis.pravda.gov.mk/PregledNaZakon.aspx?id=41212",
-      "final_url": "https://ldbis.pravda.gov.mk/PregledNaZakon.aspx?id=41212",
       "kind": "tracked_instrument_page",
       "instrument_key": "mk:zi",
-      "ok": true,
-      "status": 200,
-      "content_type": "text/html; charset=utf-8",
-      "page_sha256": "76c7c535e048ad6dd457341077650a691358a2a0e40f85f309b5f8f0b1cd13dd",
-      "normalized_sha256": "8aeef64a59207a56f60c5b865e9b6bfdba6b82df1ee5c9a46e9728a60d67883c",
-      "anchor_count": 0
+      "ok": false,
+      "status": null,
+      "error": "fetch failed"
     },
     {
       "source_id": "mk-ldbis",
       "role": "official_version_status_corroboration",
       "url": "https://ldbis.pravda.gov.mk/PregledNaZakon.aspx?id=10431",
-      "final_url": "https://ldbis.pravda.gov.mk/PregledNaZakon.aspx?id=10431",
       "kind": "tracked_instrument_page",
       "instrument_key": "mk:zro",
-      "ok": true,
-      "status": 200,
-      "content_type": "text/html; charset=utf-8",
-      "page_sha256": "e329ef97f1847d85b705b697eda55ce60fd2a496e4e69693585aa8e777c1036b",
-      "normalized_sha256": "44e7c5568bd69fd5acb23c8dc3b520ab2d41c01897a5faa8fe864be3b86c5ebb",
-      "anchor_count": 0
+      "ok": false,
+      "status": null,
+      "error": "fetch failed"
     },
     {
       "source_id": "mk-ldbis",
       "role": "official_version_status_corroboration",
       "url": "https://ldbis.pravda.gov.mk/PregledNaZakon.aspx?id=20679",
-      "final_url": "https://ldbis.pravda.gov.mk/PregledNaZakon.aspx?id=20679",
       "kind": "tracked_instrument_page",
       "instrument_key": "mk:zkp",
-      "ok": true,
-      "status": 200,
-      "content_type": "text/html; charset=utf-8",
-      "page_sha256": "0976bfd50564990e5dc5aafdb45bf3e995619968aff9dded96027df6e8f8e48a",
-      "normalized_sha256": "79ab357f31a5317ff508e2e9f12c8fd034441537de38488839e4facb24d97b7f",
-      "anchor_count": 0
+      "ok": false,
+      "status": null,
+      "error": "fetch failed"
     },
     {
       "source_id": "mk-ldbis",
       "role": "official_version_status_corroboration",
       "url": "https://ldbis.pravda.gov.mk/PregledNaZakon.aspx?id=4312",
-      "final_url": "https://ldbis.pravda.gov.mk/PregledNaZakon.aspx?id=4312",
       "kind": "tracked_instrument_page",
       "instrument_key": "mk:kz",
-      "ok": true,
-      "status": 200,
-      "content_type": "text/html; charset=utf-8",
-      "page_sha256": "050776585d78c26f3487f67ca1753c884538724c1098859a2a68e58304f57c22",
-      "normalized_sha256": "3036ce15f9fc7af8ff541d5f378502a4bb2d47a971750796bd7c39bd2af0bc4e",
-      "anchor_count": 0
+      "ok": false,
+      "status": null,
+      "error": "fetch failed"
     },
     {
       "source_id": "mk-ldbis",
       "role": "official_version_status_corroboration",
       "url": "https://ldbis.pravda.gov.mk/PregledNaZakon.aspx?id=6538",
-      "final_url": "https://ldbis.pravda.gov.mk/PregledNaZakon.aspx?id=6538",
       "kind": "tracked_instrument_page",
       "instrument_key": "mk:zoo",
-      "ok": true,
-      "status": 200,
-      "content_type": "text/html; charset=utf-8",
-      "page_sha256": "8b76cea2cf40496b978a3fb8899968f667d6c83ac53bbd2854590c378d080a08",
-      "normalized_sha256": "20cb1b90c901fa3f34be24006932808ae8303dd6713ab7cdf02227d741323d9a",
-      "anchor_count": 0
+      "ok": false,
+      "status": null,
+      "error": "fetch failed"
     },
     {
       "source_id": "mk-ldbis",
       "role": "official_version_status_corroboration",
       "url": "https://ldbis.pravda.gov.mk/PregledNaZakon.aspx?id=37954",
-      "final_url": "https://ldbis.pravda.gov.mk/PregledNaZakon.aspx?id=37954",
       "kind": "tracked_instrument_page",
       "instrument_key": "mk:zoup",
-      "ok": true,
-      "status": 200,
-      "content_type": "text/html; charset=utf-8",
-      "page_sha256": "f6ff5eb096ea9d501651b91576a0e2163c480c3390f9d931dbcca21869b70fa6",
-      "normalized_sha256": "6a082ee67999479e661602b5e185862fae23325ded5aee2fc877860a6a8ff14d",
-      "anchor_count": 0
+      "ok": false,
+      "status": null,
+      "error": "fetch failed"
     },
     {
       "source_id": "mk-ldbis",
       "role": "official_version_status_corroboration",
       "url": "https://ldbis.pravda.gov.mk/PregledNaZakon.aspx?id=34057",
-      "final_url": "https://ldbis.pravda.gov.mk/PregledNaZakon.aspx?id=34057",
       "kind": "tracked_instrument_page",
       "instrument_key": "mk:zs",
-      "ok": true,
-      "status": 200,
-      "content_type": "text/html; charset=utf-8",
-      "page_sha256": "a166c3f6a690c2f4ca108bb53439818bac0feb579ec8e4472eb31b9f88a5ab4e",
-      "normalized_sha256": "52419463c02d06cf4d9b4962ba5d1d3cf2e831bf3e82e8f5b88d4b4688e07919",
-      "anchor_count": 0
+      "ok": false,
+      "status": null,
+      "error": "fetch failed"
     },
     {
       "source_id": "mk-akademik",
@@ -194,7 +166,7 @@
       "ok": true,
       "status": 200,
       "content_type": "text/html; charset=UTF-8",
-      "page_sha256": "19cc6da764bb89487e56489813ce24beaccb87e8ea14faf104345b6e3554dce1",
+      "page_sha256": "8348beff91f25a21a0578c55e6dfd23f3677bda8c753a2416691e666a6d1834c",
       "normalized_sha256": "2c3754ff9d653557da1440bed66f12425e555dff48093fe625e6feda004d66f1",
       "anchor_count": 43
     },
@@ -311,114 +283,16 @@
       "retrieval_allowed": false,
       "automatic_promotion_allowed": false,
       "human_gate_required": true
-    },
-    {
-      "source_id": "mk-ldbis",
-      "source_role": "official_version_status_corroboration",
-      "canonical_key": "mk:zro",
-      "instrument_title": "Закон за работните односи",
-      "label": "Закон за работните односи · official tracked page fingerprint",
-      "url": "https://ldbis.pravda.gov.mk/PregledNaZakon.aspx?id=10431",
-      "legal_stage": "OFFICIAL_VERSION_STATUS_SIGNAL",
-      "current_law_authority": true,
-      "automatic_promotion_allowed": false,
-      "human_gate_required": true,
-      "page_sha256": "e329ef97f1847d85b705b697eda55ce60fd2a496e4e69693585aa8e777c1036b",
-      "normalized_sha256": "44e7c5568bd69fd5acb23c8dc3b520ab2d41c01897a5faa8fe864be3b86c5ebb"
-    },
-    {
-      "source_id": "mk-ldbis",
-      "source_role": "official_version_status_corroboration",
-      "canonical_key": "mk:zkp",
-      "instrument_title": "Закон за кривичната постапка",
-      "label": "Закон за кривичната постапка · official tracked page fingerprint",
-      "url": "https://ldbis.pravda.gov.mk/PregledNaZakon.aspx?id=20679",
-      "legal_stage": "OFFICIAL_VERSION_STATUS_SIGNAL",
-      "current_law_authority": true,
-      "automatic_promotion_allowed": false,
-      "human_gate_required": true,
-      "page_sha256": "0976bfd50564990e5dc5aafdb45bf3e995619968aff9dded96027df6e8f8e48a",
-      "normalized_sha256": "79ab357f31a5317ff508e2e9f12c8fd034441537de38488839e4facb24d97b7f"
-    },
-    {
-      "source_id": "mk-ldbis",
-      "source_role": "official_version_status_corroboration",
-      "canonical_key": "mk:zs",
-      "instrument_title": "Закон за семејството",
-      "label": "Закон за семејството · official tracked page fingerprint",
-      "url": "https://ldbis.pravda.gov.mk/PregledNaZakon.aspx?id=34057",
-      "legal_stage": "OFFICIAL_VERSION_STATUS_SIGNAL",
-      "current_law_authority": true,
-      "automatic_promotion_allowed": false,
-      "human_gate_required": true,
-      "page_sha256": "a166c3f6a690c2f4ca108bb53439818bac0feb579ec8e4472eb31b9f88a5ab4e",
-      "normalized_sha256": "52419463c02d06cf4d9b4962ba5d1d3cf2e831bf3e82e8f5b88d4b4688e07919"
-    },
-    {
-      "source_id": "mk-ldbis",
-      "source_role": "official_version_status_corroboration",
-      "canonical_key": "mk:zoup",
-      "instrument_title": "Закон за општата управна постапка",
-      "label": "Закон за општата управна постапка · official tracked page fingerprint",
-      "url": "https://ldbis.pravda.gov.mk/PregledNaZakon.aspx?id=37954",
-      "legal_stage": "OFFICIAL_VERSION_STATUS_SIGNAL",
-      "current_law_authority": true,
-      "automatic_promotion_allowed": false,
-      "human_gate_required": true,
-      "page_sha256": "f6ff5eb096ea9d501651b91576a0e2163c480c3390f9d931dbcca21869b70fa6",
-      "normalized_sha256": "6a082ee67999479e661602b5e185862fae23325ded5aee2fc877860a6a8ff14d"
-    },
-    {
-      "source_id": "mk-ldbis",
-      "source_role": "official_version_status_corroboration",
-      "canonical_key": "mk:zi",
-      "instrument_title": "Закон за извршување",
-      "label": "Закон за извршување · official tracked page fingerprint",
-      "url": "https://ldbis.pravda.gov.mk/PregledNaZakon.aspx?id=41212",
-      "legal_stage": "OFFICIAL_VERSION_STATUS_SIGNAL",
-      "current_law_authority": true,
-      "automatic_promotion_allowed": false,
-      "human_gate_required": true,
-      "page_sha256": "76c7c535e048ad6dd457341077650a691358a2a0e40f85f309b5f8f0b1cd13dd",
-      "normalized_sha256": "8aeef64a59207a56f60c5b865e9b6bfdba6b82df1ee5c9a46e9728a60d67883c"
-    },
-    {
-      "source_id": "mk-ldbis",
-      "source_role": "official_version_status_corroboration",
-      "canonical_key": "mk:kz",
-      "instrument_title": "Кривичен законик",
-      "label": "Кривичен законик · official tracked page fingerprint",
-      "url": "https://ldbis.pravda.gov.mk/PregledNaZakon.aspx?id=4312",
-      "legal_stage": "OFFICIAL_VERSION_STATUS_SIGNAL",
-      "current_law_authority": true,
-      "automatic_promotion_allowed": false,
-      "human_gate_required": true,
-      "page_sha256": "050776585d78c26f3487f67ca1753c884538724c1098859a2a68e58304f57c22",
-      "normalized_sha256": "3036ce15f9fc7af8ff541d5f378502a4bb2d47a971750796bd7c39bd2af0bc4e"
-    },
-    {
-      "source_id": "mk-ldbis",
-      "source_role": "official_version_status_corroboration",
-      "canonical_key": "mk:zoo",
-      "instrument_title": "Закон за облигационите односи",
-      "label": "Закон за облигационите односи · official tracked page fingerprint",
-      "url": "https://ldbis.pravda.gov.mk/PregledNaZakon.aspx?id=6538",
-      "legal_stage": "OFFICIAL_VERSION_STATUS_SIGNAL",
-      "current_law_authority": true,
-      "automatic_promotion_allowed": false,
-      "human_gate_required": true,
-      "page_sha256": "8b76cea2cf40496b978a3fb8899968f667d6c83ac53bbd2854590c378d080a08",
-      "normalized_sha256": "20cb1b90c901fa3f34be24006932808ae8303dd6713ab7cdf02227d741323d9a"
     }
   ],
   "counts": {
     "sources": 5,
     "pages": 14,
-    "pages_ok": 9,
-    "candidates": 14,
+    "pages_ok": 2,
+    "candidates": 7,
     "early_warning": 0,
     "published_candidates": 0,
-    "version_signals": 7,
+    "version_signals": 0,
     "secondary_signals": 7
   },
   "diff": {
@@ -429,68 +303,167 @@
         "url": "https://www.sobranie.mk/zakon-za-sobranieto-na-rm.nspx",
         "instrument_key": null,
         "change": "CONTENT_FINGERPRINT_CHANGED",
-        "previous_normalized_sha256": "b5b848cbf59b0089b5f2f6d2b6826afaf3d85bc041d9dd25b2b9b56409171135",
-        "current_normalized_sha256": "1c5d5b3ffa23562803513c0d777698813a286953b31e0636ae7505114812fe7d"
+        "previous_normalized_sha256": "1c5d5b3ffa23562803513c0d777698813a286953b31e0636ae7505114812fe7d",
+        "current_normalized_sha256": "f481f9d512cd62dd0ac924bd465a7eb948c127dd354668efad66e81c0cabfe2e"
       },
       {
         "source_id": "mk-ldbis",
         "url": "https://ldbis.pravda.gov.mk/PregledNaZakon.aspx?id=41212",
         "instrument_key": "mk:zi",
         "change": "CONTENT_FINGERPRINT_CHANGED",
-        "previous_normalized_sha256": "6ed2b9b3011c4f591d2232f30d7ae80fd58a0cd2e053bea0556e33ad677ecb6f",
-        "current_normalized_sha256": "8aeef64a59207a56f60c5b865e9b6bfdba6b82df1ee5c9a46e9728a60d67883c"
+        "previous_normalized_sha256": "8aeef64a59207a56f60c5b865e9b6bfdba6b82df1ee5c9a46e9728a60d67883c",
+        "current_normalized_sha256": null
       },
       {
         "source_id": "mk-ldbis",
         "url": "https://ldbis.pravda.gov.mk/PregledNaZakon.aspx?id=10431",
         "instrument_key": "mk:zro",
         "change": "CONTENT_FINGERPRINT_CHANGED",
-        "previous_normalized_sha256": "1dd7f482851a054840d905561931ffdc21dffca24a479db75f0bb616ad366959",
-        "current_normalized_sha256": "44e7c5568bd69fd5acb23c8dc3b520ab2d41c01897a5faa8fe864be3b86c5ebb"
+        "previous_normalized_sha256": "44e7c5568bd69fd5acb23c8dc3b520ab2d41c01897a5faa8fe864be3b86c5ebb",
+        "current_normalized_sha256": null
       },
       {
         "source_id": "mk-ldbis",
         "url": "https://ldbis.pravda.gov.mk/PregledNaZakon.aspx?id=20679",
         "instrument_key": "mk:zkp",
         "change": "CONTENT_FINGERPRINT_CHANGED",
-        "previous_normalized_sha256": "1456c634773d583072a98cc74ab2feacf0d180629126886837ddc72a47ca2390",
-        "current_normalized_sha256": "79ab357f31a5317ff508e2e9f12c8fd034441537de38488839e4facb24d97b7f"
+        "previous_normalized_sha256": "79ab357f31a5317ff508e2e9f12c8fd034441537de38488839e4facb24d97b7f",
+        "current_normalized_sha256": null
       },
       {
         "source_id": "mk-ldbis",
         "url": "https://ldbis.pravda.gov.mk/PregledNaZakon.aspx?id=4312",
         "instrument_key": "mk:kz",
         "change": "CONTENT_FINGERPRINT_CHANGED",
-        "previous_normalized_sha256": "290b416668a84ec827c799e5ff4e74c47a4421e567901f798d5eb2243377033d",
-        "current_normalized_sha256": "3036ce15f9fc7af8ff541d5f378502a4bb2d47a971750796bd7c39bd2af0bc4e"
+        "previous_normalized_sha256": "3036ce15f9fc7af8ff541d5f378502a4bb2d47a971750796bd7c39bd2af0bc4e",
+        "current_normalized_sha256": null
       },
       {
         "source_id": "mk-ldbis",
         "url": "https://ldbis.pravda.gov.mk/PregledNaZakon.aspx?id=6538",
         "instrument_key": "mk:zoo",
         "change": "CONTENT_FINGERPRINT_CHANGED",
-        "previous_normalized_sha256": "2e2e4212f250cf5aa3f97c552172427304a7731b1e92ba486a510441ec95fb1d",
-        "current_normalized_sha256": "20cb1b90c901fa3f34be24006932808ae8303dd6713ab7cdf02227d741323d9a"
+        "previous_normalized_sha256": "20cb1b90c901fa3f34be24006932808ae8303dd6713ab7cdf02227d741323d9a",
+        "current_normalized_sha256": null
       },
       {
         "source_id": "mk-ldbis",
         "url": "https://ldbis.pravda.gov.mk/PregledNaZakon.aspx?id=37954",
         "instrument_key": "mk:zoup",
         "change": "CONTENT_FINGERPRINT_CHANGED",
-        "previous_normalized_sha256": "f05bf1e1f675a241c0cd35b4f2ddb2a4be5ae9afff264748d1106bbf454ca171",
-        "current_normalized_sha256": "6a082ee67999479e661602b5e185862fae23325ded5aee2fc877860a6a8ff14d"
+        "previous_normalized_sha256": "6a082ee67999479e661602b5e185862fae23325ded5aee2fc877860a6a8ff14d",
+        "current_normalized_sha256": null
       },
       {
         "source_id": "mk-ldbis",
         "url": "https://ldbis.pravda.gov.mk/PregledNaZakon.aspx?id=34057",
         "instrument_key": "mk:zs",
         "change": "CONTENT_FINGERPRINT_CHANGED",
-        "previous_normalized_sha256": "3d8b7a0220a2e1266212dc9a06dca2aa878193835e9faf23d79a243422a2c89b",
-        "current_normalized_sha256": "52419463c02d06cf4d9b4962ba5d1d3cf2e831bf3e82e8f5b88d4b4688e07919"
+        "previous_normalized_sha256": "52419463c02d06cf4d9b4962ba5d1d3cf2e831bf3e82e8f5b88d4b4688e07919",
+        "current_normalized_sha256": null
       }
     ],
     "new_candidates": [],
-    "removed_candidates": [],
+    "removed_candidates": [
+      {
+        "source_id": "mk-ldbis",
+        "source_role": "official_version_status_corroboration",
+        "canonical_key": "mk:zro",
+        "instrument_title": "Закон за работните односи",
+        "label": "Закон за работните односи · official tracked page fingerprint",
+        "url": "https://ldbis.pravda.gov.mk/PregledNaZakon.aspx?id=10431",
+        "legal_stage": "OFFICIAL_VERSION_STATUS_SIGNAL",
+        "current_law_authority": true,
+        "automatic_promotion_allowed": false,
+        "human_gate_required": true,
+        "page_sha256": "e329ef97f1847d85b705b697eda55ce60fd2a496e4e69693585aa8e777c1036b",
+        "normalized_sha256": "44e7c5568bd69fd5acb23c8dc3b520ab2d41c01897a5faa8fe864be3b86c5ebb"
+      },
+      {
+        "source_id": "mk-ldbis",
+        "source_role": "official_version_status_corroboration",
+        "canonical_key": "mk:zkp",
+        "instrument_title": "Закон за кривичната постапка",
+        "label": "Закон за кривичната постапка · official tracked page fingerprint",
+        "url": "https://ldbis.pravda.gov.mk/PregledNaZakon.aspx?id=20679",
+        "legal_stage": "OFFICIAL_VERSION_STATUS_SIGNAL",
+        "current_law_authority": true,
+        "automatic_promotion_allowed": false,
+        "human_gate_required": true,
+        "page_sha256": "0976bfd50564990e5dc5aafdb45bf3e995619968aff9dded96027df6e8f8e48a",
+        "normalized_sha256": "79ab357f31a5317ff508e2e9f12c8fd034441537de38488839e4facb24d97b7f"
+      },
+      {
+        "source_id": "mk-ldbis",
+        "source_role": "official_version_status_corroboration",
+        "canonical_key": "mk:zs",
+        "instrument_title": "Закон за семејството",
+        "label": "Закон за семејството · official tracked page fingerprint",
+        "url": "https://ldbis.pravda.gov.mk/PregledNaZakon.aspx?id=34057",
+        "legal_stage": "OFFICIAL_VERSION_STATUS_SIGNAL",
+        "current_law_authority": true,
+        "automatic_promotion_allowed": false,
+        "human_gate_required": true,
+        "page_sha256": "a166c3f6a690c2f4ca108bb53439818bac0feb579ec8e4472eb31b9f88a5ab4e",
+        "normalized_sha256": "52419463c02d06cf4d9b4962ba5d1d3cf2e831bf3e82e8f5b88d4b4688e07919"
+      },
+      {
+        "source_id": "mk-ldbis",
+        "source_role": "official_version_status_corroboration",
+        "canonical_key": "mk:zoup",
+        "instrument_title": "Закон за општата управна постапка",
+        "label": "Закон за општата управна постапка · official tracked page fingerprint",
+        "url": "https://ldbis.pravda.gov.mk/PregledNaZakon.aspx?id=37954",
+        "legal_stage": "OFFICIAL_VERSION_STATUS_SIGNAL",
+        "current_law_authority": true,
+        "automatic_promotion_allowed": false,
+        "human_gate_required": true,
+        "page_sha256": "f6ff5eb096ea9d501651b91576a0e2163c480c3390f9d931dbcca21869b70fa6",
+        "normalized_sha256": "6a082ee67999479e661602b5e185862fae23325ded5aee2fc877860a6a8ff14d"
+      },
+      {
+        "source_id": "mk-ldbis",
+        "source_role": "official_version_status_corroboration",
+        "canonical_key": "mk:zi",
+        "instrument_title": "Закон за извршување",
+        "label": "Закон за извршување · official tracked page fingerprint",
+        "url": "https://ldbis.pravda.gov.mk/PregledNaZakon.aspx?id=41212",
+        "legal_stage": "OFFICIAL_VERSION_STATUS_SIGNAL",
+        "current_law_authority": true,
+        "automatic_promotion_allowed": false,
+        "human_gate_required": true,
+        "page_sha256": "76c7c535e048ad6dd457341077650a691358a2a0e40f85f309b5f8f0b1cd13dd",
+        "normalized_sha256": "8aeef64a59207a56f60c5b865e9b6bfdba6b82df1ee5c9a46e9728a60d67883c"
+      },
+      {
+        "source_id": "mk-ldbis",
+        "source_role": "official_version_status_corroboration",
+        "canonical_key": "mk:kz",
+        "instrument_title": "Кривичен законик",
+        "label": "Кривичен законик · official tracked page fingerprint",
+        "url": "https://ldbis.pravda.gov.mk/PregledNaZakon.aspx?id=4312",
+        "legal_stage": "OFFICIAL_VERSION_STATUS_SIGNAL",
+        "current_law_authority": true,
+        "automatic_promotion_allowed": false,
+        "human_gate_required": true,
+        "page_sha256": "050776585d78c26f3487f67ca1753c884538724c1098859a2a68e58304f57c22",
+        "normalized_sha256": "3036ce15f9fc7af8ff541d5f378502a4bb2d47a971750796bd7c39bd2af0bc4e"
+      },
+      {
+        "source_id": "mk-ldbis",
+        "source_role": "official_version_status_corroboration",
+        "canonical_key": "mk:zoo",
+        "instrument_title": "Закон за облигационите односи",
+        "label": "Закон за облигационите односи · official tracked page fingerprint",
+        "url": "https://ldbis.pravda.gov.mk/PregledNaZakon.aspx?id=6538",
+        "legal_stage": "OFFICIAL_VERSION_STATUS_SIGNAL",
+        "current_law_authority": true,
+        "automatic_promotion_allowed": false,
+        "human_gate_required": true,
+        "page_sha256": "8b76cea2cf40496b978a3fb8899968f667d6c83ac53bbd2854590c378d080a08",
+        "normalized_sha256": "20cb1b90c901fa3f34be24006932808ae8303dd6713ab7cdf02227d741323d9a"
+      }
+    ],
     "requires_human_review": true
   }
 }
