@@ -1,6 +1,6 @@
 {
   "version": "AI_ADVOCAT_MK_CURRENT_LAW_WATCH_R2",
-  "captured_at": "2026-12-17T14:09:43.595Z",
+  "captured_at": "2026-12-17T19:14:13.983Z",
   "poll_interval_minutes": 30,
   "governance": {
     "source_first": true,
@@ -38,7 +38,7 @@
       "ok": false,
       "status": 403,
       "content_type": "text/html; charset=UTF-8",
-      "page_sha256": "2536b282aad307100287ddfccefae2226546f7ad8438946a90d7de0477a23469",
+      "page_sha256": "e262de2bf5e88b2c707d148b42b81d43db5ae5e112f21fa2ab54405fe6127aa9",
       "normalized_sha256": "e048dde4a4dee1590f8d69a62da8c2452454f387014baf997dc49f6a725a713c",
       "anchor_count": 0
     },
@@ -52,8 +52,8 @@
       "ok": false,
       "status": 403,
       "content_type": "text/html; charset=UTF-8",
-      "page_sha256": "f6aebfbce9292b5c9b805a4352ca3a1ae059a6932b6498b7b51795d3a60ca2dc",
-      "normalized_sha256": "fc9e1abf61486bdd20c6bba89403951e6a40d8f0dcec528fc8ff0f184e97cf28",
+      "page_sha256": "cd845a5bef0a8b7083f76abeb432516130168186fabb247a07f4f85e65de8699",
+      "normalized_sha256": "02382a36b1fd9580c62e2110b06193563056b86d44cf8948396938c3dd5a5065",
       "anchor_count": 1
     },
     {
@@ -166,7 +166,7 @@
       "ok": true,
       "status": 200,
       "content_type": "text/html; charset=UTF-8",
-      "page_sha256": "7b0b777b72f12be78bd1ae8f7fb8dafc16dc2ccdfe9b79f7825eb79f2e350f72",
+      "page_sha256": "0090cea77740eb1e96398d8b492b56b1d58c94220a7731e5039b9dd78f34af58",
       "normalized_sha256": "2c3754ff9d653557da1440bed66f12425e555dff48093fe625e6feda004d66f1",
       "anchor_count": 43
     },
@@ -180,7 +180,7 @@
       "ok": true,
       "status": 200,
       "content_type": "text/html",
-      "page_sha256": "e9c08711be9e12a6445799881c350d9c521cf21713ab6300604eb577163af338",
+      "page_sha256": "840ae54f163ff98c900529e5b56a3afafce11ee2d17ec06cd44cefba8effd283",
       "normalized_sha256": "45f92f3b2c4d87447bf3e4612d90174fde370736d130b077a453c8ab6e5c29ac",
       "anchor_count": 0
     }
@@ -303,8 +303,8 @@
         "url": "https://www.sobranie.mk/zakon-za-sobranieto-na-rm.nspx",
         "instrument_key": null,
         "change": "CONTENT_FINGERPRINT_CHANGED",
-        "previous_normalized_sha256": "551d6ac766186ce964d5207041ba3e3f90245f843f9837f08fbfd8460aecace6",
-        "current_normalized_sha256": "fc9e1abf61486bdd20c6bba89403951e6a40d8f0dcec528fc8ff0f184e97cf28"
+        "previous_normalized_sha256": "fc9e1abf61486bdd20c6bba89403951e6a40d8f0dcec528fc8ff0f184e97cf28",
+        "current_normalized_sha256": "02382a36b1fd9580c62e2110b06193563056b86d44cf8948396938c3dd5a5065"
       }
     ],
     "new_candidates": [],
