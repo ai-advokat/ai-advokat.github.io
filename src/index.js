@@ -8601,6 +8601,19 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
     webRequested=false;
   }
 
+  // The preliminary exact-article hint is not authorization for paid inference.
+  // Re-check the actual source-first result after mission routing. Only the
+  // explicitly bounded Workers capacity handoff may reach OpenAI for FREE.
+  if(!membership && !canonicalExactArticleSourceFirst && !freeCapacityHandoff){
+    await releaseMonthlyQuota(env,{subject,period});
+    return json(request,{
+      ok:false,
+      error:"free_provider_unavailable",
+      message:"FREE режимот нема потврден изворен одговор или достапен одобрен provider. Барањето не е пренасочено кон платен модел.",
+      runtime:{provider:"workers_ai_free",state:"unavailable",paidFallback:false}
+    },503);
+  }
+
   const configuredProfessionalBudget=Number(env?.PROFESSIONAL_REQUEST_BUDGET_MS||160000);
   const professionalRequestBudgetMs=Number.isFinite(configuredProfessionalBudget)
     ? Math.min(170000,Math.max(120000,Math.trunc(configuredProfessionalBudget)))
