@@ -178,7 +178,8 @@ import {
   CANONICAL_METADATA_STANDARD_VERSION,
   CANONICAL_METADATA_REQUIRED_FIELDS,
   enforceCanonicalContextProvenance,
-  provenanceBlockNotice
+  provenanceBlockNotice,
+  partitionReleasedContext
 } from "./canonical-provenance-gate.js";
 import {
   OPEN_LEGAL_SOURCE_POLICY_VERSION,
@@ -6175,7 +6176,9 @@ async function runFreeWorkersAIChat(env,{q,attachments=[],history=[],corpusConte
   const runtimeCorpusContext=runtimeBlockedNotice
     ? [...runtimeProvenanceGate.context,runtimeBlockedNotice]
     : runtimeProvenanceGate.context;
-  const governed=freeChatCorpusText(runtimeCorpusContext);
+  const {evidence:runtimeEvidence,notices:runtimeNotices}=partitionReleasedContext(runtimeCorpusContext);
+  const governed=freeChatCorpusText(runtimeEvidence);
+  const governanceNotices=freeChatCorpusText(runtimeNotices);
   const missionProfile=plan?.legalIntelligenceEngine?.mission_profile?.id||"GENERAL_BYPASS";
   const formalDraftRequest=isFormalLegalDraftRequest(q);
   const proceduralInstrumentMismatch=formalDraftRequest && hasProceduralInstrumentMismatch(q);
@@ -6240,6 +6243,7 @@ async function runFreeWorkersAIChat(env,{q,attachments=[],history=[],corpusConte
     historyText ? "SESSION HISTORY (context only, not authority):\n"+historyText : "",
     documentText ? "ATTACHED DOCUMENT TEXT:\n"+documentText : "",
     governed ? "GOVERNED AI ADVOKAT CONTEXT:\n"+governed : "",
+    governanceNotices ? "GOVERNANCE NOTICES (restrictions, NOT legal authority):\n"+governanceNotices : "",
     "",
     compactFreeDraft
       ? (proceduralInstrumentMismatch
@@ -6272,7 +6276,7 @@ async function runFreeWorkersAIChat(env,{q,attachments=[],history=[],corpusConte
   // Do NOT use this lane for uploaded documents, corpus-dependent advice or
   // conversation history: those require actual source/model examination.
   const recoverSourceFreeDraft=(reason,attemptedCalls=0)=>{
-    if(!formalDraftRequest || converted.documents.length || safeHistory.length || governed) return null;
+    if(!formalDraftRequest || converted.documents.length || safeHistory.length || governed || governanceNotices) return null;
     const scaffold=deterministicFictionalPublicFalseInformationDraftFallback({userText:q})
       || deterministicFormalDraftCapacityFallback({userText:q});
     const verdict=scaffold ? canonicalMacedonianFinalRelease(scaffold,q) : null;
@@ -6354,7 +6358,7 @@ async function runFreeWorkersAIChat(env,{q,attachments=[],history=[],corpusConte
 
   if(formalDraft && shouldUseDeterministicFormalDraftRecovery(finalText,{
     userText:q,
-    allowFictionalPartyRecovery:!converted.documents.length && !safeHistory.length && !governed
+    allowFictionalPartyRecovery:!converted.documents.length && !safeHistory.length && !governed && !governanceNotices
   })){
     const fallbackText=
       deterministicFictionalPublicFalseInformationDraftFallback({userText:q})
@@ -6466,7 +6470,8 @@ async function runFreeWorkersAIChat(env,{q,attachments=[],history=[],corpusConte
     canonicalProvenanceGate:{
       version:CANONICAL_PROVENANCE_GATE_VERSION,
       state:runtimeProvenanceGate.state,
-      released:runtimeProvenanceGate.context.length,
+      released:runtimeEvidence.length,
+      notices:runtimeNotices.length,
       blocked:runtimeProvenanceGate.blocked.length
     },
     convertedDocuments:converted.documents.length,
@@ -7793,6 +7798,8 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
     ? [...canonicalContextGate.context,blockedNotice]
     : canonicalContextGate.context;
 
+  const governedContextCount=partitionReleasedContext(corpusContext).evidence.length;
+
   // Explicit Web mode must not be mislabeled as passive_corpus merely because the
   // UI suggested a guide. Article-level Macedonian law remains corpus-first.
   const preferCorpus=articleBundle.context.length>0
@@ -7968,7 +7975,7 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
       && ["GENERAL_BYPASS","L1_VERIFIED_RESEARCH"].includes(missionProfile);
     const professionalDegradedDraftActive=professionalFallbackActive
       && ["L2_STRATEGY_PROCEDURE","L3_CONSEQUENTIAL"].includes(missionProfile);
-    const degradedHasGovernedContext=professionalDegradedDraftActive && corpusContext.length>0;
+    const degradedHasGovernedContext=professionalDegradedDraftActive && governedContextCount>0;
     const degradedContextState=professionalDegradedDraftActive
       ? (degradedHasGovernedContext ? "GOVERNED_CONTEXT_PRESENT" : "NO_GOVERNED_CURRENT_LAW_CONTEXT")
       : null;
@@ -8283,10 +8290,10 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
       : freeResult.provider==="deterministic_capacity_fallback"
         ? "deterministic_capacity_fallback_no_model"
         : (attachmentCheck.attachments.length||guideDocumentCheck.attachments.length)
-        ? (corpusContext.length ? "workers_ai_free_documents_plus_governed_corpus" : "workers_ai_free_document_analysis")
-        : authorialBundle.context.length
+        ? (governedContextCount ? "workers_ai_free_documents_plus_governed_corpus" : "workers_ai_free_document_analysis")
+        : governedContextCount && authorialBundle.context.length
           ? "workers_ai_free_authorial_publication_context"
-          : (corpusContext.length ? "workers_ai_free_governed_corpus" : "workers_ai_free_general");
+          : (governedContextCount ? "workers_ai_free_governed_corpus" : "workers_ai_free_general");
     const effectiveFallbackSourceMode=professionalDegradedDraftActive
       ? (freeResult.provider==="deterministic_capacity_fallback"
         ? (degradedHasGovernedContext
@@ -8426,7 +8433,8 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
           version:CANONICAL_PROVENANCE_GATE_VERSION,
           metadataStandard:CANONICAL_METADATA_STANDARD_VERSION,
           state:canonicalContextGate.state,
-          released:canonicalContextGate.context.length,
+          released:governedContextCount,
+          notices:corpusContext.length-governedContextCount,
           blocked:canonicalContextGate.blocked.length
         }
       },
@@ -8454,7 +8462,7 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
             ? "professional_workers_ai_research_fallback"
             : (freeResult.provider==="canonical_corpus_no_model" ? "free_canonical_corpus" : "free_workers_ai"),
       sourceMode:effectiveFallbackSourceMode,
-      corpusContextCount:corpusContext.length,
+      corpusContextCount:governedContextCount,
       articleCorpusContextCount:articleBundle.context.length,
       caseLawContextCount:caseLawBundle.context.length+bureauEchrBundle.context.length,
       caseLawState:caseLawBundle.state,

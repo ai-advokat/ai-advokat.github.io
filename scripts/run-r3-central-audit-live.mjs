@@ -44,6 +44,7 @@ async function runCase(tc){
   for(let attempt=1;attempt<=3;attempt++){
     response=await fetch(BASE+"/api/bot",{
       method:"POST",
+      signal:AbortSignal.timeout(120000),
       headers:{
         "content-type":"application/json",
         "accept":"application/json",
@@ -140,6 +141,7 @@ async function runCase(tc){
     !r.startsWith("forbidden_")
     && !r.startsWith("history_leak")
     && r!=="routing_context_leak"
+    && r!=="source_discipline_missing"
     && !r.startsWith("wrong_provider")
     && !r.startsWith("wrong_source_mode")
     && r!=="provider_called_for_injection_gate"
