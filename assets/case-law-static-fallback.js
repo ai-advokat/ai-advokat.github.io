@@ -39,20 +39,29 @@ export const CASE_LAW_STATIC_FALLBACK_RECORDS=Object.freeze([
 ]);
 
 function norm(v){return String(v||"").normalize("NFKC").toLocaleLowerCase("mk");}
+const CASE_INTENT=/(?:судск[аеио]\s+практик[аеи]|судски\s+одлук[аи]|пресуд[аи]|\bcase\s+law\b|\bjudgments?\b)/iu;
+const STOP_WORDS=new Set(["судска","судски","практика","практики","пресуда","пресуди","одлука","одлуки","најди","покажи","прикажи","релевантна","релевантни","спротивна","постои","предмет","предмети","суд","судот","ако","која","кои","како","дали","што","без","други","друго","вршење","дело"]);
+function words(v){return norm(v).split(/[^\p{L}\p{N}]+/u).filter(t=>t.length>2&&!STOP_WORDS.has(t));}
 export function staticCaseLawFallback(query,{limit=6,reason="runtime_unavailable"}={}){
   const q=norm(query);
-  const terms=q.split(/[^\p{L}\p{N}]+/u).filter(x=>x.length>2);
-  const rows=CASE_LAW_STATIC_FALLBACK_RECORDS.map(r=>{
-    const hay=norm(r.n+" "+r.i);
-    const score=terms.reduce((a,t)=>a+(hay.includes(t)?1:0),0)+(q.includes(norm(r.n))?8:0);
+  const exact=CASE_LAW_STATIC_FALLBACK_RECORDS.filter(r=>{
+    const id=norm(r.n);const start=q.indexOf(id);
+    return start>=0 && !/[\p{L}\p{N}]/u.test(q[start-1]||"") && !/[\p{L}\p{N}]/u.test(q[start+id.length]||"");
+  });
+  // Discovery is an explicit case-law research lane, never a generic answer.
+  if(!exact.length && !CASE_INTENT.test(q)) return null;
+  const terms=[...new Set(words(q))];
+  const rows=(exact.length?exact.map(r=>({...r,score:8})):CASE_LAW_STATIC_FALLBACK_RECORDS.map(r=>{
+    const hay=new Set(words(r.i));
+    const score=terms.reduce((a,t)=>a+(hay.has(t)?1:0),0);
     return {...r,score};
-  }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||b.d.localeCompare(a.d)).slice(0,Math.max(1,Math.min(8,Number(limit)||6)));
+  }).filter(x=>x.score>0)).sort((a,b)=>b.score-a.score||b.d.localeCompare(a.d)).slice(0,Math.max(1,Math.min(8,Number(limit)||6)));
   if(!rows.length) return null;
   const intro=reason==="language_gate_blocked"
-    ? "AI-нацртот беше блокиран од задолжителната македонска јазична проверка. Наместо него, локалниот регистар за судска практика најде релевантни предмети:"
+    ? "AI-нацртот беше блокиран од задолжителната македонска јазична проверка. Наместо него, локалниот регистар за судска практика содржи потенцијално поврзани записи:"
     : reason==="authority_claim_blocked"
       ? "AI-нацртот содржеше конкретна судска практика што не беше потврдена од верификуван судски извор и затоа не е пуштен. Локалниот регистар за пронаоѓање ги има следните потенцијално релевантни предмети:"
-      : "AI runtime моментално не е достапен, но локалниот регистар за судска практика најде релевантни предмети:";
+      : "AI runtime моментално не е достапен, но локалниот регистар за судска практика содржи потенцијално поврзани записи:";
   return {
     ok:true,
     version:CASE_LAW_STATIC_FALLBACK_VERSION,

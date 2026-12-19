@@ -577,6 +577,7 @@ function sourceDisplayMeta(row) {
 }
 function responseRuntimeLabel(data) {
   if (String(data?.model || '').trim()) return String(data.model).trim();
+  if (data?.sourceMode === 'deterministic_platform_help_no_model') return 'Помош за платформата · без модел';
   if (data?.provider === 'canonical_corpus_no_model') return 'Governed corpus · без модел';
   if (data?.displayMode === 'professional_exact_article_source_gap') return 'Source/Version Gate';
   if (String(data?.provider || '').trim()) return String(data.provider).trim();

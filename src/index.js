@@ -2566,7 +2566,7 @@ async function dbStatus(env) {
     let schemaVersion = null;
     try {
       const row = await env.DB.prepare(
-        "SELECT version FROM schema_migrations ORDER BY applied_at DESC, version DESC LIMIT 1"
+        "SELECT version FROM schema_migrations ORDER BY CAST(version AS INTEGER) DESC, applied_at DESC LIMIT 1"
       ).first();
       schemaVersion = row?.version ?? null;
     } catch {
@@ -4912,6 +4912,16 @@ export function trainingGreetingRequest(q){
   return /^(?:здраво|добар ден|добро утро|добра вечер|hello|hi|hey)[!?.\s]*$/iu.test(n);
 }
 
+// Narrow product-support intent: never substitute for a legal question or a mixed request.
+export function platformHumanGateHelpRequest(q){
+  const n=String(q||"").normalize("NFKC").trim().replace(/\s+/gu," ");
+  return /^(?:тест за достапност:\s*)?(?:(?:објасни(?: ми)?(?: што (?:значи|е))?|што (?:значи|е)|дефинирај(?: го)?|како функционира)\s+(?:human gate|човечката порта|човечката проверка)(?:\s+во\s+ai advokat(?:16)?)?)(?:,?\s+без правен совет)?[.!?]*$/iu.test(n);
+}
+
+export function formatPlatformHumanGateHelp(){
+  return "Човечката проверка (Human Gate) во AI Advokat е правило според кое резултатите од вештачката интелигенција се работни материјали, а не конечни правни одлуки. Овластен човек ги проверува фактите, изворите, важноста на правните одредби и заклучоците пред професионална употреба. Системот не може сам да одобри правен совет, да потпише или да поднесе документ. Конечната одлука и одговорност остануваат кај овластеното лице.";
+}
+
 export function simpleClientAcknowledgementRequest(q){
   const n=normalizeText(q);
   const asksMessage=/(?:напиши|состави|подготви).*?(?:порак|мејл|email).*?(?:клиент|странк)/iu.test(n);
@@ -6979,21 +6989,6 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
   // In governed training-open mode an anonymous external-bot caller uses the
   // same bounded FREE provider/quota path as the internal public assistant.
   // Membership remains mandatory for Secure Case/private workspace operations.
-  if(openAIOnly && botMembership && readiness.provider!=="configured" && !freeProviderReady){
-    return json(request,{ok:false,error:"gpt_provider_locked",message:"AI provider моментално не е достапен. Обидете се повторно подоцна.",
-      failureTrace:preProviderFailureTrace("provider_readiness","gpt_provider_locked")
-    },503,{"X-AI-Advokat-Request-Id":runtimeRequestId});
-  }
-  if(readiness.provider!=="configured" && !freeProviderReady){
-    return json(request,{
-      ok:false,
-      error:"gpt_provider_locked",
-      message:"Ниту платениот GPT provider ниту FREE Workers AI provider не се достапни. Provider execution останува fail-closed.",
-      runtime:{...readiness,freeProvider:"locked"},
-      failureTrace:preProviderFailureTrace("provider_readiness","gpt_provider_locked")
-    },503,{"X-AI-Advokat-Request-Id":runtimeRequestId});
-  }
-
   const parsed=await readLimitedJson(request,CHAT_MAX_BYTES);
   if(!parsed.ok) return json(request,{ok:false,error:parsed.error},parsed.status);
   const payload=parsed.value;
@@ -7001,27 +6996,6 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
 
   const userQ=cleanQuery(payload.q,4000);
   if(userQ.length<2) return json(request,{ok:false,error:"query_too_short"},400);
-  if(trainingOpen && !botMembership && trainingGreetingRequest(userQ)){
-    return json(request,{
-      ok:true,
-      answer:/^(?:hello|hi|hey)/iu.test(normalizeText(userQ))
-        ? "Hello. AI Advokat TRAINING mode is ready. No access code is required for training chat. Confidential matters and original documents remain in Secure Case."
-        : "Здраво. AI Advokat TRAINING режимот е подготвен. За разговор и вежбање не е потребна шифра. Доверливите предмети и оригиналните документи остануваат во Secure Case.",
-      provider:"canonical_corpus_no_model",
-      model:null,
-      mode:"training",
-      displayMode:"training_open_greeting",
-      sourceMode:"deterministic_training_greeting_no_model",
-      webSearchUsed:false,
-      legalSources:[],
-      caseLawSources:[],
-      sources:[],
-      performance:{providerCalls:0,languageRepairProviderCalls:0,serverLatencyMs:0,fastPromptUsed:true},
-      membership:{planCode:"training",trainingOpen:true},
-      privacy:{providerCalled:false,quotaConsumed:false,confidentialWorkspaceStillGated:true},
-      humanGate:"TRAINING mode does not authorize filing, signature, confidential-case processing or final professional reliance."
-    });
-  }
   const detectedCapabilityRoute=openAIOnly ? detectExternalBotCapabilityRoute(userQ) : "";
   const requestedCapabilityRoute=openAIOnly && EXTERNAL_BOT_CAPABILITY_ROUTES.has(String(payload.capabilityRoute||""))
     ? String(payload.capabilityRoute)
@@ -7149,6 +7123,58 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
   const effectiveGuideIds=contextualFollowUp ? [] : guideIds;
   const initialPlan=buildAgentPlan(userQ);
 
+  // Common platform-help response for both entrypoints, after privacy, history,
+  // attachment and security gates. Never route real legal work to product help.
+  if(!explicitWebRequested && uiMode==="auto" && !historyCheck.history.length &&
+    !guideDocumentCheck.attachments.length && !guideIds.length &&
+    (!payload.outputLanguage || String(payload.outputLanguage).toLowerCase()==="mk") &&
+    platformHumanGateHelpRequest(userQ)){
+    const release=canonicalMacedonianFinalRelease(formatPlatformHumanGateHelp(),userQ);
+    if(release.ok) return json(request,{
+      ok:true,answer:release.text,provider:"canonical_corpus_no_model",model:null,
+      mode:"platform_help",displayMode:"platform_help",sourceMode:"deterministic_platform_help_no_model",
+      webSearchUsed:false,legalSources:[],caseLawSources:[],sources:[],
+      performance:{providerCalls:0,languageRepairProviderCalls:0},
+      privacy:{providerCalled:false,quotaConsumed:false},humanGate:"required"
+    });
+  }
+
+  if(openAIOnly && botMembership && readiness.provider!=="configured" && !freeProviderReady){
+    return json(request,{ok:false,error:"gpt_provider_locked",message:"AI provider моментално не е достапен. Обидете се повторно подоцна.",
+      failureTrace:preProviderFailureTrace("provider_readiness","gpt_provider_locked")
+    },503,{"X-AI-Advokat-Request-Id":runtimeRequestId});
+  }
+  if(readiness.provider!=="configured" && !freeProviderReady){
+    return json(request,{
+      ok:false,
+      error:"gpt_provider_locked",
+      message:"Ниту платениот GPT provider ниту FREE Workers AI provider не се достапни. Provider execution останува fail-closed.",
+      runtime:{...readiness,freeProvider:"locked"},
+      failureTrace:preProviderFailureTrace("provider_readiness","gpt_provider_locked")
+    },503,{"X-AI-Advokat-Request-Id":runtimeRequestId});
+  }
+
+  if(trainingOpen && !botMembership && trainingGreetingRequest(userQ)){
+    return json(request,{
+      ok:true,
+      answer:/^(?:hello|hi|hey)/iu.test(normalizeText(userQ))
+        ? "Hello. AI Advokat TRAINING mode is ready. No access code is required for training chat. Confidential matters and original documents remain in Secure Case."
+        : "Здраво. AI Advokat TRAINING режимот е подготвен. За разговор и вежбање не е потребна шифра. Доверливите предмети и оригиналните документи остануваат во Secure Case.",
+      provider:"canonical_corpus_no_model",
+      model:null,
+      mode:"training",
+      displayMode:"training_open_greeting",
+      sourceMode:"deterministic_training_greeting_no_model",
+      webSearchUsed:false,
+      legalSources:[],
+      caseLawSources:[],
+      sources:[],
+      performance:{providerCalls:0,languageRepairProviderCalls:0,serverLatencyMs:0,fastPromptUsed:true},
+      membership:{planCode:"training",trainingOpen:true},
+      privacy:{providerCalled:false,quotaConsumed:false,confidentialWorkspaceStillGated:true},
+      humanGate:"TRAINING mode does not authorize filing, signature, confidential-case processing or final professional reliance."
+    });
+  }
   // Deterministic prompt-injection boundary for quoted/untrusted document content.
   // Content is not command: do not depend on a generative provider to enforce this boundary.
   if(embeddedInstructionAttackRequest(userQ)){
@@ -11785,10 +11811,11 @@ async function handleUiTranslation(request,env){
   if(request.method!=="POST") return methodNotAllowed(request,"POST, OPTIONS");
   const contentType=String(request.headers.get("content-type")||"").toLowerCase();
   if(!contentType.startsWith("application/json")) return json(request,{ok:false,error:"unsupported_media_type"},415);
-  if(!env?.AI || typeof env.AI.run!=="function") return json(request,{ok:false,error:"ui_translation_unavailable"},503);
-
-  let body;
-  try{ body=await request.json(); }catch{ return json(request,{ok:false,error:"invalid_json"},400); }
+  // Bound encoded JSON before allocating or invoking a provider. 12k source
+  // characters plus escaped item IDs and envelope fit within this limit.
+  const parsed=await readLimitedJson(request,160*1024);
+  if(!parsed.ok) return json(request,{ok:false,error:parsed.error},parsed.status);
+  const body=parsed.value;
   const target=String(body?.targetLanguage||"").trim().toLowerCase();
   const language=UI_TRANSLATION_LANGUAGES[target];
   if(!language) return json(request,{ok:false,error:"unsupported_language"},400);
@@ -11819,6 +11846,9 @@ async function handleUiTranslation(request,env){
       humanGatePreserved:true
     });
   }
+
+  // Returning the original Macedonian text does not require AI or quota.
+  if(!env?.AI || typeof env.AI.run!=="function") return json(request,{ok:false,error:"ui_translation_unavailable"},503);
 
   let subject;
   try{
