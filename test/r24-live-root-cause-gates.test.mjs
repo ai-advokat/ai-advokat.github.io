@@ -47,7 +47,11 @@ test("R24: client translation is bounded, quota-faithful and cannot falsely mark
   const live=readFileSync("scripts/translator-layered-live-smoke.mjs","utf8");
   assert.match(live,/timeout:120000/);
   assert.match(home,/UI_TRANSLATION_CLIENT_CONCURRENCY=6/);
-  assert.match(home,/UI_TRANSLATION_REQUEST_TIMEOUT_MS=25000/);
+  // Client must not time out before the individual Worker segment (30s),
+  // but still remains strictly inside the overall pass deadline (105s).
+  const requestTimeout=Number(home.match(/UI_TRANSLATION_REQUEST_TIMEOUT_MS=(\d+)/)?.[1]);
+  assert.ok(requestTimeout>=30000 && requestTimeout<=55000);
+  assert.match(home,/AbortSignal\.timeout\(Math\.min\(UI_TRANSLATION_REQUEST_TIMEOUT_MS,remainingMs\)\)/);
   assert.match(home,/signal:AbortSignal\.timeout\(Math\.min\(UI_TRANSLATION_REQUEST_TIMEOUT_MS,remainingMs\)\)/);
   assert.match(home,/if\(translationFailed\|\|missingSources\.length\)/);
   assert.match(home,/dataset\.translationState=uiTranslationInitialCommitDone\?"partial":"unavailable"/);
