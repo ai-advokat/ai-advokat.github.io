@@ -345,6 +345,7 @@
   function responseRuntimeLabel(data){
     const model=String(data?.model||"").trim();
     if(model) return model;
+    if(data?.sourceMode==="deterministic_platform_help_no_model") return "Помош за платформата · без модел";
     if(data?.provider==="canonical_corpus_no_model") return "Governed corpus · без модел";
     if(data?.displayMode==="professional_exact_article_source_gap") return "Source/Version Gate";
     return String(data?.provider||"AI Advokat").trim()||"AI Advokat";
@@ -979,7 +980,7 @@
 
   async function staticCaseLawRegistryFallback(q,reason="runtime_unavailable"){
     try{
-      const mod=await import("/assets/case-law-static-fallback.js?v=20261105-case-law-static-fallback-v1");
+      const mod=await import("/assets/case-law-static-fallback.js?v=20261219-case-law-static-fallback-r65");
       const out=mod.staticCaseLawFallback?.(q,{limit:6,reason});
       return out?.ok?out:null;
     }catch{return null;}
@@ -1188,7 +1189,9 @@
             label:format==="docx"?"Преземи Word (.docx)":format==="pdf"?"Преземи PDF":format==="json"?"Преземи JSON":"Преземи CSV",
             filename:"AI-Advokat-analysis."+format
           })),
-          sourceLabel:d.sourceMode==="canonical_family_law_divorce_no_model"
+          sourceLabel:d.sourceMode==="deterministic_platform_help_no_model"
+            ?"Информација за платформата · не е правен совет."
+            :d.sourceMode==="canonical_family_law_divorce_no_model"
             ?"Закон за семејството · source-first deterministic draft · проверени одредби + Human Gate."
             :d.sourceMode==="canonical_property_law_odrzuvacka_no_model"
               ?"Закон за сопственост и други стварни права · одржувачка/usucapio · source-first deterministic · Human Gate."
@@ -1260,7 +1263,8 @@
               meta:"Macedonian Release Gate · AI draft blocked · Case-Law discovery fallback",
               sourceLabel:"Загадениот AI-нацрт не е пуштен. Прикажан е само статичкиот Case-Law discovery registry · DISCOVERY ONLY."
             }
-          : await fallbackSourceAssistant(q);
+          : {ok:false};
+        // A language rejection must not trigger another model request or unrelated search.
         updateAssistantPlaceholder(assistantIndex,{
           text:safeFallback.ok
             ? safeFallback.text
