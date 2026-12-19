@@ -170,6 +170,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          current_main="$(git ls-remote --exit-code origin refs/heads/main | cut -f1)"
+          test "$current_main" = "$GITHUB_SHA" || { echo "::error::Stale main revision; request a new Human Gate run."; exit 1; }
           git fetch origin gh-pages:refs/remotes/origin/gh-pages
           rm -rf /tmp/ai-advokat-gh-pages
           git worktree add --detach /tmp/ai-advokat-gh-pages origin/gh-pages
@@ -250,6 +252,7 @@ jobs:
           for f in "${files[@]}"; do
             mkdir -p "/tmp/ai-advokat-gh-pages/$(dirname "$f")"
             cp "$f" "/tmp/ai-advokat-gh-pages/$f"
+            test "$(git rev-parse "$GITHUB_SHA:$f")" = "$(git hash-object "/tmp/ai-advokat-gh-pages/$f")"
           done
           printf 'source_main_sha=%s\n' "$GITHUB_SHA" > /tmp/ai-advokat-gh-pages/pages-release.txt
           cd /tmp/ai-advokat-gh-pages
@@ -261,6 +264,8 @@ jobs:
             exit 0
           fi
           git commit -m "release(pages): sync runtime from main $GITHUB_SHA"
+          current_main="$(git ls-remote --exit-code origin refs/heads/main | cut -f1)"
+          test "$current_main" = "$GITHUB_SHA" || { echo "::error::Stale main revision; request a new Human Gate run."; exit 1; }
           git push origin HEAD:gh-pages
           echo "GH-PAGES RUNTIME SYNC: PASS"
 

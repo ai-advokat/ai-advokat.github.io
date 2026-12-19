@@ -131,7 +131,12 @@ jobs:
           NODE
 
       - name: Deploy exact main Worker runtime and static assets
-        run: npx wrangler deploy --config wrangler.jsonc | tee /tmp/production-runtime-sync-deploy.txt
+        shell: bash
+        run: |
+          set -euo pipefail
+          current_main="$(git ls-remote --exit-code origin refs/heads/main | cut -f1)"
+          test "$current_main" = "$GITHUB_SHA" || { echo "::error::Stale main revision; request a new Human Gate run."; exit 1; }
+          npx wrangler deploy --config wrangler.jsonc | tee /tmp/production-runtime-sync-deploy.txt
 
       - name: Verify live health and exact R14 standalone byte parity
         shell: bash
