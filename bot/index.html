@@ -4,8 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta name="robots" content="noindex,nofollow">\n  <meta name="ai-advokat-release" content="core-r15">
-  <meta name="ai-advokat-ui-release" content="professional-r7">\n  <meta name="ai-advokat-conversation-ui-release" content="conversation-r13">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="ai-advokat-release" content="core-r15">
+  <meta name="ai-advokat-ui-release" content="professional-r7">
+  <meta name="ai-advokat-conversation-ui-release" content="conversation-r13">
   <title>AI Advokat · Разговор</title>
   <script>
   if (location.hostname === 'ai-advokat.github.io') {
@@ -42,6 +44,8 @@
   <script type="module" src="/assets/standalone-bot-reliability.js?v=20261101-reliability-r4"></script>
   <script defer src="/assets/standalone-bot-r7.js?v=20261108-professional-r7"></script>
 <link rel="stylesheet" href="/assets/zoki-conversation-contrast-r1.css?v=20261117-main-hotfix">
+  <link rel="stylesheet" href="/assets/zoki-simple-view.css?v=20261219-r72">
+  <script defer src="/assets/zoki-simple-view.js?v=20261219-r72"></script>
 </head>
 <body>
   <header><a href="/bot/" class="brand" aria-label="AI Advokat — почеток"><img src="/assets/ai-advokat-hero-brand.webp" width="400" height="225" alt="AI Advokat"></a>
@@ -97,11 +101,14 @@
         <option value="vi">Tiếng Việt — Vietnamese (VI)</option>
       </select>
     </label>
+    <button class="zoki-view-toggle" data-zoki-view-toggle type="button" aria-pressed="false">Едноставен приказ</button>
+    <button class="zoki-external-evidence" data-zoki-external-evidence type="button">Извори и проверка</button>
     <details id="menu"><summary aria-label="Разговор и поставки">⋯</summary><nav aria-label="Поставки">
       <button id="newChat" type="button">＋ Нов разговор</button>
       <button id="downloadResponse" type="button">⇩ Преземи одговор</button>
       <button id="exportChat" type="button">⇩ Преземи разговор (.txt)</button>
       <button id="materials" type="button">◫ Материјали и извори</button>
+      <a href="/consolidator/" target="_blank" rel="noopener noreferrer">Консолидатор v10.4</a>
       <button id="access" type="button">✓ Професионален пристап · опционално</button>
       <button id="logout" type="button">↪ Одјави се и заборави го пристапот</button>
       <a href="/professional-library/" target="_blank" rel="noopener noreferrer">◫ Материјали и библиотека ↗</a>
