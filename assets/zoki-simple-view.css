@@ -51,3 +51,25 @@ html[data-zoki-simple] #aiAdvokatChat .ai-chat-starters{display:none!important}
     height:auto!important;flex:1 1 0!important;min-height:0!important;
   }
 }
+
+/* R73: one searchable tool directory; no changes to legal authority or provider selection. */
+#zokiTaskDialog{width:min(760px,calc(100vw - 28px));max-height:84dvh;overflow:auto;border:1px solid var(--line,#cbd5e1);border-radius:16px;padding:18px;background:var(--surface,var(--vpanel,#fff));color:var(--ink,var(--vink,#142b40));box-shadow:0 18px 60px #0004}
+#zokiTaskDialog::backdrop{background:#102b4380}
+.zoki-task-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.zoki-task-header h2{font-size:1.2rem;margin:0}
+#zokiTaskDialog input{display:block;width:100%;padding:10px;margin-bottom:10px;background:transparent;color:inherit;border:1px solid currentColor;border-radius:8px;font:inherit}
+.zoki-task-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:12px}
+.zoki-task-list a,.zoki-task-suggestion a{display:flex;flex-direction:column;gap:3px;padding:10px;border:1px solid var(--line,var(--vline,#b8c8d6));border-radius:9px;text-decoration:none;color:inherit;background:transparent}
+.zoki-task-list a:focus-visible,.zoki-task-suggestion a:focus-visible{outline:2px solid #b68a42}
+.zoki-task-list small,.zoki-task-suggestion small{font-size:.72rem;opacity:.85}
+.zoki-task-note{font-size:.8rem}
+.zoki-task-suggestion{display:flex;gap:8px;align-items:center;padding:8px;font-size:.85rem}
+.zoki-task-suggestion[hidden]{display:none!important}
+.zoki-task-suggestion a{padding:5px 9px}
+html[data-zoki-simple]:not([data-zoki-settings-open]) #aiChatLanguagePanel,
+html[data-zoki-simple]:not([data-zoki-settings-open]) .ai-chat-record-row:not(:has(#aiChatRecordStop:not([disabled]))):not(:has(#aiChatRecordDownload:not([disabled]))){display:none!important}
+@media(max-width:600px){
+ .zoki-task-list{grid-template-columns:1fr}
+ #zokiTaskDialog{padding:12px}
+}
+.zoki-task-list .zoki-task-action,.zoki-task-suggestion .zoki-task-action{display:flex;flex-direction:column;gap:3px;padding:10px;border:1px solid var(--line,var(--vline,#b8c8d6));border-radius:9px;text-align:left;color:inherit;background:transparent;cursor:pointer;font:inherit}
