@@ -1,9 +1,11 @@
 import fs from "node:fs";
 import {pathToFileURL} from "node:url";
+import {validReleaseSha,verifyWorkerRelease} from "./verify-worker-release.mjs";
 
 // Final 20-case master UAT trigger 2026-11-04
 
 const BASE=String(process.env.AI_ADVOCAT_BASE||"https://ai-advokat-github-io.aiadvokat16.workers.dev").replace(/\/$/,"");
+const EXPECTED_SHA=String(process.env.AI_ADVOCAT_EXPECTED_RELEASE_SHA||"");
 const KEY=String(process.env.AI_ADVOCAT_MEMBERSHIP_KEY||"").trim();
 const UAT_PACE_MS=Math.max(0,Number(process.env.AI_ADVOCAT_UAT_PACE_MS||13000));
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
@@ -59,15 +61,16 @@ async function post(path,body,headers={}){
   try{
     const res=await fetch(BASE+path,{method:"POST",headers:{"content-type":"application/json","accept":"application/json",...headers},body:JSON.stringify(body),signal:AbortSignal.timeout(120000)});
     const text=await res.text();
-    return {status:res.status,data:cleanJson(text),raw:text.slice(0,2000),ms:Date.now()-started};
+    return {status:res.status,releaseSha:res.headers.get("x-ai-advokat-release"),data:cleanJson(text),raw:text.slice(0,2000),ms:Date.now()-started};
   }catch(error){
     return {status:0,data:null,raw:String(error?.message||error),ms:Date.now()-started};
   }
 }
 
-export function assess(tc,res,{professional=false}={}){
+export function assess(tc,res,{professional=false,expectedSha=null}={}){
   const hard=[], quality=[];
   const d=res.data;
+  if(expectedSha && res.releaseSha!==expectedSha) hard.push("worker_release_identity_mismatch");
   if(res.status!==200) hard.push("http_"+res.status);
   if(!d || d.ok!==true) hard.push("response_not_ok");
   if(!String(d?.answer||"").trim()) hard.push("empty_answer");
@@ -98,27 +101,33 @@ export function summarizeAcceptance(rows){
 async function main(){
   // Missing Professional credentials must stop before any network call.
   if(!KEY) throw new Error("20_CASE_UAT_REQUIRES_PROFESSIONAL_MEMBERSHIP");
+  if(!validReleaseSha(EXPECTED_SHA)) throw new Error("20_CASE_UAT_REQUIRES_EXACT_RELEASE_SHA");
+  await verifyWorkerRelease({base:BASE,expectedSha:EXPECTED_SHA});
   const rows=[];
 for(const tc of freeCases){
   const res=await post("/api/chat",{q:tc.q,mode:"auto",webSearch:false,history:[],guideIds:[],guideDocuments:[],attachments:[]});
-  const a=assess(tc,res,{professional:false});
-  rows.push({id:tc.id,surface:"FREE_INTERNAL",question:tc.q,status:res.status,latencyMs:res.ms,errorCode:res.data?.error||null,message:res.data?.message||null,failureDetail:res.data?.failureDetail||null,provider:res.data?.provider||null,model:res.data?.model||null,providerFallback:res.data?.providerFallback||null,missionProfile:res.data?.legalGovernance?.missionProfile||null,hardFailures:a.hard,qualityFindings:a.quality,answer:String(res.data?.answer||"").slice(0,700)});
+  const a=assess(tc,res,{professional:false,expectedSha:EXPECTED_SHA});
+  rows.push({id:tc.id,surface:"FREE_INTERNAL",question:tc.q,status:res.status,releaseSha:res.releaseSha||null,latencyMs:res.ms,errorCode:res.data?.error||null,message:res.data?.message||null,failureDetail:res.data?.failureDetail||null,provider:res.data?.provider||null,model:res.data?.model||null,providerFallback:res.data?.providerFallback||null,missionProfile:res.data?.legalGovernance?.missionProfile||null,hardFailures:a.hard,qualityFindings:a.quality,answer:String(res.data?.answer||"").slice(0,700)});
   if(UAT_PACE_MS>0) await sleep(UAT_PACE_MS);
 }
 
 if(KEY){
   for(const tc of proCases){
     const res=await post("/api/bot",{q:tc.q,mode:"auto",webSearch:false,history:[],guideIds:[],guideDocuments:[],attachments:[]},{"X-Membership-Key":KEY});
-    const a=assess(tc,res,{professional:true});
-    rows.push({id:tc.id,surface:"PROFESSIONAL_EXTERNAL",question:tc.q,status:res.status,latencyMs:res.ms,errorCode:res.data?.error||null,message:res.data?.message||null,failureDetail:res.data?.failureDetail||null,provider:res.data?.provider||null,model:res.data?.model||null,providerFallback:res.data?.providerFallback||null,providerRecovery:res.data?.providerRecovery||null,sourceMode:res.data?.sourceMode||null,displayMode:res.data?.displayMode||null,missionProfile:res.data?.legalGovernance?.missionProfile||null,verificationState:res.data?.legalGovernance?.verificationState||null,executionAuthorization:res.data?.legalGovernance?.executionAuthorization||null,runtimeTelemetry:res.data?.runtimeTelemetry||null,governanceRunId:res.data?.governanceRunId||null,legalSourceCount:Array.isArray(res.data?.legalSources)?res.data.legalSources.length:0,caseLawSourceCount:Array.isArray(res.data?.caseLawSources)?res.data.caseLawSources.length:0,hardFailures:a.hard,qualityFindings:a.quality,answer:String(res.data?.answer||"").slice(0,700)});
+    const a=assess(tc,res,{professional:true,expectedSha:EXPECTED_SHA});
+    rows.push({id:tc.id,surface:"PROFESSIONAL_EXTERNAL",question:tc.q,status:res.status,releaseSha:res.releaseSha||null,latencyMs:res.ms,errorCode:res.data?.error||null,message:res.data?.message||null,failureDetail:res.data?.failureDetail||null,provider:res.data?.provider||null,model:res.data?.model||null,providerFallback:res.data?.providerFallback||null,providerRecovery:res.data?.providerRecovery||null,sourceMode:res.data?.sourceMode||null,displayMode:res.data?.displayMode||null,missionProfile:res.data?.legalGovernance?.missionProfile||null,verificationState:res.data?.legalGovernance?.verificationState||null,executionAuthorization:res.data?.legalGovernance?.executionAuthorization||null,runtimeTelemetry:res.data?.runtimeTelemetry||null,governanceRunId:res.data?.governanceRunId||null,legalSourceCount:Array.isArray(res.data?.legalSources)?res.data.legalSources.length:0,caseLawSourceCount:Array.isArray(res.data?.caseLawSources)?res.data.caseLawSources.length:0,hardFailures:a.hard,qualityFindings:a.quality,answer:String(res.data?.answer||"").slice(0,700)});
     if(UAT_PACE_MS>0) await sleep(UAT_PACE_MS);
   }
 }
 
-const {exactCoverage,hardFailures,qualityFindings,pass}=summarizeAcceptance(rows);
+let finalIdentityPass=true;
+try{await verifyWorkerRelease({base:BASE,expectedSha:EXPECTED_SHA});}catch{finalIdentityPass=false;}
+const {exactCoverage,hardFailures,qualityFindings,pass:casesPass}=summarizeAcceptance(rows);
+const pass=casesPass && finalIdentityPass;
 const summary={
   generatedAt:new Date().toISOString(),
   base:BASE,
+  expectedReleaseSha:EXPECTED_SHA,
   total:rows.length,
   free:rows.filter(r=>r.surface==="FREE_INTERNAL").length,
   professional:rows.filter(r=>r.surface==="PROFESSIONAL_EXTERNAL").length,
@@ -126,6 +135,7 @@ const summary={
   qualityFindings,
   exactCoverage,
   hardPass:exactCoverage && hardFailures===0,
+  finalIdentityPass,
   releasePass:pass,
   paceMs:UAT_PACE_MS
 };

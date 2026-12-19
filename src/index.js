@@ -1,3 +1,4 @@
+import { RUNTIME_RELEASE_SHA } from "./runtime-release-id.js";
 import { runVoiceTranscriptionAI, voiceTranscriptionRetryAfterSeconds } from "./voice-transcription-provider.js";
 import { handleLegalAlarm } from "./legal-alarm.js";
 import {
@@ -2468,7 +2469,8 @@ function json(request, data, status = 200, extraHeaders = {}) {
       "x-content-type-options": "nosniff",
       "referrer-policy": "same-origin",
       ...corsHeaders(request),
-      ...extraHeaders
+      ...extraHeaders,
+      ...(RUNTIME_RELEASE_SHA ? {"x-ai-advokat-release":RUNTIME_RELEASE_SHA} : {})
     }
   });
 }
@@ -4939,7 +4941,7 @@ export function deterministicResearchBoundary(plan, boundary){
   const missionProfile=plan?.legalIntelligenceEngine?.mission_profile?.id;
   if(!["L0_INFORMATIONAL","L1_VERIFIED_RESEARCH"].includes(missionProfile)) return undefined;
   return {
-    engine:"AI_ADVOCAT_LIOE_v1", missionProfile,
+    engine:"AI_ADVOKAT_LIOE_v1", missionProfile,
     executionMode:"DETERMINISTIC_CLASSIFIER_SOURCE_BOUNDARY",
     boundary, releaseState:"PROVISIONAL_RESEARCH", verificationState:"PENDING",
     sourceVerificationState:"PENDING", executionAuthorization:"RESEARCH_OUTPUT_ONLY",
@@ -12061,6 +12063,7 @@ export default {
         service: "AI Advokat",
         version: VERSION,
         architecture: "worker-plus-static-assets-plus-d1",
+        releaseSha: RUNTIME_RELEASE_SHA,
         publicMode: "read_only",
         humanGate: true,
         database
