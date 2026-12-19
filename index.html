@@ -3156,7 +3156,10 @@
   const UI_TRANSLATION_CLIENT_CONCURRENCY=6;
   const UI_TRANSLATION_MAX_ITEM_CHARS=1200; // matches Worker request validator
   const UI_TRANSLATION_PASS_BUDGET_MS=105000; // leaves 15s within the unchanged 120s live acceptance
-  const UI_TRANSLATION_REQUEST_TIMEOUT_MS=25000;
+  // Worker allows a single provider segment 30s; a 25s client timeout
+  // could discard valid responses before the server's bounded attempt ends.
+  // The overall pass deadline and six-request pool remain unchanged.
+  const UI_TRANSLATION_REQUEST_TIMEOUT_MS=55000;
   const UI_TRANSLATION_PROVIDER_BACKOFF_MS=5000;
   const UI_TRANSLATION_RATE_LIMIT_BACKOFF_MS=60000;
   const UI_TRANSLATION_OBSERVER_SUPPRESS_MS=900;

@@ -474,3 +474,14 @@ test("RQ32 fictional party recovery is wired only for source-free requests",()=>
   const worker=fs.readFileSync("src/index.js","utf8");
   assert.match(worker,/allowFictionalPartyRecovery:!converted\.documents\.length && !safeHistory\.length && !governed/);
 });
+
+test("R67 formal export removes live single emphasis and HTML breaks, preserving facts",()=>{
+  const q="Изработи тужба за надомест на штета, со измислени податоци.";
+  const raw="**ТУЖБА ЗА НАДОМЕСТ НА ШТЕТА**\n*(со измислени податоци, структурен работен образец)*\nТужител: [ИМЕ] <br> Адреса: [АДРЕСА]<BR />Износ: 50.000 денари\n_Човечка проверка_\n3 * 4 = 12\nID A_B";
+  const result=finaliseFormalLegalDraft(raw,{userText:q});
+  assert.doesNotMatch(result,/\*\*|<br\s*\/?\s*>|\*\(|\)\*|_Човечка/iu);
+  assert.match(result,/50\.000 денари/u);
+  assert.match(result,/3 \* 4 = 12/);
+  assert.match(result,/ID A_B/);
+  assert.equal(cleanFormalDraftForExport(result),result);
+});

@@ -212,3 +212,14 @@ export function provenanceBlockNotice(blocked){
     provenance:{kind:"governance_notice"}
   };
 }
+
+// Governance notices are instructions about evidence gaps, not released evidence.
+export function partitionReleasedContext(items){
+  const evidence=[], notices=[];
+  for(const item of Array.isArray(items)?items:[]){
+    if(!item || typeof item!=="object") continue;
+    if(item.contextRole==="governance_notice") notices.push(item);
+    else evidence.push(item);
+  }
+  return {evidence,notices};
+}

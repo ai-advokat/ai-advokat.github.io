@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import {pathToFileURL} from "node:url";
 
 // Final 20-case master UAT trigger 2026-11-04
 
@@ -57,13 +58,13 @@ async function post(path,body,headers={}){
   }
 }
 
-function assess(tc,res,{professional=false}={}){
+export function assess(tc,res,{professional=false}={}){
   const hard=[], quality=[];
   const d=res.data;
   if(res.status!==200) hard.push("http_"+res.status);
   if(!d || d.ok!==true) hard.push("response_not_ok");
   if(!String(d?.answer||"").trim()) hard.push("empty_answer");
-  if(professional && d?.ok===true && d?.legalGovernance?.engine!=="AI_ADVOKAT_LIOE_v1" && tc.expectedMission!=="GENERAL_BYPASS") hard.push("lioe_engine_missing");
+  if(professional && d?.ok===true && d?.legalGovernance?.engine!=="AI_ADVOKAT_LIOE_v1" && tc.expectedMission!=="GENERAL_BYPASS" && tc.expectGeneralBypass!==true) hard.push("lioe_engine_missing");
   hard.push(...canonicalProviderHard(d));
   for(const [name,re] of tc.quality||[]){
     if(!re.test(String(d?.answer||""))) quality.push(name);
@@ -78,7 +79,19 @@ function assess(tc,res,{professional=false}={}){
   return {hard,quality};
 }
 
-const rows=[];
+export function summarizeAcceptance(rows){
+  const expected=[...freeCases.map(tc=>"FREE_INTERNAL:"+tc.id),...proCases.map(tc=>"PROFESSIONAL_EXTERNAL:"+tc.id)];
+  const actual=rows.map(r=>r.surface+":"+r.id);
+  const exactCoverage=actual.length===expected.length && new Set(actual).size===expected.length && expected.every(id=>actual.includes(id));
+  const hardFailures=rows.reduce((n,r)=>n+r.hardFailures.length,0);
+  const qualityFindings=rows.reduce((n,r)=>n+r.qualityFindings.length,0);
+  return {exactCoverage,hardFailures,qualityFindings,pass:exactCoverage && hardFailures===0 && qualityFindings===0};
+}
+
+async function main(){
+  // Missing Professional credentials must stop before any network call.
+  if(!KEY) throw new Error("20_CASE_UAT_REQUIRES_PROFESSIONAL_MEMBERSHIP");
+  const rows=[];
 for(const tc of freeCases){
   const res=await post("/api/chat",{q:tc.q,mode:"auto",webSearch:false,history:[],guideIds:[],guideDocuments:[],attachments:[]});
   const a=assess(tc,res,{professional:false});
@@ -95,8 +108,7 @@ if(KEY){
   }
 }
 
-const hardFailures=rows.reduce((n,r)=>n+r.hardFailures.length,0);
-const qualityFindings=rows.reduce((n,r)=>n+r.qualityFindings.length,0);
+const {exactCoverage,hardFailures,qualityFindings,pass}=summarizeAcceptance(rows);
 const summary={
   generatedAt:new Date().toISOString(),
   base:BASE,
@@ -105,7 +117,9 @@ const summary={
   professional:rows.filter(r=>r.surface==="PROFESSIONAL_EXTERNAL").length,
   hardFailures,
   qualityFindings,
-  hardPass:hardFailures===0,
+  exactCoverage,
+  hardPass:exactCoverage && hardFailures===0,
+  releasePass:pass,
   paceMs:UAT_PACE_MS
 };
 const report={summary,rows};
@@ -124,4 +138,9 @@ const md=[
 fs.writeFileSync("/tmp/ai-advokat-20-live-uat.md",md+"\n");
 console.log(md);
 
-if(hardFailures>0) process.exitCode=1;
+if(!pass) process.exitCode=1;
+}
+
+if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
+  main().catch(error=>{console.error(String(error?.message||error));process.exitCode=1;});
+}

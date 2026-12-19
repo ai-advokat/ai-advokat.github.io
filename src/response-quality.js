@@ -159,7 +159,7 @@ function markdownTableRowToText(line){
 }
 
 export function cleanFormalDraftForExport(text){
-  const lines=String(text||"").normalize("NFKC").replace(/\r\n?/g,"\n").split("\n");
+  const lines=String(text||"").normalize("NFKC").replace(/\r\n?/g,"\n").replace(/<br\s*\/?>/gi,"\n").split("\n");
   const out=[];
   for(let line of lines){
     if(/^\s*(?:-{3,}|\*{3,}|_{3,})\s*$/.test(line)) continue;
@@ -168,8 +168,12 @@ export function cleanFormalDraftForExport(text){
     line=line
       .replace(/^\s{0,3}#{1,6}\s*/,"")
       .replace(/^\s*>\s?/,"")
-      .replace(/\*\*/g,"")
+      .replace(/\*{2,3}/g,"")
       .replace(/__/g,"")
+      // Paired single emphasis, including actual live fixture *(...)*
+      // Keep standalone asterisks used in anonymisation or arithmetic.
+      .replace(/(?<![\p{L}\p{N}*])\*([^*\n]+)\*(?![\p{L}\p{N}*])/gu,"$1")
+      .replace(/(?<![\p{L}\p{N}_])_([^_\n]+)_(?![\p{L}\p{N}_])/gu,"$1")
       .replace(/[ \t]+$/g,"");
     out.push(line);
   }
