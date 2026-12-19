@@ -1,0 +1,38 @@
+name: AI Advokat Pages public delivery verification
+on:
+  workflow_run:
+    workflows: ["Sync AI Advokat frontend runtime to GitHub Pages"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-parity:
+    if: ${{ (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verify public Pages marker and byte parity after branch synchronization
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha="$(git rev-parse HEAD)"
+          for attempt in 1 2 3 4 5 6; do
+            if node scripts/verify-pages-release-parity.mjs "$sha" "$GITHUB_RUN_ID-$attempt"; then exit 0; fi
+            if [ "$attempt" != 6 ]; then sleep 30; fi
+          done
+          echo "::error::Pages branch sync is not public delivery. Investigate deployment queue."
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pages-public-delivery-parity
+          path: /tmp/pages-release-parity.json

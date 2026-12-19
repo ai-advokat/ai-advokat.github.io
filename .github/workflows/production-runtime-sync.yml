@@ -136,6 +136,7 @@ jobs:
           set -euo pipefail
           current_main="$(git ls-remote --exit-code origin refs/heads/main | cut -f1)"
           test "$current_main" = "$GITHUB_SHA" || { echo "::error::Stale main revision; request a new Human Gate run."; exit 1; }
+          node scripts/stamp-runtime-release.mjs "$GITHUB_SHA"
           npx wrangler deploy --config wrangler.jsonc | tee /tmp/production-runtime-sync-deploy.txt
 
       - name: Verify live health and exact R14 standalone byte parity
@@ -218,6 +219,7 @@ jobs:
           node <<'NODE'
           const h=require("/tmp/runtime-sync-health.json");
           const o=require("/tmp/runtime-sync-orchestrator.json");
+          if(h.releaseSha!==process.env.GITHUB_SHA) throw new Error("Worker release SHA mismatch");
           if(!h.ok || h.database?.reachable!==true || h.database?.schemaReady!==true) throw new Error("Production health/database not ready");
           if(!o.ok || o.runtime?.providerExecution!=="configured_for_api_chat_execution") throw new Error("Paid provider runtime not ready");
           if(o.runtime?.lioeRuntimeGovernance!=="enabled") throw new Error("LIOE governance not enabled");
@@ -225,6 +227,7 @@ jobs:
           if(o.runtime?.lioeSpecialistExecution!=="enabled") throw new Error("LIOE specialist execution not enabled");
           console.log("PRODUCTION WORKER HEALTH + ORCHESTRATOR: PASS");
           NODE
+          node scripts/verify-worker-release.mjs "$BASE" "$GITHUB_SHA"
 
       - name: Verify bounded TRAINING access and Secure Case boundary
         shell: bash
