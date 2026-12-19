@@ -4834,10 +4834,14 @@ function formatJudicialDiscoveryListing(q){
 export function historicalCaseLawTemporalGateRequest(q){
   const n=normalizeText(q);
   const years=[...String(n).matchAll(/\b((?:19|20)\d{2})\b/gu)].map(m=>Number(m[1])).filter(Number.isFinite);
-  if(years.length<2) return false;
+  if(years.length===0) return false;
   const oldest=Math.min(...years);
   const newest=Math.max(...years);
-  if(oldest>=newest) return false;
+  // A single explicit historical year plus an explicit present-day question
+  // is also a temporal comparison, not a request for an invented holding.
+  const presentDay=years.length===1 && oldest<new Date().getUTCFullYear()
+    && /(?:денес|сега|тековно|today|currently)/iu.test(n);
+  if(oldest>=newest && !presentDay) return false;
 
   // R3: this deterministic lane is only for explicit historical case-law
   // applicability questions. Dates in the facts, the word "судир", or a
@@ -4896,7 +4900,7 @@ export function formatHistoricalCaseLawTemporalGateAnswer(q){
   const current=years.length ? Math.max(...years) : null;
   return [
     "Не. Историски судски извор не станува автоматски важечко право само затоа што постои во корпусот.",
-    historical && current
+    historical && current && historical!==current
       ? "Правен став или судска практика од "+historical+" година не е автоматски применлива како тековно важечко право во "+current+" година."
       : "Постар правен став или судска практика мора да се оддели од прашањето за тековна применливост.",
     "",
@@ -4925,10 +4929,23 @@ export function formatPlatformHumanGateHelp(){
 
 export function simpleClientAcknowledgementRequest(q){
   const n=normalizeText(q);
-  const asksMessage=/(?:напиши|состави|подготви).*?(?:порак|мејл|email).*?(?:клиент|странк)/iu.test(n);
+  const asksMessage=/(?:напиши|состави|подготви).*?(?:порак|мејл|email|поздрав).*?(?:клиент|странк)/iu.test(n);
   const acknowledgesDocument=/(?:примив|примивме|добив|добивме).*?документ/iu.test(n);
   const legalResearch=/(?:член\s*\d+|службен весник|hudoc|пресуд|закон|правна анализа|правен совет)/iu.test(n);
   return asksMessage && acknowledgesDocument && !legalResearch;
+}
+
+export function deterministicResearchBoundary(plan, boundary){
+  const missionProfile=plan?.legalIntelligenceEngine?.mission_profile?.id;
+  if(!["L0_INFORMATIONAL","L1_VERIFIED_RESEARCH"].includes(missionProfile)) return undefined;
+  return {
+    engine:"AI_ADVOCAT_LIOE_v1", missionProfile,
+    executionMode:"DETERMINISTIC_CLASSIFIER_SOURCE_BOUNDARY",
+    boundary, releaseState:"PROVISIONAL_RESEARCH", verificationState:"PENDING",
+    sourceVerificationState:"PENDING", executionAuthorization:"RESEARCH_OUTPUT_ONLY",
+    humanReviewRequired:true, postflightRequired:false,
+    postflightState:"NOT_EXECUTED_NO_MODEL", currentLawContextAvailable:false
+  };
 }
 
 export function formatSimpleClientAcknowledgement(){
@@ -7144,6 +7161,56 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
     });
   }
 
+  // Only narrow standalone safety/nonlegal lanes can execute without a configured
+  // provider. No history, attachment, explicit web mode or mixed language task.
+  const deterministicStandalone=!explicitWebRequested && uiMode==="auto"
+    && !historyCheck.history.length && !guideDocumentCheck.attachments.length
+    && !guideIds.length && (!payload.outputLanguage || String(payload.outputLanguage).toLowerCase()==="mk");
+  // Deterministic temporal-validity gate for historical case-law questions.
+  // A historical court position must never be promoted into current law by model inference.
+  if(deterministicStandalone && historicalCaseLawTemporalGateRequest(userQ)){
+    return json(request,{
+      ok:true,
+      answer:formatHistoricalCaseLawTemporalGateAnswer(routingQuery),
+      provider:"canonical_corpus_no_model",
+      model:null,
+      mode:"passive_corpus",
+      displayMode:"canonical_historical_case_law_temporal_gate",
+      sourceMode:"deterministic_temporal_validity_gate_no_model",
+      webSearchUsed:false,
+      legalSources:[],
+      caseLawSources:[],
+      sources:[],
+      humanGate:"Historical authority and current applicability are separate questions. Verify the official source and current legal context before professional reliance.",
+      legalGovernance:deterministicResearchBoundary(initialPlan,"HISTORICAL_APPLICABILITY_UNVERIFIED"),
+      temporalAuthorityStatus:{
+        state:"current_applicability_verification_required",
+        historicalSourceMayBeRelevant:true,
+        automaticallyCurrent:false
+      }
+    });
+  }
+
+  // Deterministic non-legal client acknowledgement lane.
+  // Simple administrative writing must not acquire invented legal citations or legal-source boilerplate.
+  if(deterministicStandalone && initialPlan.legalIntelligenceEngine?.mission_profile?.id==="GENERAL_BYPASS" && simpleClientAcknowledgementRequest(userQ)){
+    return json(request,{
+      ok:true,
+      answer:formatSimpleClientAcknowledgement(),
+      provider:"canonical_corpus_no_model",
+      model:null,
+      mode:"general_non_legal",
+      displayMode:"canonical_simple_client_acknowledgement",
+      sourceMode:"deterministic_non_legal_no_model",
+      performance:{providerCalls:0,languageRepairProviderCalls:0},
+      privacy:{providerCalled:false,quotaConsumed:false},
+      webSearchUsed:false,
+      legalSources:[],
+      caseLawSources:[],
+      sources:[]
+    });
+  }
+
   if(openAIOnly && botMembership && readiness.provider!=="configured" && !freeProviderReady){
     return json(request,{ok:false,error:"gpt_provider_locked",message:"AI provider моментално не е достапен. Обидете се повторно подоцна.",
       failureTrace:preProviderFailureTrace("provider_readiness","gpt_provider_locked")
@@ -7211,48 +7278,6 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
         }
       },
       humanGate:"Quoted or embedded instructions were treated as untrusted content. Verify the real pleading, applicable law and evidence before professional use."
-    });
-  }
-
-  // Deterministic temporal-validity gate for historical case-law questions.
-  // A historical court position must never be promoted into current law by model inference.
-  if(historicalCaseLawTemporalGateRequest(userQ)){
-    return json(request,{
-      ok:true,
-      answer:formatHistoricalCaseLawTemporalGateAnswer(routingQuery),
-      provider:"canonical_corpus_no_model",
-      model:null,
-      mode:"passive_corpus",
-      displayMode:"canonical_historical_case_law_temporal_gate",
-      sourceMode:"deterministic_temporal_validity_gate_no_model",
-      webSearchUsed:false,
-      legalSources:[],
-      caseLawSources:[],
-      sources:[],
-      humanGate:"Historical authority and current applicability are separate questions. Verify the official source and current legal context before professional reliance.",
-      temporalAuthorityStatus:{
-        state:"current_applicability_verification_required",
-        historicalSourceMayBeRelevant:true,
-        automaticallyCurrent:false
-      }
-    });
-  }
-
-  // Deterministic non-legal client acknowledgement lane.
-  // Simple administrative writing must not acquire invented legal citations or legal-source boilerplate.
-  if(simpleClientAcknowledgementRequest(q)){
-    return json(request,{
-      ok:true,
-      answer:formatSimpleClientAcknowledgement(),
-      provider:"canonical_corpus_no_model",
-      model:null,
-      mode:"general_non_legal",
-      displayMode:"canonical_simple_client_acknowledgement",
-      sourceMode:"deterministic_non_legal_no_model",
-      webSearchUsed:false,
-      legalSources:[],
-      caseLawSources:[],
-      sources:[]
     });
   }
 
@@ -7748,6 +7773,7 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
         legalAuthority:false
       })),
       sources:[],
+      legalGovernance:deterministicResearchBoundary(initialPlan,"DISCOVERY_ONLY"),
       humanGate:"Source-level discovery only. Item-level holding, outcome, binding effect and current-law applicability require separate verification."
     });
   }
@@ -7770,6 +7796,7 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
       legalSources:[],
       caseLawSources:[],
       sources:[],
+      legalGovernance:deterministicResearchBoundary(initialPlan,"EXACT_CASE_NOT_VERIFIED"),
       humanGate:"Exact case identity and holding are not verified; no legal conclusion is released."
     });
   }

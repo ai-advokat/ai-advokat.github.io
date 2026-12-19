@@ -36,13 +36,20 @@ const proCases=[
 
 function cleanJson(text){ try{return JSON.parse(text);}catch{return null;} }
 
-function canonicalProviderHard(d){
+function canonicalProviderHard(d,tc){
   if(d?.provider!=="canonical_corpus_no_model") return [];
   const errs=[];
   if(d.model!==null) errs.push("canonical_provider_reported_model");
   const legalCount=Array.isArray(d.legalSources)?d.legalSources.length:0;
   const caseCount=Array.isArray(d.caseLawSources)?d.caseLawSources.length:0;
-  if(legalCount+caseCount<1 && !String(d.answer||"").match(/извор|публикац|корпус/i)) errs.push("canonical_without_source_evidence");
+  // Only the explicit general-bypass case may use the citation-free deterministic
+  // acknowledgement lane, with its zero-provider, zero-source contract intact.
+  const verifiedNonLegal=tc?.expectGeneralBypass===true
+    && d.sourceMode==="deterministic_non_legal_no_model" && d.mode==="general_non_legal"
+    && d.performance?.providerCalls===0 && d.privacy?.providerCalled===false
+    && d.privacy?.quotaConsumed===false && legalCount+caseCount===0
+    && Array.isArray(d.sources) && d.sources.length===0 && !d.legalGovernance;
+  if(!verifiedNonLegal && legalCount+caseCount<1 && !String(d.answer||"").match(/извор|публикац|корпус/i)) errs.push("canonical_without_source_evidence");
   if(d.sourcePolicy?.canonicalProvenanceGate?.blocked>0) errs.push("canonical_provenance_blocked_items");
   return errs;
 }
@@ -65,7 +72,7 @@ export function assess(tc,res,{professional=false}={}){
   if(!d || d.ok!==true) hard.push("response_not_ok");
   if(!String(d?.answer||"").trim()) hard.push("empty_answer");
   if(professional && d?.ok===true && d?.legalGovernance?.engine!=="AI_ADVOKAT_LIOE_v1" && tc.expectedMission!=="GENERAL_BYPASS" && tc.expectGeneralBypass!==true) hard.push("lioe_engine_missing");
-  hard.push(...canonicalProviderHard(d));
+  hard.push(...canonicalProviderHard(d,tc));
   for(const [name,re] of tc.quality||[]){
     if(!re.test(String(d?.answer||""))) quality.push(name);
   }
