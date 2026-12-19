@@ -271,3 +271,13 @@ test("M2M100 failure falls back only the failed item instead of the whole batch"
   assert.equal(calls.filter(x=>x.model==="@cf/openai/gpt-oss-120b").length,1);
 });
 
+
+test("R67 repeated identical provider segment preserves both IDs with one model call",async()=>{
+  let calls=0;
+  const env={DB,RATE_LIMIT_SALT,AI:{run:async()=>{calls++;return {translated_text:"Burime juridike"};}}};
+  const res=await worker.fetch(new Request(base+"/api/ui-translate",{method:"POST",headers:commonHeaders,
+    body:JSON.stringify({targetLanguage:"sq",items:[{id:"a",text:"Правни извори"},{id:"b",text:" Правни извори "}]})}),env,{});
+  assert.equal(res.status,200);
+  assert.deepEqual((await res.json()).translations,[{id:"a",text:"Burime juridike"},{id:"b",text:"Burime juridike"}]);
+  assert.equal(calls,1);
+});

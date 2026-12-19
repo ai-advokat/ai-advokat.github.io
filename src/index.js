@@ -11545,15 +11545,19 @@ async function translateUiM2mText(runProvider,text,target){
 async function mapUiTranslationConcurrent(items,mapper,limit=UI_TRANSLATION_CONCURRENCY){
   const out=new Array(items.length);
   let next=0;
+  let failed=false;
+  let firstError;
   async function worker(){
-    for(;;){
+    while(!failed){
       const index=next++;
       if(index>=items.length) return;
-      out[index]=await mapper(items[index],index);
+      try{out[index]=await mapper(items[index],index);}
+      catch(error){if(!failed){failed=true;firstError=error;}return;}
     }
   }
   const workers=Array.from({length:Math.max(1,Math.min(limit,items.length))},()=>worker());
   await Promise.all(workers);
+  if(failed) throw firstError;
   return out;
 }
 
@@ -11870,7 +11874,15 @@ async function handleUiTranslation(request,env){
     throw error;
   }
 
-  const runUiProvider=options=>runWorkersAIText(env,options);
+  // Request-local memoisation only. Multiple DOM labels can contain the same
+  // unprotected segment; reuse its in-flight translation without extra model
+  // calls. Never cache across requests, users, targets or provider strategies.
+  const uiProviderCalls=new Map();
+  const runUiProvider=options=>{
+    const key=JSON.stringify(options);
+    if(!uiProviderCalls.has(key)) uiProviderCalls.set(key,runWorkersAIText(env,options));
+    return uiProviderCalls.get(key);
+  };
 
   try{
     let translations,provider;
