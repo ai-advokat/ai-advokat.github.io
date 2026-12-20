@@ -744,9 +744,26 @@
     return { body: before.replace(/\s+$/, ''), heading: heading };
   }
 
-  function popGap(block) {
+  function popGap(block, options) {
     let lines = block.split('\n');
     while (lines.length && !lines[lines.length - 1].trim()) lines.pop();
+    // Opt-in, layout-preserving intake: keep a paired and indented lettered
+    // subheading out of the previous article, never a normal list item.
+    let letteredTail=null;
+    if(options?.letteredSectionTail && lines.length){
+      const tail=lines[lines.length-1];
+      let i=lines.length-2;
+      while(i>=0&&!lines[i].trim()) i--;
+      const parent=lines[i]||'';
+      let j=i-1;
+      while(j>=0&&!lines[j].trim()) j--;
+      if(i<lines.length-2 && /^ {8,}[a-zа-шѓѕјљњќџ]\)\s+[А-ШЃЅЈЉЊЌЏ][^.;:!?]{2,100}$/u.test(tail.trimEnd()) &&
+        /^ {8,}\d{1,2}\.\s+/.test(parent) && classifyStructuralLine(parent)?.type==='поднаслов' &&
+        /[.!?]$/.test((lines[j]||'').trim())){
+        letteredTail={text:tail.trim(),type:'потточка-наслов'};
+        lines.pop();
+      }
+    }
     // Join soft-wrapped continuation lines so a wrapped descriptive heading
     // ("Донесување … / казнена евиденција") is evaluated as ONE line. A line that
     // starts lowercase and follows a line not ending in sentence punctuation is a
@@ -775,6 +792,7 @@
     // Merge adjacent ALL-CAPS section lines into one structural title (spec #4):
     // "КОНФИСКАЦИЈА НА ИМОТ И ИМОТНА КОРИСТ" + "И ОДЗЕМАЊЕ НА ПРЕДМЕТИ" → one.
     const gap = gapRev.reverse();
+    if(letteredTail)gap.push(letteredTail);
     const mergedGap = [];
     for (const item of gap) {
       const prev = mergedGap[mergedGap.length - 1];
@@ -821,7 +839,7 @@
     return { body: block, heading: null };
   }
 
-  function parseBaseLaw(rawText) {
+  function parseBaseLaw(rawText, options) {
     const stripped = stripUkaz(rawText);
     const del = extractDeletedArticleNotes(stripped);
     const text = del.text;
@@ -865,7 +883,7 @@
       let block = text.slice(heads[i].bodyStart, end);
       let nextGap = [];
       if (i + 1 < heads.length) {
-        const pg = popGap(block);
+        const pg = popGap(block,options);
         block = pg.body; nextGap = pg.gap;
       } else {
         block = block.trim();
@@ -2569,7 +2587,7 @@
 
   // Structural-hierarchy classifier for structural_path (spec #3): ONLY
   // Дел / Глава / Оддел / Отсек / Секција — never an article title.
-  const STRUCT_LEVEL = { 'дел': 0, 'глава': 1, 'оддел': 2, 'отсек': 3, 'секција': 4, 'поднаслов': 5 };
+  const STRUCT_LEVEL = { 'дел': 0, 'глава': 1, 'оддел': 2, 'отсек': 3, 'секција': 4, 'поднаслов': 5, 'потточка-наслов': 6 };
   function structTypeOf(s) {
     const tx = (s && s.text ? s.text : '').trim();
     const ty = (s && s.type ? s.type : '').toLowerCase();
