@@ -21,7 +21,8 @@ async function scenario(origin,{external=true,fail=false}={}){
   const context=await browser.newContext({locale:"mk-MK",serviceWorkers:"block"});
   const page=await context.newPage();
   let aiCalls=0;
-  await page.route("https://ai-advokat-github-io.aiadvokat16.workers.dev/**",async route=>{
+  await page.route("https://ai-advokat-github-io.aiadvokat16.workers.dev/**",route=>route.abort());
+    await page.route(origin+"/api/**",async route=>{
     const request=route.request();
     const pathname=new URL(request.url()).pathname;
     if((pathname===(external?"/api/bot":"/api/chat"))&&request.method()==="POST"){
