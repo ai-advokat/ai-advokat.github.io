@@ -11,10 +11,10 @@ test('reject production, arbitrary host, HTTP and URL tricks before any request'
     assert.throws(()=>previewOrigin(u),/preview_origin_not_allowlisted/);
   assert.equal(previewOrigin(origin),origin);
 });
-function fixture({identity=true,missing=false,altered=false}={}){
+function fixture({identity=true,missing=false,altered=false,healthOverrides={},header=true}={}){
   return async (url,opts)=>{
     assert.equal(url.origin,origin);assert.equal(opts.method,'GET');assert.equal(opts.credentials,'omit');assert.equal(opts.redirect,'error');
-    if(url.pathname==='/api/health')return Response.json({ok:true,releaseSha:identity?sha:null,database:{bound:true,schemaReady:true}},{headers:identity?{'x-ai-advokat-release':sha}:{}});
+    if(url.pathname==='/api/health')return Response.json({ok:true,releaseSha:identity?sha:null,publicMode:'read_only',humanGate:true,database:{bound:true,schemaReady:true},...healthOverrides},{headers:identity&&header?{'x-ai-advokat-release':sha}:{}});
     if(url.pathname==='/api/articles'){
       if(missing)return new Response('',{status:404});
       return Response.json({ok:true,instrument:{canonicalKey:'mk:zpp'},articles:[{articleNumber:url.searchParams.get('article'),text:'Synthetic test fixture only, not legal text',sourceUrl:'https://example.invalid/fixture'}]});
@@ -25,7 +25,7 @@ function fixture({identity=true,missing=false,altered=false}={}){
 }
 test('read-only checks never claim provider UAT, source review or isolation',async()=>{
   const r=await verifyPreview({origin,expectedSha:sha,fetcher:fixture(),sourceReader:async()=>Buffer.from('expected')});
-  assert.equal(r.readOnlyParityPass,true);assert.equal(r.allArticlesPresent,true);
+  assert.equal(r.readOnlyParityPass,true);assert.equal(r.allArticlesPresent,true);assert.equal(r.previewPreflight,'PASS_READ_ONLY');assert.deepEqual(r.blockers,[]);
   assert.equal(r.providerUat,'NOT_TESTED');assert.equal(r.isolatedDatabaseVerified,false);assert.equal(r.productionReleaseApproved,false);
   assert.ok(r.articles.every(a=>a.legalReview==='NOT_TESTED'));
 });
@@ -58,3 +58,19 @@ test('protected Pages sync covers CasePilot import in copy and parity without di
   assert.match(sync,/^\s+assets\/casepilot-export\.js$/m);
   assert.match(sync,/for f in .*assets\/casepilot-export\.js.*; do/);
 });
+
+for(const [label,options,code] of [
+  ['write mode',{healthOverrides:{publicMode:'write'}},'STAGING_HEALTH_CONTROLS_NOT_VERIFIED'],
+  ['missing gate',{healthOverrides:{humanGate:undefined}},'STAGING_HEALTH_CONTROLS_NOT_VERIFIED'],
+  ['schema not ready',{healthOverrides:{database:{bound:true,schemaReady:false}}},'STAGING_HEALTH_CONTROLS_NOT_VERIFIED'],
+  ['body SHA mismatch',{healthOverrides:{releaseSha:'b'.repeat(40)}},'EXACT_RUNTIME_SHA_NOT_VERIFIED'],
+  ['missing response header',{header:false},'EXACT_RUNTIME_SHA_NOT_VERIFIED'],
+  ['absent legal article',{missing:true},'REQUESTED_ZPP_PRESENCE_NOT_VERIFIED'],
+  ['altered static content',{altered:true},'STATIC_ASSET_PARITY_NOT_VERIFIED']
+]){
+  test('R75 preview holds: '+label,async()=>{
+    const actual=await verifyPreview({origin,expectedSha:sha,fetcher:fixture(options),sourceReader:async()=>Buffer.from('expected')});
+    assert.equal(actual.previewPreflight,'HOLD');assert.ok(actual.blockers.includes(code));
+    assert.equal(actual.isolatedDatabaseVerified,false);assert.equal(actual.productionReleaseApproved,false);
+  });
+}

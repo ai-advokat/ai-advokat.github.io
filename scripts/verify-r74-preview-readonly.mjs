@@ -61,12 +61,21 @@ export async function verifyPreview({origin,expectedSha,fetcher=fetch,sourceRead
     const present=r.status===200&&payload?.ok===true&&payload?.instrument?.canonicalKey==='mk:zpp'&&payload?.articles?.length===1&&String(row?.articleNumberNormalized||row?.articleNumber||'').replace(/\s+/g,'')===article&&String(row?.text||'').trim().length>=20&&!!String(row?.sourceUrl||'').trim();
     return {article,status:r.status,present,legalReview:'NOT_TESTED'};
   }));
-  return {origin:base,expectedSha,health:{status:health.status,ok:d?.ok===true,releaseSha,headerSha,identityPass,databaseBound:d?.database?.bound===true,schemaReady:d?.database?.schemaReady===true},assets,articles,
-    readOnlyParityPass:identityPass&&assets.every(a=>a.pass),allArticlesPresent:articles.every(a=>a.present),
+  const stagingControlsPass=health.status===200&&d?.ok===true&&d.publicMode==='read_only'&&d.humanGate===true&&d.database?.bound===true&&d.database?.schemaReady===true;
+  const allAssetsMatch=assets.every(a=>a.pass);
+  const allArticlesPresent=articles.every(a=>a.present);
+  const blockers=[];
+  if(!identityPass)blockers.push('EXACT_RUNTIME_SHA_NOT_VERIFIED');
+  if(!stagingControlsPass)blockers.push('STAGING_HEALTH_CONTROLS_NOT_VERIFIED');
+  if(!allAssetsMatch)blockers.push('STATIC_ASSET_PARITY_NOT_VERIFIED');
+  if(!allArticlesPresent)blockers.push('REQUESTED_ZPP_PRESENCE_NOT_VERIFIED');
+  return {origin:base,expectedSha,health:{status:health.status,ok:d?.ok===true,releaseSha,headerSha,identityPass,stagingControlsPass,databaseBound:d?.database?.bound===true,schemaReady:d?.database?.schemaReady===true},assets,articles,
+    readOnlyParityPass:identityPass&&allAssetsMatch,allArticlesPresent,
+    previewPreflight:blockers.length?'HOLD':'PASS_READ_ONLY',blockers,
     providerUat:'NOT_TESTED',isolatedDatabaseVerified:false,productionReleaseApproved:false};
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   const report=await verifyPreview({origin:process.argv[2],expectedSha:process.argv[3]});
   console.log(JSON.stringify(report,null,2));
-  if(!report.readOnlyParityPass||!report.allArticlesPresent)process.exitCode=1;
+  if(report.previewPreflight!=='PASS_READ_ONLY')process.exitCode=1;
 }
