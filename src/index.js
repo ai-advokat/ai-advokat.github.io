@@ -12010,8 +12010,16 @@ async function handleUiTranslation(request,env){
   }
 }
 
+// The review preview can verify bindings, static files, and dated corpus reads.
+// Protect this public stage before routing or side effects, even if the build omits its flag.
+function r75ReadOnlyPreview(env,url) {
+  return env?.R75_PREVIEW_READ_ONLY === "true" ||
+    (url != null && /^[a-z0-9][a-z0-9-]*-ai-advokat-staging[.]aiadvokat16[.]workers[.]dev$/.test(url.hostname));
+}
+
 export default {
   async scheduled(controller, env, ctx) {
+    if(r75ReadOnlyPreview(env)) return;
     const run=async()=>{
       try{
         const {result,storage}=await refreshJusticeDailySnapshot(env,{now:new Date(controller?.scheduledTime||Date.now())});
@@ -12044,10 +12052,23 @@ export default {
       return json(request,{ok:false,error:"uat_ingress_denied"},404);
     }
 
+    const r75ReadOnly=r75ReadOnlyPreview(env,url);
+    if(r75ReadOnly){
+      const read=request.method==="GET"||request.method==="HEAD";
+      const api=url.pathname==="/api"||url.pathname.startsWith("/api/");
+      const diagnostic=url.pathname==="/api/health"||url.pathname==="/api/articles";
+      if(request.method==="OPTIONS"&&diagnostic){
+        return new Response(null,{status:204,headers:corsHeaders(request)});
+      }
+      if(!read||(api&&!diagnostic)){
+        return json(request,{ok:false,error:"preview_read_only"},403);
+      }
+    }
+
     if (url.pathname.startsWith("/api/legal-alarm/")) return handleLegalAlarm(request, env);
 
     // Opportunistic cleanup of expired rate-limit windows (~1% of API calls).
-    if (url.pathname.startsWith("/api/") && env.DB && ctx?.waitUntil && Math.random() < 0.01) {
+    if (!r75ReadOnly && url.pathname.startsWith("/api/") && env.DB && ctx?.waitUntil && Math.random() < 0.01) {
       ctx.waitUntil(pruneRateLimitWindows(env).catch(() => {}));
     }
 
@@ -12079,6 +12100,7 @@ export default {
         releaseSha: RUNTIME_RELEASE_SHA,
         publicMode: "read_only",
         humanGate: true,
+        ...(r75ReadOnly?{previewReadOnly:true,workersAiBound:typeof env.AI?.run==="function"}:{}),
         database
       }, ready ? 200 : 503);
     }
