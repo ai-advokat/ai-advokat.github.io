@@ -25,7 +25,7 @@ const DB={prepare(sql){
   return bound();
 }};
 const env={
-  DB,R75_PREVIEW_READ_ONLY:'true',
+  DB,R75_PREVIEW_READ_ONLY:'true',R75_ZPP_REVIEW:'true',
   OPENAI_PROVIDER_ACTIVATION_STATE:'staging_private_uat_only',
   UAT_INGRESS_TOKEN:'local-fixture-only',
   AI:{run(){assert.fail('provider must not be called');}}
@@ -58,10 +58,10 @@ for(const date of ['2026-11-11','2027-01-16','2027-01-17','2027-01-18']){
   for(const article of [184,274,322]){
     test('missing ZPP corpus never returns article '+article+' on '+date,async()=>{
       const r=await get('/api/articles?instrument=mk:zpp&article='+article+'&date='+date,env.UAT_INGRESS_TOKEN);
-      assert.equal(r.status,404);
+      assert.equal(r.status,date==='2026-11-11'?404:409);
       const p=await r.json();
       assert.equal(p.instrument.canonicalKey,'mk:zpp');
-      assert.equal(p.error,'no_articles');
+      assert.equal(p.error,date==='2026-11-11'?'no_articles':'zpp_transition_review_required');
       assert.equal(p.articles,undefined);
     });
   }

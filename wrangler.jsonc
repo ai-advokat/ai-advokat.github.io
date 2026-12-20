@@ -52,7 +52,7 @@
   ],
   "previews": {
     "ai": { "binding": "AI" },
-    "vars": { "R75_PREVIEW_READ_ONLY": "true" },
+    "vars": { "R75_PREVIEW_READ_ONLY": "true", "R75_ZPP_REVIEW": "true" },
     "d1_databases": [
       {
         "binding": "DB",

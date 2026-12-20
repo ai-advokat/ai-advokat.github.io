@@ -1,4 +1,5 @@
 import { RUNTIME_RELEASE_SHA } from "./runtime-release-id.js";
+import { namesZpp, zppReviewHold } from "./zpp-review-gate.js";
 import { runVoiceTranscriptionAI, voiceTranscriptionRetryAfterSeconds } from "./voice-transcription-provider.js";
 import { handleLegalAlarm } from "./legal-alarm.js";
 import {
@@ -3222,6 +3223,8 @@ async function zkpJudgmentTaxonomyFastLane(env,q){
 
 /** Resolves exactly one version and loads only its articles, or returns a controlled error. */
 async function loadResolvedCorpus(env, instrument, {date=null}={}) {
+  const review=env.R75_ZPP_REVIEW==="true" ? zppReviewHold(instrument.canonical_key,date) : null;
+  if(review) return review;
   const decision=await resolveInstrumentVersion(env,instrument.id,{date});
   if(!decision.ok) return decision;
   const rows=await loadInstrumentArticles(env,instrument.id,decision.versionId);
@@ -3416,6 +3419,8 @@ async function findRelevantArticlesForChat(env,instrumentKey,q,limit=5,{date=nul
   if(!instrumentKey || instrumentKey==="auto") return {instrument:null,articles:[],reason:"instrument_required"};
   const instrument=await getInstrument(env,instrumentKey);
   if(!instrument) return {instrument:null,articles:[],reason:"instrument_not_found"};
+  const review=env.R75_ZPP_REVIEW==="true" ? zppReviewHold(instrumentKey,date) : null;
+  if(review) return {instrument,articles:[],reason:review.error,versions:[],reviewHold:review};
   const decision=await resolveInstrumentVersion(env,instrument.id,{date});
   if(!decision.ok) return {instrument,articles:[],reason:decision.error,versions:decision.versions};
   const candidateRows=await loadInstrumentArticleCandidatesForChat(env,instrument.id,decision.versionId,q,{limit:48});
@@ -3542,6 +3547,7 @@ async function handleArticles(request, env, url) {
   // come from that single read-set, so they can never mix versions or disagree.
   const corpus=await loadResolvedCorpus(env,instrument,{date:dateCheck.date});
   if(!corpus.ok){
+    if(corpus.classification==="HOLD") return json(request,{...corpus,instrument:{canonicalKey:instrument.canonical_key,title:instrument.title}},409);
     return json(request,{
       ok:false,error:corpus.error,message:VERSION_ERROR_MESSAGES[corpus.error] || null,
       instrument:{canonicalKey:instrument.canonical_key,title:instrument.title},versions:corpus.versions
@@ -7131,6 +7137,10 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
     },422);
   }
 
+  // Free-form conversational dates are not verified procedural facts.
+  if(env.R75_ZPP_REVIEW==="true"&&(namesZpp(payload.instrument)||namesZpp(routingQuery))){
+    return json(request,{...zppReviewHold("mk:zpp"),privacy:{providerCalled:false,quotaConsumed:false}},409);
+  }
   const guideDocumentCheck=await validateGuideDocuments(request,env,payload.guideDocuments);
   if(!guideDocumentCheck.ok) return json(request,{ok:false,error:guideDocumentCheck.error},400);
 
