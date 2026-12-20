@@ -1,4 +1,5 @@
 import { RUNTIME_RELEASE_SHA } from "./runtime-release-id.js";
+import { WATCH_PATH, previewWatch } from "./preview-current-law-watch.js";
 import { namesZpp, zppReviewHold } from "./zpp-review-gate.js";
 import { runVoiceTranscriptionAI, voiceTranscriptionRetryAfterSeconds } from "./voice-transcription-provider.js";
 import { handleLegalAlarm } from "./legal-alarm.js";
@@ -12063,6 +12064,7 @@ export default {
     }
 
     const r75ReadOnly=r75ReadOnlyPreview(env,url);
+    if(r75ReadOnly&&env.R75_WATCH_PREVIEW==="true"&&url.pathname===WATCH_PATH)return previewWatch(request);
     if(r75ReadOnly){
       const read=request.method==="GET"||request.method==="HEAD";
       const api=url.pathname==="/api"||url.pathname.startsWith("/api/");

@@ -47,33 +47,54 @@
 function esc(v){return String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
 function json(v){return JSON.stringify(v??null,null,2)}
 if(!C||!G){$('engineBadge').textContent='ENGINE ERROR';$('run').disabled=true;$('runStatus').className='status warn';$('runStatus').textContent='LFCore v10.4 не се вчита.';return}$('engineBadge').textContent='LFCore v'+C.version+' · VERIFIED PACKAGE';
+let watchLoadSequence=0;
 async function loadCurrentLawWatch(){
+  const requestId=++watchLoadSequence;
   const state=$('watchState'),host=$('watchCandidatesList');
-  state.className='status';state.textContent='Се вчитува последниот read-only snapshot…';
+  state.className='status';state.textContent='Се вчитува последната објавена снимка…';
   try{
     const r=await fetch('/data/mk-current-law-watch-latest.json',{cache:'no-store',headers:{accept:'application/json'}});
-    if(!r.ok) throw new Error('snapshot HTTP '+r.status);
-    const d=await r.json(),diff=d.diff||{},counts=d.counts||{};
-    $('watchPages').textContent=counts.pages??0;
-    $('watchChanges').textContent=(diff.changed_pages||[]).length;
-    $('watchCandidates').textContent=(diff.new_candidates||[]).length;
-    $('watchGate').textContent=diff.requires_human_review?'ДА':'НЕ';
-    state.className='status '+(diff.requires_human_review?'warn':'ok');
-    state.textContent='Последна проверка: '+String(d.captured_at||'—')+' · '+String(diff.state||'UNKNOWN');
-    host.innerHTML='';
-    const rows=[...(diff.new_candidates||[])].slice(0,8);
-    if(!rows.length){host.innerHTML='<div class="small">Нема нов change-candidate во последниот snapshot.</div>';return}
-    rows.forEach(row=>{
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    const d=await r.json(),diff=d.diff,counts=d.counts;
+    if(requestId!==watchLoadSequence)return;
+    if(d.version!=='AI_ADVOCAT_MK_CURRENT_LAW_WATCH_R2'||d.governance?.automatic_current_law_promotion!==false||
+       d.governance?.human_gate_required!==true||!Array.isArray(diff?.new_candidates)||
+       !Number.isInteger(counts?.pages)||!Number.isInteger(counts?.pages_ok))throw new Error('непотврден формат');
+    const captured=Date.parse(d.captured_at);
+    if(!Number.isFinite(captured)||captured>Date.now()+300000)throw new Error('непотврден датум');
+    const stale=d.stale===true||Date.now()-captured>Math.max(60,2*(Number(d.poll_interval_minutes)||30))*60000;
+    const partial=counts.pages_ok<counts.pages;
+    $('watchPages').textContent=counts.pages_ok+' / '+counts.pages;
+    $('watchChanges').textContent=diff.changed_pages_count??(Array.isArray(diff.changed_pages)?diff.changed_pages.length:0);
+    $('watchCandidates').textContent=diff.new_candidates_count??diff.new_candidates.length;
+    $('watchGate').textContent='ЗАДОЛЖИТЕЛНА';
+    state.className='status '+(stale||partial||diff.requires_human_review?'warn':'ok');
+    state.textContent='Последна објавена снимка: '+new Date(captured).toLocaleString('mk-MK',{timeZone:'Europe/Skopje'})+' (Скопје)'+
+      (d.origin?' · '+d.origin:'')+(stale?' · ЗАСТАРЕНА':'')+(partial?' · ДЕЛУМНА ПОКРИЕНОСТ':'');
+    const message=document.createElement('div');message.className='small';
+    message.textContent=stale||partial?'Не извлекувај заклучок дека нема нови измени.':'Сигналите не се потврда за важечко право.';
+    host.replaceChildren(message);
+    const official=new Set(['sobranie.mk','www.sobranie.mk','slvesnik.com.mk','www.slvesnik.com.mk','ldbis.pravda.gov.mk']);
+    const secondary=new Set(['akademik.mk','www.akademik.mk','prodavnica.akademik.mk','dejure.mk','www.dejure.mk']);
+    for(const row of diff.new_candidates.slice(0,8)){
       const div=document.createElement('div');div.className='watch-row';
-      const stage=esc(row.legal_stage||'candidate'),title=esc(row.instrument_title||row.label||'Правен акт'),url=String(row.url||'');
-      div.innerHTML='<b>'+title+'</b><span>'+stage+' · '+esc(row.source_id||'')+'</span>'+(url?'<br><a href="'+esc(url)+'" target="_blank" rel="noopener">Отвори официјален извор ↗</a>':'');
-      host.appendChild(div);
-    });
+      const title=document.createElement('b');title.textContent=row.title||row.instrument_title||row.label||'Правен сигнал';div.append(title);
+      const tag=document.createElement('span');tag.textContent=(row.stage||row.legal_stage||'candidate')+' · '+(row.source_id||'');div.append(tag);
+      try{const u=new URL(row.url);if(u.protocol==='https:'&&!u.username&&!u.password&&!u.port&&(official.has(u.hostname)||secondary.has(u.hostname))){
+        const link=document.createElement('a');link.href=u.href;link.target='_blank';link.rel='noopener noreferrer';
+        link.textContent=official.has(u.hostname)?'Отвори официјален извор ↗':'Отвори секундарен сигнал ↗';
+        div.append(document.createElement('br'),link);
+      }}catch{}
+      host.append(div);
+    }
   }catch(e){
-    $('watchPages').textContent='—';$('watchChanges').textContent='—';$('watchCandidates').textContent='—';$('watchGate').textContent='—';
+    if(requestId!==watchLoadSequence)return;
+    for(const id of ['watchPages','watchChanges','watchCandidates','watchGate'])$(id).textContent='—';
     state.className='status warn';
-    state.textContent='Watcher snapshot сè уште не е објавен или е недостапен: '+String(e?.message||e);
-    host.innerHTML='<div class="small">Консолидаторот останува функционален рачно; scheduled watcher ќе го пополни овој панел по првиот успешен run.</div>';
+    state.textContent='Објавената снимка не може да се потврди.';
+    const info=document.createElement('div');info.className='small';
+    info.textContent='Консолидаторот останува функционален рачно. Недостапната снимка не значи дека нема измени.';
+    host.replaceChildren(info);
   }
 }
 function setStatus(msg,kind=''){$('runStatus').className='status '+kind;$('runStatus').textContent=msg}
