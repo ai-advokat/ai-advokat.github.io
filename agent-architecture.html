@@ -114,7 +114,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted)}@
 
 <script>
 (() => {
-  const endpoint="https://ai-advokat-github-io.aiadvokat16.workers.dev/api/orchestrator";
+  const endpoint=((location.hostname.endsWith(".workers.dev") || location.hostname==="localhost" || location.hostname==="127.0.0.1") ? location.origin : "https://ai-advokat-github-io.aiadvokat16.workers.dev")+"/api/orchestrator";
   const setPill=(el,label,kind)=>{
     if(!el)return;
     el.textContent=label;

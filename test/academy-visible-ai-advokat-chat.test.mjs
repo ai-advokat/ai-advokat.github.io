@@ -12,7 +12,7 @@ test("Academy visibly offers an external AI Advokat bot, not only training enrol
   assert.match(html, /id="academyChatDialog"/);
   assert.match(html, /id="academyChatFrame"/);
   assert.match(html, /id="academyChatClose"/);
-  assert.match(html, /href="https:\/\/ai-advokat-github-io\.aiadvokat16\.workers\.dev\/bot\/" target="_blank" rel="noopener noreferrer"/);
+  assert.match(html, /id="academyChatFullHero" href="\/bot\/" target="_blank" rel="noopener noreferrer"/);
   assert.match(html, /assets\/academy-ai-advokat-chat\.css/);
   assert.match(html, /assets\/academy-ai-advokat-chat\.js/);
   assert.ok(html.indexOf("Во спомен на Ненад") > -1,"Memorial content must be preserved");
@@ -20,7 +20,8 @@ test("Academy visibly offers an external AI Advokat bot, not only training enrol
 });
 
 test("One existing provider only, no automatic AI calls, lazy iframe and full-tab fallback",()=>{
-  assert.ok(js.includes("var BOT_URL='"+LIVE+"'"));
+  assert.ok(js.includes(LIVE));
+  assert.ok(js.includes("location.origin+'/bot/'"));
   assert.ok(js.indexOf("frame.src=BOT_URL") > js.indexOf("function open()"));
   assert.ok(js.includes("mount.replaceChildren(frame)"));
   assert.ok(js.includes("full.href=BOT_URL"));

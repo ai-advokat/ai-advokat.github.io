@@ -87,7 +87,7 @@ let deviceStorage;
 try { deviceStorage = window.localStorage; } catch {}
 
 const $ = id => document.getElementById(id);
-const base = location.hostname.endsWith('workers.dev') ? location.origin : 'https://ai-advokat-github-io.aiadvokat16.workers.dev';
+const base = (location.hostname.endsWith('.workers.dev') || location.hostname==='localhost' || location.hostname==='127.0.0.1') ? location.origin : 'https://ai-advokat-github-io.aiadvokat16.workers.dev';
 let key = '', history = [], pending = null, generation = 0;
 let sessionId = crypto.randomUUID();
 const proactiveConversation=import("./ai-advokat-proactive.mjs?v=r22-20261114").catch(()=>null);

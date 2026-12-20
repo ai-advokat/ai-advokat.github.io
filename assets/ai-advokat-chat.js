@@ -2,7 +2,7 @@
   "use strict";
   const root=document.getElementById("aiAdvokatChat");
   if(!root) return;
-  const CHAT_API_BASE=location.hostname.endsWith("workers.dev") ? location.origin : "https://ai-advokat-github-io.aiadvokat16.workers.dev";
+  const CHAT_API_BASE=(location.hostname.endsWith(".workers.dev") || location.hostname==="localhost" || location.hostname==="127.0.0.1") ? location.origin : "https://ai-advokat-github-io.aiadvokat16.workers.dev";
   // Optional suggestions never gate sending, legal sources, privacy or provider results.
   const proactiveConversation=import("./ai-advokat-proactive.mjs?v=r22-20261114").catch(()=>null);
 

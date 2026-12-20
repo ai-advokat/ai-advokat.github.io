@@ -3072,7 +3072,7 @@
   })();
   let lang = siteLanguage==="en" ? "en" : "mk";
 
-  const API_BASE = location.hostname.endsWith("workers.dev")
+  const API_BASE = (location.hostname.endsWith(".workers.dev") || location.hostname==="localhost" || location.hostname==="127.0.0.1")
     ? location.origin
     : "https://ai-advokat-github-io.aiadvokat16.workers.dev";
   const $ = s => document.querySelector(s);

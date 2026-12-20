@@ -16,9 +16,9 @@ function fixture({marker=expectedSha,changedPath=null,missingPath=null,invalidMa
     return new Response(path===changedPath?Buffer.concat([bytes,Buffer.from("\n// unexpected change\n")]):bytes);
   };
 }
-test("Pages R2: all 17 exact public assets and expected source-main marker pass",async()=>{
+test("Pages R2: all 20 exact public assets and expected source-main marker pass",async()=>{
   const report=await verifyPagesRelease({expectedSha,fetcher:fixture()});
-  assert.equal(report.assets.length,17);
+  assert.equal(report.assets.length,20);
   assert.equal(report.pass,true,JSON.stringify(report.assets.filter(x=>!x.pass)));
   assert.equal(report.marker.observedSha,expectedSha);
 });
