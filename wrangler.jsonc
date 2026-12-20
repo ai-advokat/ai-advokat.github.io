@@ -3,6 +3,7 @@
   "name": "ai-advokat-github-io",
   "main": "./src/index.js",
   "compatibility_date": "2026-09-26",
+  "build": { "command": "node scripts/stamp-r75-build.mjs" },
   "preview_urls": true,
   "workers_dev": true,
   "routes": [
