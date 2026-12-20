@@ -21,6 +21,7 @@ src/**
 !src/agent-builder.js
 !src/horizon-scanning-engine.js
 !src/legal-command-center.js
+!src/legal-fact-graph.js
 migrations/**
 ingest/**
 scripts/**
