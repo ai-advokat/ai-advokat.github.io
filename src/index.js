@@ -1,5 +1,5 @@
 import { RUNTIME_RELEASE_SHA } from "./runtime-release-id.js";
-import { WATCH_PATH, previewWatch } from "./preview-current-law-watch.js";
+const PUBLIC_CURRENT_LAW_WATCH_URL="https://ai-advokat.github.io/data/mk-current-law-watch-latest.json";
 import { namesZpp, zppReviewHold } from "./zpp-review-gate.js";
 import { runVoiceTranscriptionAI, voiceTranscriptionRetryAfterSeconds } from "./voice-transcription-provider.js";
 import { handleLegalAlarm } from "./legal-alarm.js";
@@ -11454,7 +11454,7 @@ async function handleCapabilities(request, env) {
   });
 }
 
-function withSecurityHeaders(response, { allowAcademyBotFrame = false } = {}) {
+function withSecurityHeaders(response, { allowAcademyBotFrame = false, allowPreviewWatch = false } = {}) {
   const headers = new Headers(response.headers);
   headers.set("X-Content-Type-Options", "nosniff");
   headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
@@ -11469,7 +11469,7 @@ function withSecurityHeaders(response, { allowAcademyBotFrame = false } = {}) {
   const frameAncestors = allowAcademyBotFrame ? "https://ai-advokat.github.io" : "'none'";
   headers.set(
     "Content-Security-Policy",
-    `default-src 'self'; img-src 'self' data: https://www.google-analytics.com https://*.google-analytics.com; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://challenges.cloudflare.com; connect-src 'self' https://ai-advokat-github-io.aiadvokat16.workers.dev https://www.google-analytics.com https://*.google-analytics.com; font-src 'self' data:; object-src 'none'; media-src 'none'; frame-src https://challenges.cloudflare.com; base-uri 'none'; frame-ancestors ${frameAncestors}; form-action 'self' mailto:; upgrade-insecure-requests`
+    `default-src 'self'; img-src 'self' data: https://www.google-analytics.com https://*.google-analytics.com; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://challenges.cloudflare.com; connect-src 'self' https://ai-advokat-github-io.aiadvokat16.workers.dev https://www.google-analytics.com https://*.google-analytics.com${allowPreviewWatch ? ' '+PUBLIC_CURRENT_LAW_WATCH_URL : ''}; font-src 'self' data:; object-src 'none'; media-src 'none'; frame-src https://challenges.cloudflare.com; base-uri 'none'; frame-ancestors ${frameAncestors}; form-action 'self' mailto:; upgrade-insecure-requests`
   );
 
   return new Response(response.body, {
@@ -12064,7 +12064,6 @@ export default {
     }
 
     const r75ReadOnly=r75ReadOnlyPreview(env,url);
-    if(r75ReadOnly&&env.R75_WATCH_PREVIEW==="true"&&url.pathname===WATCH_PATH)return previewWatch(request);
     if(r75ReadOnly){
       const read=request.method==="GET"||request.method==="HEAD";
       const api=url.pathname==="/api"||url.pathname.startsWith("/api/");
@@ -12095,7 +12094,10 @@ export default {
       const releaseRedirect=externalBotReleaseRedirect(request,url);
       if(releaseRedirect) return withSecurityHeaders(releaseRedirect, { allowAcademyBotFrame: eligibleAcademyBotFrame(request, releaseRedirect) });
       const assetResponse = await env.ASSETS.fetch(request);
-      return withSecurityHeaders(assetResponse, { allowAcademyBotFrame: eligibleAcademyBotFrame(request, assetResponse) });
+      return withSecurityHeaders(assetResponse, {
+        allowAcademyBotFrame: eligibleAcademyBotFrame(request, assetResponse),
+        allowPreviewWatch:r75ReadOnly&&env.R75_WATCH_PREVIEW==="true"&&["/consolidator/","/consolidator/index.html"].includes(url.pathname)
+      });
     }
 
     if (url.pathname === "/api/health") {

@@ -53,9 +53,12 @@ async function loadCurrentLawWatch(){
   const state=$('watchState'),host=$('watchCandidatesList');
   state.className='status';state.textContent='Се вчитува последната објавена снимка…';
   try{
-    const r=await fetch('/data/mk-current-law-watch-latest.json',{cache:'no-store',headers:{accept:'application/json'}});
-    if(!r.ok) throw new Error('HTTP '+r.status);
-    const d=await r.json(),diff=d.diff,counts=d.counts;
+    const reviewHost=/^[a-z0-9][a-z0-9-]*-ai-advokat-staging[.]aiadvokat16[.]workers[.]dev$/.test(location.hostname);
+    const watchUrl=reviewHost?'https://ai-advokat.github.io/data/mk-current-law-watch-latest.json':'/data/mk-current-law-watch-latest.json';
+    const r=await fetch(watchUrl,{cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',headers:{accept:'application/json'},signal:AbortSignal.timeout(8000)});
+    if(!r.ok||!/application\/json/i.test(r.headers.get('content-type')||'')||Number(r.headers.get('content-length')||0)>262144)throw new Error('снимката е недостапна');
+    const raw=await r.text();if(raw.length>262144)throw new Error('снимката е над дозволениот обем');
+    const d=JSON.parse(raw),diff=d.diff,counts=d.counts;
     if(requestId!==watchLoadSequence)return;
     if(d.version!=='AI_ADVOCAT_MK_CURRENT_LAW_WATCH_R2'||d.governance?.automatic_current_law_promotion!==false||
        d.governance?.human_gate_required!==true||!Array.isArray(diff?.new_candidates)||
@@ -70,7 +73,7 @@ async function loadCurrentLawWatch(){
     $('watchGate').textContent='ЗАДОЛЖИТЕЛНА';
     state.className='status '+(stale||partial||diff.requires_human_review?'warn':'ok');
     state.textContent='Последна објавена снимка: '+new Date(captured).toLocaleString('mk-MK',{timeZone:'Europe/Skopje'})+' (Скопје)'+
-      (d.origin?' · '+d.origin:'')+(stale?' · ЗАСТАРЕНА':'')+(partial?' · ДЕЛУМНА ПОКРИЕНОСТ':'');
+      (reviewHost?' · GitHub Pages':'')+(stale?' · ЗАСТАРЕНА':'')+(partial?' · ДЕЛУМНА ПОКРИЕНОСТ':'');
     const message=document.createElement('div');message.className='small';
     message.textContent=stale||partial?'Не извлекувај заклучок дека нема нови измени.':'Сигналите не се потврда за важечко право.';
     host.replaceChildren(message);
