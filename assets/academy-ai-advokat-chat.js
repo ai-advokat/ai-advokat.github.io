@@ -3,7 +3,7 @@
    No extra AI provider, local storage, transmission of user content or automatic conversations. */
 (function(){
   'use strict';
-  var BOT_URL='https://ai-advokat-github-io.aiadvokat16.workers.dev/bot/';
+  var BOT_URL=(location.hostname.endsWith('.workers.dev') || location.hostname==='localhost' || location.hostname==='127.0.0.1') ? location.origin+'/bot/' : 'https://ai-advokat-github-io.aiadvokat16.workers.dev/bot/';
   function boot(){
     var launch=document.getElementById('academyChatLaunch');
     var dialog=document.getElementById('academyChatDialog');
@@ -13,6 +13,8 @@
     var full=document.getElementById('academyChatFullLink');
     if(!launch||!dialog||!hero||!close||!mount||!full)return;
     full.href=BOT_URL;
+    var heroLink=document.getElementById('academyChatFullHero');
+    if(heroLink)heroLink.href=BOT_URL;
     var loaded=false;
     function open(){
       // Never create a second bot on pages where the primary LexNova widget already exists.
