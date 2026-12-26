@@ -76,3 +76,10 @@ test('R77 exact review branch stamps without widening production',t=>{
   assert.equal(r.status,0,r.stderr);
   assert.ok(f.body().includes(JSON.stringify(f.sha)));
 });
+
+test('R78 exact review branch stamps without widening production',t=>{
+ const f=fixture(t);
+ const r=f.run({WORKERS_CI_BRANCH:'review/r78-release-gates-20261226'});
+ assert.equal(r.status,0,r.stderr);
+ assert.match(f.body(),new RegExp('RUNTIME_RELEASE_SHA = "'+f.sha+'"'));
+});
