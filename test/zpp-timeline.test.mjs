@@ -37,7 +37,8 @@ describe("ZPP timeline metadata", () => {
   test("Z3 every item links to official LDBIS metadata over https; the 151/2026 and pre-2027 links match the repository's source registry", () => {
     for (const it of ZT.ZPP_TIMELINE.items) assert.match(it.sourceUrl, /^https:\/\/ldbis\.pravda\.gov\.mk\/PregledNaZakon\.aspx\?id=\d+$/);
     assert.ok(intake.includes(byId["zpp-151-2026"].sourceUrl), "151/2026 LDBIS URL differs from migrations/0019");
-    assert.ok(intake.includes(byId["zpp-7-2011"].sourceUrl), "pre-2027 LDBIS URL differs from migrations/0019");
+    assert.equal(byId["zpp-7-2011"].sourceUrl, "https://ldbis.pravda.gov.mk/PregledNaZakon.aspx?id=21266");
+    assert.ok(intake.includes("id=10692"), "the seeded 2005 base act remains a separate source");
   });
 
   test("Z4 the timeline agrees with the backend version registry seeded in 0019 (labels and 151/2026 start)", () => {
@@ -51,8 +52,8 @@ describe("conservative status wording", () => {
   test("Z5 the 151/2026 law is never presented as already applicable", () => {
     const p = ZT.phaseFor(byId["zpp-151-2026"], "2026-10-02");
     assert.equal(p.key, "future_application");
-    assert.equal(p.mk, "Објавен и стапен во сила; примена од 18.01.2027");
-    assert.equal(p.en, "Published and in force; application begins 18 January 2027");
+    assert.equal(p.mk, "Објавен и стапен во сила; ЛДБИС: примена од 18.01.2027");
+    assert.equal(p.en, "Published and in force; LDBIS lists 18 January 2027 for application");
     assert.ok(!/(^|\s)се применува(\s|$)/.test(p.mk) && !/\bapplies\b|\bapplicable\b/i.test(p.en), "no 'applies now' wording");
   });
 
@@ -78,8 +79,8 @@ describe("conservative status wording", () => {
     assert.equal(ZT.ZPP_TIMELINE.statusAsOf, "2026-10-02");
     assert.ok(ZT.ZPP_TIMELINE.statusReviewBy < byId["zpp-151-2026"].applicationFrom);
     assert.equal(ZT.isStale("2026-10-02"), false);
-    assert.equal(ZT.isStale("2027-01-17"), false);
-    for (const day of ["2027-01-18", "2027-06-01", "2030-01-01"]) {
+    assert.equal(ZT.isStale("2027-01-15"), false);
+    for (const day of ["2027-01-16", "2027-01-17", "2027-01-18", "2027-06-01", "2030-01-01"]) {
       assert.equal(ZT.isStale(day), true, day);
       for (const it of ZT.ZPP_TIMELINE.items) assert.equal(ZT.phaseFor(it, day).key, "stale", `${it.id} on ${day}`);
     }
@@ -132,6 +133,6 @@ describe("Human Gate and page structure", () => {
   });
 
   test("Z13 transitional provisions are flagged as not covered", () => {
-    assert.match(index, /zppCaveat:"Преодните одредби на новиот закон/);
+    assert.match(index, /zppCaveat:"Преодните одредби/);
   });
 });

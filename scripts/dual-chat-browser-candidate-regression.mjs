@@ -70,7 +70,8 @@ try{
     });
     const browserErrors=[];
     page.on("pageerror",error=>browserErrors.push(String(error?.message||error).slice(0,250)));
-    await page.route("https://ai-advokat-github-io.aiadvokat16.workers.dev/**",async route=>{
+    await page.route("https://ai-advokat-github-io.aiadvokat16.workers.dev/**",route=>route.abort());
+    await page.route(origin+"/api/**",async route=>{
       const req=route.request(),url=req.url();
       if(new URL(url).pathname==="/api/voice/transcribe"){
         const headers={"access-control-allow-origin":"*","access-control-allow-methods":"POST, OPTIONS","access-control-allow-headers":"content-type,x-voice-language"};

@@ -51,7 +51,8 @@ try{
     let activeTranslationRequests=0;
     let peakTranslationRequests=0;
     let manualRetry=false;
-    await page.route("https://ai-advokat-github-io.aiadvokat16.workers.dev/**",async route=>{
+    await page.route("https://ai-advokat-github-io.aiadvokat16.workers.dev/**",route=>route.abort());
+    await page.route(origin+"/api/**",async route=>{
       const req=route.request(),url=req.url();
       if(!url.includes("/api/ui-translate")){
         await route.fulfill({status:503,contentType:"application/json",headers:{"access-control-allow-origin":"*"},body:'{"ok":false,"error":"fixture_unavailable"}'});

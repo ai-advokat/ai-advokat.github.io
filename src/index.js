@@ -1,4 +1,6 @@
 import { RUNTIME_RELEASE_SHA } from "./runtime-release-id.js";
+const PUBLIC_CURRENT_LAW_WATCH_URL="https://ai-advokat.github.io/data/mk-current-law-watch-latest.json";
+import { namesZpp, zppReviewHold } from "./zpp-review-gate.js";
 import { runVoiceTranscriptionAI, voiceTranscriptionRetryAfterSeconds } from "./voice-transcription-provider.js";
 import { handleLegalAlarm } from "./legal-alarm.js";
 import {
@@ -3222,6 +3224,8 @@ async function zkpJudgmentTaxonomyFastLane(env,q){
 
 /** Resolves exactly one version and loads only its articles, or returns a controlled error. */
 async function loadResolvedCorpus(env, instrument, {date=null}={}) {
+  const review=env.R75_ZPP_REVIEW==="true" ? zppReviewHold(instrument.canonical_key,date) : null;
+  if(review) return review;
   const decision=await resolveInstrumentVersion(env,instrument.id,{date});
   if(!decision.ok) return decision;
   const rows=await loadInstrumentArticles(env,instrument.id,decision.versionId);
@@ -3416,6 +3420,8 @@ async function findRelevantArticlesForChat(env,instrumentKey,q,limit=5,{date=nul
   if(!instrumentKey || instrumentKey==="auto") return {instrument:null,articles:[],reason:"instrument_required"};
   const instrument=await getInstrument(env,instrumentKey);
   if(!instrument) return {instrument:null,articles:[],reason:"instrument_not_found"};
+  const review=env.R75_ZPP_REVIEW==="true" ? zppReviewHold(instrumentKey,date) : null;
+  if(review) return {instrument,articles:[],reason:review.error,versions:[],reviewHold:review};
   const decision=await resolveInstrumentVersion(env,instrument.id,{date});
   if(!decision.ok) return {instrument,articles:[],reason:decision.error,versions:decision.versions};
   const candidateRows=await loadInstrumentArticleCandidatesForChat(env,instrument.id,decision.versionId,q,{limit:48});
@@ -3542,6 +3548,7 @@ async function handleArticles(request, env, url) {
   // come from that single read-set, so they can never mix versions or disagree.
   const corpus=await loadResolvedCorpus(env,instrument,{date:dateCheck.date});
   if(!corpus.ok){
+    if(corpus.classification==="HOLD") return json(request,{...corpus,instrument:{canonicalKey:instrument.canonical_key,title:instrument.title}},409);
     return json(request,{
       ok:false,error:corpus.error,message:VERSION_ERROR_MESSAGES[corpus.error] || null,
       instrument:{canonicalKey:instrument.canonical_key,title:instrument.title},versions:corpus.versions
@@ -7131,6 +7138,10 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
     },422);
   }
 
+  // Free-form conversational dates are not verified procedural facts.
+  if(env.R75_ZPP_REVIEW==="true"&&(namesZpp(payload.instrument)||namesZpp(routingQuery))){
+    return json(request,{...zppReviewHold("mk:zpp"),privacy:{providerCalled:false,quotaConsumed:false}},409);
+  }
   const guideDocumentCheck=await validateGuideDocuments(request,env,payload.guideDocuments);
   if(!guideDocumentCheck.ok) return json(request,{ok:false,error:guideDocumentCheck.error},400);
 
@@ -8599,6 +8610,19 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
     // The fallback must stay bounded: no external web tools and no second
     // provider retry for anonymous FREE traffic.
     webRequested=false;
+  }
+
+  // The preliminary exact-article hint is not authorization for paid inference.
+  // Re-check the actual source-first result after mission routing. Only the
+  // explicitly bounded Workers capacity handoff may reach OpenAI for FREE.
+  if(!membership && !canonicalExactArticleSourceFirst && !freeCapacityHandoff){
+    await releaseMonthlyQuota(env,{subject,period});
+    return json(request,{
+      ok:false,
+      error:"free_provider_unavailable",
+      message:"FREE режимот нема потврден изворен одговор или достапен одобрен provider. Барањето не е пренасочено кон платен модел.",
+      runtime:{provider:"workers_ai_free",state:"unavailable",paidFallback:false}
+    },503);
   }
 
   const configuredProfessionalBudget=Number(env?.PROFESSIONAL_REQUEST_BUDGET_MS||160000);
@@ -11430,7 +11454,7 @@ async function handleCapabilities(request, env) {
   });
 }
 
-function withSecurityHeaders(response, { allowAcademyBotFrame = false } = {}) {
+function withSecurityHeaders(response, { allowAcademyBotFrame = false, allowPreviewWatch = false } = {}) {
   const headers = new Headers(response.headers);
   headers.set("X-Content-Type-Options", "nosniff");
   headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
@@ -11445,7 +11469,7 @@ function withSecurityHeaders(response, { allowAcademyBotFrame = false } = {}) {
   const frameAncestors = allowAcademyBotFrame ? "https://ai-advokat.github.io" : "'none'";
   headers.set(
     "Content-Security-Policy",
-    `default-src 'self'; img-src 'self' data: https://www.google-analytics.com https://*.google-analytics.com; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://challenges.cloudflare.com; connect-src 'self' https://ai-advokat-github-io.aiadvokat16.workers.dev https://www.google-analytics.com https://*.google-analytics.com; font-src 'self' data:; object-src 'none'; media-src 'none'; frame-src https://challenges.cloudflare.com; base-uri 'none'; frame-ancestors ${frameAncestors}; form-action 'self' mailto:; upgrade-insecure-requests`
+    `default-src 'self'; img-src 'self' data: https://www.google-analytics.com https://*.google-analytics.com; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://challenges.cloudflare.com; connect-src 'self' https://ai-advokat-github-io.aiadvokat16.workers.dev https://www.google-analytics.com https://*.google-analytics.com${allowPreviewWatch ? ' '+PUBLIC_CURRENT_LAW_WATCH_URL : ''}; font-src 'self' data:; object-src 'none'; media-src 'none'; frame-src https://challenges.cloudflare.com; base-uri 'none'; frame-ancestors ${frameAncestors}; form-action 'self' mailto:; upgrade-insecure-requests`
   );
 
   return new Response(response.body, {
@@ -11997,8 +12021,16 @@ async function handleUiTranslation(request,env){
   }
 }
 
+// The review preview can verify bindings, static files, and dated corpus reads.
+// Protect this public stage before routing or side effects, even if the build omits its flag.
+function r75ReadOnlyPreview(env,url) {
+  return env?.R75_PREVIEW_READ_ONLY === "true" ||
+    (url != null && /^[a-z0-9][a-z0-9-]*-ai-advokat-staging[.]aiadvokat16[.]workers[.]dev$/.test(url.hostname));
+}
+
 export default {
   async scheduled(controller, env, ctx) {
+    if(r75ReadOnlyPreview(env)) return;
     const run=async()=>{
       try{
         const {result,storage}=await refreshJusticeDailySnapshot(env,{now:new Date(controller?.scheduledTime||Date.now())});
@@ -12031,10 +12063,23 @@ export default {
       return json(request,{ok:false,error:"uat_ingress_denied"},404);
     }
 
+    const r75ReadOnly=r75ReadOnlyPreview(env,url);
+    if(r75ReadOnly){
+      const read=request.method==="GET"||request.method==="HEAD";
+      const api=url.pathname==="/api"||url.pathname.startsWith("/api/");
+      const diagnostic=url.pathname==="/api/health"||url.pathname==="/api/articles";
+      if(request.method==="OPTIONS"&&diagnostic){
+        return new Response(null,{status:204,headers:corsHeaders(request)});
+      }
+      if(!read||(api&&!diagnostic)){
+        return json(request,{ok:false,error:"preview_read_only"},403);
+      }
+    }
+
     if (url.pathname.startsWith("/api/legal-alarm/")) return handleLegalAlarm(request, env);
 
     // Opportunistic cleanup of expired rate-limit windows (~1% of API calls).
-    if (url.pathname.startsWith("/api/") && env.DB && ctx?.waitUntil && Math.random() < 0.01) {
+    if (!r75ReadOnly && url.pathname.startsWith("/api/") && env.DB && ctx?.waitUntil && Math.random() < 0.01) {
       ctx.waitUntil(pruneRateLimitWindows(env).catch(() => {}));
     }
 
@@ -12049,7 +12094,10 @@ export default {
       const releaseRedirect=externalBotReleaseRedirect(request,url);
       if(releaseRedirect) return withSecurityHeaders(releaseRedirect, { allowAcademyBotFrame: eligibleAcademyBotFrame(request, releaseRedirect) });
       const assetResponse = await env.ASSETS.fetch(request);
-      return withSecurityHeaders(assetResponse, { allowAcademyBotFrame: eligibleAcademyBotFrame(request, assetResponse) });
+      return withSecurityHeaders(assetResponse, {
+        allowAcademyBotFrame: eligibleAcademyBotFrame(request, assetResponse),
+        allowPreviewWatch:r75ReadOnly&&env.R75_WATCH_PREVIEW==="true"&&["/consolidator/","/consolidator/index.html"].includes(url.pathname)
+      });
     }
 
     if (url.pathname === "/api/health") {
@@ -12066,6 +12114,7 @@ export default {
         releaseSha: RUNTIME_RELEASE_SHA,
         publicMode: "read_only",
         humanGate: true,
+        ...(r75ReadOnly?{previewReadOnly:true,workersAiBound:typeof env.AI?.run==="function"}:{}),
         database
       }, ready ? 200 : 503);
     }

@@ -1,0 +1,191 @@
+{
+  "kind": "synthetic",
+  "revision": "1234567890abcdef1234567890abcdef12345678",
+  "preview": {
+    "status": "PASS",
+    "revision": "1234567890abcdef1234567890abcdef12345678",
+    "checkedAt": "2026-12-20T09:00:00Z",
+    "ref": "synthetic:preview",
+    "bodySha": "1234567890abcdef1234567890abcdef12345678",
+    "headerSha": "1234567890abcdef1234567890abcdef12345678"
+  },
+  "d1Isolation": {
+    "status": "PASS",
+    "revision": "1234567890abcdef1234567890abcdef12345678",
+    "checkedAt": "2026-12-20T09:00:00Z",
+    "ref": "synthetic:preview-test-d1",
+    "certifiedBy": "Synthetic reviewer",
+    "bindingRef": "synthetic:binding",
+    "bindingIsTestOnly": true,
+    "productionBindingExcluded": true
+  },
+  "pages": {
+    "status": "PASS",
+    "revision": "1234567890abcdef1234567890abcdef12345678",
+    "checkedAt": "2026-12-20T09:00:00Z",
+    "ref": "synthetic:pages",
+    "deploymentSha": "1234567890abcdef1234567890abcdef12345678",
+    "renderedSha": "1234567890abcdef1234567890abcdef12345678",
+    "completeInventory": true,
+    "assets": [
+      {
+        "path": "/app.js",
+        "expectedSha256": "abababababababababababababababababababababababababababababababab",
+        "observedSha256": "abababababababababababababababababababababababababababababababab"
+      }
+    ]
+  },
+  "zpp": {
+    "status": "PASS",
+    "revision": "1234567890abcdef1234567890abcdef12345678",
+    "checkedAt": "2026-12-20T09:00:00Z",
+    "ref": "synthetic:zpp",
+    "articles": {
+      "184": {
+        "status": "PASS",
+        "revision": "1234567890abcdef1234567890abcdef12345678",
+        "checkedAt": "2026-12-20T09:00:00Z",
+        "ref": "synthetic:zpp-184",
+        "originalBytesSha256": "abababababababababababababababababababababababababababababababab",
+        "originalSourceRef": "synthetic:source-184",
+        "reviewedBy": "Synthetic reviewer",
+        "reviewedAt": "2026-12-20T09:00:00Z",
+        "datedTests": [
+          {
+            "status": "PASS",
+            "revision": "1234567890abcdef1234567890abcdef12345678",
+            "checkedAt": "2026-12-20T09:00:00Z",
+            "ref": "synthetic:dated-184",
+            "asOf": "2026-12-19"
+          }
+        ]
+      },
+      "274": {
+        "status": "PASS",
+        "revision": "1234567890abcdef1234567890abcdef12345678",
+        "checkedAt": "2026-12-20T09:00:00Z",
+        "ref": "synthetic:zpp-274",
+        "originalBytesSha256": "abababababababababababababababababababababababababababababababab",
+        "originalSourceRef": "synthetic:source-274",
+        "reviewedBy": "Synthetic reviewer",
+        "reviewedAt": "2026-12-20T09:00:00Z",
+        "datedTests": [
+          {
+            "status": "PASS",
+            "revision": "1234567890abcdef1234567890abcdef12345678",
+            "checkedAt": "2026-12-20T09:00:00Z",
+            "ref": "synthetic:dated-274",
+            "asOf": "2026-12-19"
+          }
+        ]
+      },
+      "322": {
+        "status": "PASS",
+        "revision": "1234567890abcdef1234567890abcdef12345678",
+        "checkedAt": "2026-12-20T09:00:00Z",
+        "ref": "synthetic:zpp-322",
+        "originalBytesSha256": "abababababababababababababababababababababababababababababababab",
+        "originalSourceRef": "synthetic:source-322",
+        "reviewedBy": "Synthetic reviewer",
+        "reviewedAt": "2026-12-20T09:00:00Z",
+        "datedTests": [
+          {
+            "status": "PASS",
+            "revision": "1234567890abcdef1234567890abcdef12345678",
+            "checkedAt": "2026-12-20T09:00:00Z",
+            "ref": "synthetic:dated-322",
+            "asOf": "2026-12-19"
+          }
+        ]
+      }
+    }
+  },
+  "provider": {
+    "status": "PASS",
+    "revision": "1234567890abcdef1234567890abcdef12345678",
+    "checkedAt": "2026-12-20T09:00:00Z",
+    "ref": "synthetic:provider",
+    "tests": {
+      "FINAL20": {
+        "status": "PASS",
+        "revision": "1234567890abcdef1234567890abcdef12345678",
+        "checkedAt": "2026-12-20T09:00:00Z",
+        "ref": "synthetic:test-FINAL20",
+        "realProvider": true,
+        "mock": false,
+        "providerRef": "synthetic:provider",
+        "passedCases": 20,
+        "acceptanceCases": 20
+      },
+      "R3": {
+        "status": "PASS",
+        "revision": "1234567890abcdef1234567890abcdef12345678",
+        "checkedAt": "2026-12-20T09:00:00Z",
+        "ref": "synthetic:test-R3",
+        "realProvider": true,
+        "mock": false,
+        "providerRef": "synthetic:provider"
+      },
+      "botA": {
+        "status": "PASS",
+        "revision": "1234567890abcdef1234567890abcdef12345678",
+        "checkedAt": "2026-12-20T09:00:00Z",
+        "ref": "synthetic:test-botA",
+        "realProvider": true,
+        "mock": false,
+        "providerRef": "synthetic:provider"
+      },
+      "botB": {
+        "status": "PASS",
+        "revision": "1234567890abcdef1234567890abcdef12345678",
+        "checkedAt": "2026-12-20T09:00:00Z",
+        "ref": "synthetic:test-botB",
+        "realProvider": true,
+        "mock": false,
+        "providerRef": "synthetic:provider"
+      },
+      "translation": {
+        "status": "PASS",
+        "revision": "1234567890abcdef1234567890abcdef12345678",
+        "checkedAt": "2026-12-20T09:00:00Z",
+        "ref": "synthetic:test-translation",
+        "realProvider": true,
+        "mock": false,
+        "providerRef": "synthetic:provider"
+      },
+      "microphone": {
+        "status": "PASS",
+        "revision": "1234567890abcdef1234567890abcdef12345678",
+        "checkedAt": "2026-12-20T09:00:00Z",
+        "ref": "synthetic:test-microphone",
+        "realProvider": true,
+        "mock": false,
+        "providerRef": "synthetic:provider"
+      }
+    }
+  },
+  "zip": {
+    "status": "PASS",
+    "revision": "1234567890abcdef1234567890abcdef12345678",
+    "checkedAt": "2026-12-20T09:00:00Z",
+    "ref": "synthetic:zip",
+    "sha256": "abababababababababababababababababababababababababababababababab",
+    "cleanExtract": true,
+    "smokeFromExtract": true,
+    "smoke": {
+      "status": "PASS",
+      "revision": "1234567890abcdef1234567890abcdef12345678",
+      "checkedAt": "2026-12-20T09:00:00Z",
+      "ref": "synthetic:zip-smoke"
+    }
+  },
+  "approval": {
+    "status": "PASS",
+    "revision": "1234567890abcdef1234567890abcdef12345678",
+    "checkedAt": "2026-12-20T09:10:00Z",
+    "ref": "synthetic:approval",
+    "approvedBy": "Synthetic reviewer",
+    "decision": "APPROVE_EXACT_RELEASE",
+    "zipSha256": "abababababababababababababababababababababababababababababababab"
+  }
+}

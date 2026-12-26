@@ -13,7 +13,11 @@ import {
 } from "../src/case-export.js";
 
 export const CASEPILOT_EXPORT_CLIENT_VERSION="1.0.0";
-export const DEFAULT_CASE_EXPORT_API="https://ai-advokat-github-io.aiadvokat16.workers.dev";
+export function resolveCaseExportApi(loc=globalThis.location){
+  if(loc && (loc.hostname.endsWith(".workers.dev") || loc.hostname==="localhost" || loc.hostname==="127.0.0.1")) return loc.origin;
+  return "https://ai-advokat-github-io.aiadvokat16.workers.dev";
+}
+export const DEFAULT_CASE_EXPORT_API=resolveCaseExportApi();
 
 function blobDownload(blob,filename){
   const url=URL.createObjectURL(blob);

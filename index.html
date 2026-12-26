@@ -1469,6 +1469,8 @@
 
 
 </style>
+  <link rel="stylesheet" href="/assets/zoki-simple-view.css?v=20261219-r73">
+  <script defer src="/assets/zoki-simple-view.js?v=20261219-r73"></script>
 </head>
 
 <body>
@@ -1938,9 +1940,9 @@
           <b id="zppEifTitle" data-i18n="zppEifTitle">Стапување во сила ≠ почеток на примена</b>
           <p data-i18n="zppEif1">Законот стапува во сила кога станува дел од правниот поредок, по објавувањето во Службен весник. Почетокот на примена е денот од кој неговите одредби навистина се применуваат.</p>
           <p data-i18n="zppEif2">Тие два датума може да се разликуваат: законот може да биде во сила, а да се применува подоцна, за да има време за подготовка на судовите и странките.</p>
-          <p data-i18n="zppEif3">Пример: новиот ЗПП (151/2026) е објавен на 08.07.2026, стапи во сила на 16.07.2026, а се применува од 18.01.2027. Според официјалните метаподатоци, дотогаш се применува претходната патека (пречистениот текст 7/2011 со измената 124/2015).</p>
+          <p data-i18n="zppEif3">ЛДБИС наведува 18.01.2027 како почеток на примена за ЗПП (151/2026). Законот е објавен на 08.07.2026 и стапил во сила на 16.07.2026. Точниот календарски датум бара правна потврда.</p>
         </aside>
-        <p class="help" data-i18n="zppCaveat">Преодните одредби на новиот закон (на пр. за постапки започнати пред 18.01.2027) не се прикажани овде — проверете ги во официјалниот текст. Приказот е информативен и не е правен совет.</p>
+        <p class="help" data-i18n="zppCaveat">Преодните одредби (чл. 517–519) бараат проверка на првостепената одлука и евентуалното подоцнежно укинување. Споредбени одредби (стар → нов број): 184 → 183, 274 → 284, 322 → 342. Броевите не се автоматска замена. Ова не е правен совет.</p>
       </section>
     </div>
   </section>
@@ -2026,6 +2028,7 @@
               </div>
             </div>
             <div class="ai-chat-top-actions">
+              <button class="zoki-view-toggle" data-zoki-view-toggle type="button" aria-pressed="false">Едноставен приказ</button>
               <a class="ai-chat-topbtn ai-chat-language-launch" href="#aiChatLanguage" aria-label="Translator со 33 јазици" title="Translator · 33 јазици" style="width:auto;min-width:max-content;padding:0 10px;text-decoration:none;font-weight:850">🌍 33 јазици</a>
               <button class="ai-chat-topbtn ai-workspace-evidence-toggle" id="aiWorkspaceEvidenceToggle" type="button" aria-label="Отвори извори и проверка" title="Извори и проверка">▤</button>
               <button class="ai-chat-topbtn" id="aiChatNew" type="button" aria-label="Нов разговор" title="Нов разговор">＋</button>
@@ -2036,6 +2039,7 @@
                   <button class="ai-chat-menu-action" id="aiChatMenuNew" type="button">＋ Нов разговор</button>
                   <button class="ai-chat-menu-action" id="aiChatExportConversation" type="button">⇩ Преземи разговор (.txt)</button>
                   <button class="ai-chat-menu-action" id="aiChatMaterialsTop" type="button">◫ Материјали и алатки</button>
+                  <a class="ai-chat-menu-action ai-chat-menu-link" href="/consolidator/" target="_blank" rel="noopener noreferrer">Консолидатор v10.4</a>
                   <button class="ai-chat-menu-action" id="aiChatProfessionalAccess" type="button">✓ Професионален пристап</button>
                   <button class="ai-chat-menu-action" id="aiChatLogout" type="button">↪ Одјави се и заборави го пристапот</button>
                   <a class="ai-chat-menu-action ai-chat-menu-link" href="/professional-library/" target="_blank" rel="noopener noreferrer">◫ Материјали и библиотека ↗</a>
@@ -2995,7 +2999,7 @@
       coverageTitle:"Покриеност на корпусот", coverageText:"Закони со внесен текст член-по-член. Бројот на членови не значи дека текстот е потврден како тековен: статусот на верзијата се прикажува при секој одговор.", coverageLoading:"Се вчитува регистарот…",
       helpTitle:"Како да поставите прашање", help1:"Опишете го проблемот со свои зборови — на пример „ме повика полиција“, „сакам развод“ или „институцијата не ми одговара“.", help2:"Отворете го предложениот практичен водич; за анализа на конкретен закон наведете го законот, членот, поимот или рокот.", help3:"Ако законот има повеќе верзии (на пр. ЗПП), внесете датум.", help4:"Отворете ги прикажаните членови и официјалниот извор пред да се потпрете на одговорот.", help5:"Кога системот одбива да одговори (двосмислен закон, непозната верзија, тема без корпус), тоа е заштита — не грешка.", zkpGuideLink:"Водич за користење на Коментарот на ЗКП и базата →",
       layersTitle:"Слоеви на авторитет", layerLawsTag:"Слој 1–2 · Извор, член, верзија", layerCasesTag:"Слој 3 · Судска практика", layerEchrTag:"Слој 1 и 3 · Меѓународно", layerVersionsTag:"Слој 2 · Верзии", layerCitationsTag:"Проверка меѓу слоевите", layerDocumentsTag:"Работен простор", layerAnalysisTag:"Слој 4 · Стручна анализа", layerAiTag:"Слој 5 · AI синтеза", cardCitationsAction:"Отвори проверка →", cardDocsAction:"Што е планирано →",
-      zppLayerTag:"Слој 1–2 · Верзиски статус", zppTitle:"ЗПП · временска линија на верзиите", zppIntro:"Кој текст на Законот за парничната постапка се однесува на кој период — прикажано само од официјалните метаподатоци во LDBIS.", zppEifTitle:"Стапување во сила ≠ почеток на примена", zppEif1:"Законот стапува во сила кога станува дел од правниот поредок, по објавувањето во Службен весник. Почетокот на примена е денот од кој неговите одредби навистина се применуваат.", zppEif2:"Тие два датума може да се разликуваат: законот може да биде во сила, а да се применува подоцна, за да има време за подготовка на судовите и странките.", zppEif3:"Пример: новиот ЗПП (151/2026) е објавен на 08.07.2026, стапи во сила на 16.07.2026, а се применува од 18.01.2027. Според официјалните метаподатоци, дотогаш се применува претходната патека (пречистениот текст 7/2011 со измената 124/2015).", zppCaveat:"Преодните одредби на новиот закон (на пр. за постапки започнати пред 18.01.2027) не се прикажани овде — проверете ги во официјалниот текст. Приказот е информативен и не е правен совет.",
+      zppLayerTag:"Слој 1–2 · Верзиски статус", zppTitle:"ЗПП · временска линија на верзиите", zppIntro:"Кој текст на Законот за парничната постапка се однесува на кој период — прикажано само од официјалните метаподатоци во LDBIS.", zppEifTitle:"Стапување во сила ≠ почеток на примена", zppEif1:"Законот стапува во сила кога станува дел од правниот поредок, по објавувањето во Службен весник. Почетокот на примена е денот од кој неговите одредби навистина се применуваат.", zppEif2:"Тие два датума може да се разликуваат: законот може да биде во сила, а да се применува подоцна, за да има време за подготовка на судовите и странките.", zppEif3:"ЛДБИС наведува 18.01.2027 како почеток на примена за ЗПП (151/2026). Законот е објавен на 08.07.2026 и стапил во сила на 16.07.2026. Точниот календарски датум бара правна потврда.", zppCaveat:"Преодните одредби (чл. 517–519) бараат проверка на првостепената одлука и евентуалното подоцнежно укинување. Споредбени одредби (стар → нов број): 184 → 183, 274 → 284, 322 → 342. Броевите не се автоматска замена. Ова не е правен совет.",
       askReady:"AI Advokat го обработува прашањето преку правниот корпус за {jurisdiction} и мора да покаже извори, применливи норми, ограничувања на верзијата и човечка контрола.",
       askEmpty:"Внесете правно прашање. Порталот намерно не генерира правни заклучоци без прашање и извори."
     },
@@ -3047,7 +3051,7 @@
       coverageTitle:"Corpus coverage", coverageText:"Laws with article-by-article text. An article count does not mean the text is verified as current: the version status is shown with every answer.", coverageLoading:"Loading registry…",
       helpTitle:"How to ask a question", help1:"Name the law (abbreviation or title) or choose it from the list.", help2:"Ask about a specific article, concept, deadline or obligation.", help3:"If the law has several versions (e.g. ZPP), enter a date.", help4:"Open the cited articles and the official source before relying on the answer.", help5:"When the system declines to answer (ambiguous law, unknown version, topic without corpus), that is a safeguard — not an error.", zkpGuideLink:"Guide to using the ZKP Commentary and database →",
       layersTitle:"Layers of authority", layerLawsTag:"Layer 1–2 · Source, article, version", layerCasesTag:"Layer 3 · Case law", layerEchrTag:"Layer 1 and 3 · International", layerVersionsTag:"Layer 2 · Versions", layerCitationsTag:"Cross-layer check", layerDocumentsTag:"Workspace", layerAnalysisTag:"Layer 4 · Professional analysis", layerAiTag:"Layer 5 · AI synthesis", cardCitationsAction:"Open audit →", cardDocsAction:"What is planned →",
-      zppLayerTag:"Layer 1–2 · Version status", zppTitle:"ZPP · version timeline", zppIntro:"Which text of the Law on Civil Procedure relates to which period — shown only from the official LDBIS metadata.", zppEifTitle:"Entry into force ≠ start of application", zppEif1:"A law enters into force when it becomes part of the legal order, after publication in the Official Gazette. The start of application is the day from which its provisions actually apply.", zppEif2:"The two dates can differ: a law can be in force but apply later, to give courts and parties time to prepare.", zppEif3:"Example: the new ZPP (151/2026) was published on 8 July 2026, entered into force on 16 July 2026 and applies from 18 January 2027. According to the official metadata, the previous track (the 7/2011 consolidated text with the 124/2015 amendment) applies until then.", zppCaveat:"The transitional provisions of the new law (e.g. for proceedings started before 18 January 2027) are not shown here — check them in the official text. This is information, not legal advice.",
+      zppLayerTag:"Layer 1–2 · Version status", zppTitle:"ZPP · version timeline", zppIntro:"Which text of the Law on Civil Procedure relates to which period — shown only from the official LDBIS metadata.", zppEifTitle:"Entry into force ≠ start of application", zppEif1:"A law enters into force when it becomes part of the legal order, after publication in the Official Gazette. The start of application is the day from which its provisions actually apply.", zppEif2:"The two dates can differ: a law can be in force but apply later, to give courts and parties time to prepare.", zppEif3:"LDBIS lists 18 January 2027 as the start of application of ZPP (151/2026). It was published on 8 July 2026 and entered into force on 16 July 2026. The exact calendar date requires legal verification.", zppCaveat:"Under Articles 517–519, check the first-instance decision and whether it was later set aside. Related provisions (old → new): 184 → 183, 274 → 284, 322 → 342. These are not automatic substitutions. This is not legal advice.",
       askReady:"AI Advokat processes the question through the legal corpus for {jurisdiction} and must expose sources, applicable rules, version limitations and the Human Gate.",
       askEmpty:"Enter a legal question. The portal deliberately does not generate legal conclusions without a question and sources."
     }
@@ -3068,7 +3072,7 @@
   })();
   let lang = siteLanguage==="en" ? "en" : "mk";
 
-  const API_BASE = location.hostname.endsWith("workers.dev")
+  const API_BASE = (location.hostname.endsWith(".workers.dev") || location.hostname==="localhost" || location.hostname==="127.0.0.1")
     ? location.origin
     : "https://ai-advokat-github-io.aiadvokat16.workers.dev";
   const $ = s => document.querySelector(s);
@@ -4447,13 +4451,13 @@
       el("div",{class:"zppTrack"},
         el("b",{text:T("Патека пред 2027: 7/2011 + 124/2015","Pre-2027 track: 7/2011 + 124/2015")}),
         stale ? T("Повторна проверка е потребна.","Re-check required.")
-          : T(`Се применува до почетокот на примената на 151/2026 (${ZT.formatDate(next.applicationFrom,"mk")}). Не е потврдена како тековен пречистен текст. човечка контрола: ${gate}.`,
-              `Applies until 151/2026 begins to apply (${ZT.formatDate(next.applicationFrom,"en")}). Not confirmed as a current consolidated text. човечка контрола: ${gate}.`)),
+          : T(`ЛДБИС наведува ${ZT.formatDate(next.applicationFrom,"mk")} за почетокот на примена на 151/2026. Не е потврдена како тековен пречистен текст. човечка контрола: ${gate}.`,
+              `LDBIS lists ${ZT.formatDate(next.applicationFrom,"en")} as the start of application of 151/2026. Not confirmed as a current consolidated text. човечка контрола: ${gate}.`)),
       el("div",{class:"zppTrack"},
         el("b",{text:T("Патека од 2027: 151/2026","2027 track: 151/2026")}),
         stale ? T("Повторна проверка е потребна.","Re-check required.")
-          : T(`Објавен и стапен во сила; примена од ${ZT.formatDate(next.applicationFrom,"mk")}. Сè уште не се применува. човечка контрола: ${gate}.`,
-              `Published and in force; application begins ${ZT.formatDate(next.applicationFrom,"en")}. Not yet applicable. човечка контрола: ${gate}.`)));
+          : T(`ЛДБИС: почеток на примена ${ZT.formatDate(next.applicationFrom,"mk")}. Потребна е правна потврда. човечка контрола: ${gate}.`,
+              `LDBIS: start of application ${ZT.formatDate(next.applicationFrom,"en")}. Legal verification required. човечка контрола: ${gate}.`)));
   }
 
   function renderLayerLadder(){

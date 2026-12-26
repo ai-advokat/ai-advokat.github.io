@@ -31,7 +31,8 @@ async function exercise(localOrigin,entry){
   const context=await browser.newContext({locale:"mk-MK",serviceWorkers:"block",viewport:{width:1280,height:800}});
   const page=await context.newPage();
   let calls=0,apiPath=null;
-  await page.route(workerOrigin+"/**",async route=>{
+  await page.route(workerOrigin+"/**",route=>route.abort());
+  await page.route(localOrigin+"/api/**",async route=>{
     const request=route.request(),url=new URL(request.url()),pathname=url.pathname;
     if(request.method()==="POST" && ["/api/chat","/api/bot"].includes(pathname)){
       calls++;apiPath=pathname;

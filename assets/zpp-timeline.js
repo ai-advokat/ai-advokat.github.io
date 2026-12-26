@@ -23,9 +23,8 @@
     title: { mk: "Закон за парничната постапка", en: "Law on Civil Procedure" },
     short: { mk: "ЗПП", en: "ZPP" },
     statusAsOf: "2026-10-02",
-    // Last day on which the phase labels below are still correct without review:
-    // the day before the new law begins to apply.
-    statusReviewBy: "2027-01-17",
+    // Withdraw status labels before the disputed transition window.
+    statusReviewBy: "2027-01-15",
     items: Object.freeze([
       Object.freeze({
         id: "zpp-7-2011",
@@ -40,7 +39,7 @@
         track: "pre2027",
         phase: "reference",
         sourceLabel: { mk: "LDBIS — официјални метаподатоци", en: "LDBIS — official metadata" },
-        sourceUrl: LDBIS + "10692"
+        sourceUrl: LDBIS + "21266"
       }),
       Object.freeze({
         id: "zpp-124-2015",
@@ -90,8 +89,8 @@
       noteEn: "Together with the 7/2011 consolidated text, this amendment forms the track that applies until the new law begins to apply."
     },
     future_application: {
-      mk: "Објавен и стапен во сила; примена од 18.01.2027",
-      en: "Published and in force; application begins 18 January 2027",
+      mk: "Објавен и стапен во сила; ЛДБИС: примена од 18.01.2027",
+      en: "Published and in force; LDBIS lists 18 January 2027 for application",
       noteMk: "Законот е во сила, но неговите одредби сè уште не се применуваат.",
       noteEn: "The law is in force, but its provisions do not apply yet."
     },
@@ -106,7 +105,7 @@
   const DATE_LABELS = Object.freeze({
     published: { mk: "Објавен", en: "Published" },
     entryIntoForce: { mk: "Стапил во сила", en: "Entered into force" },
-    applicationFrom: { mk: "Примена од", en: "Applicable from" },
+    applicationFrom: { mk: "Почеток на примена (според ЛДБИС)", en: "Start of application (as listed by LDBIS)" },
     terminationShownByLdbis: { mk: "Престанок (според LDBIS)", en: "Termination (as shown by LDBIS)" }
   });
 

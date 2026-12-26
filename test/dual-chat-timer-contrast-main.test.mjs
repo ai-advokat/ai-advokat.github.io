@@ -41,7 +41,8 @@ test("both bot clients report elapsed processing and do not mislabel failure",()
 test("Academy reuses external Worker bot; no third bot or timer requests",()=>{
  const html=read("academy/index.html");
  assert.match(html,/academyChatFrame/);
- assert.match(html,/workers\.dev\/bot\//);
+ assert.match(html,/id="academyChatFullHero" href="\/bot\/"/);
+ assert.match(read("assets/academy-ai-advokat-chat.js"),/workers\.dev\/bot\//);
  assert.doesNotMatch(timer,/fetch\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage/);
 });
 test("external high contrast style is last and both themes are readable",()=>{

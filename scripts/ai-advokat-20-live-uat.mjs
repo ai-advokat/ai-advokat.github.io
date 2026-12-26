@@ -67,11 +67,21 @@ async function post(path,body,headers={}){
   }
 }
 
-export function assess(tc,res,{professional=false,expectedSha=null}={}){
+export function assess(tc,res,{professional=false,expectedSha=null,freeSurface=false}={}){
   const hard=[], quality=[];
   const d=res.data;
   if(expectedSha && res.releaseSha!==expectedSha) hard.push("worker_release_identity_mismatch");
+  if(expectedSha && !res.releaseSha) hard.push("worker_release_identity_missing");
   if(res.status!==200) hard.push("http_"+res.status);
+  if(freeSurface && d?.ok===true && d.provider==="openai"){
+    const recovery=d.providerRecovery;
+    if(recovery?.direction!=="workers_ai_to_openai" ||
+       recovery?.firstError!=="workers_ai_daily_capacity_exhausted" ||
+       recovery?.boundedAnonymousFallback!==true ||
+       recovery?.retryWebSearch!==false){
+      hard.push("free_openai_handoff_unverified");
+    }
+  }
   if(!d || d.ok!==true) hard.push("response_not_ok");
   if(!String(d?.answer||"").trim()) hard.push("empty_answer");
   if(professional && d?.ok===true && d?.legalGovernance?.engine!=="AI_ADVOKAT_LIOE_v1" && tc.expectedMission!=="GENERAL_BYPASS" && tc.expectGeneralBypass!==true) hard.push("lioe_engine_missing");
@@ -106,8 +116,8 @@ async function main(){
   const rows=[];
 for(const tc of freeCases){
   const res=await post("/api/chat",{q:tc.q,mode:"auto",webSearch:false,history:[],guideIds:[],guideDocuments:[],attachments:[]});
-  const a=assess(tc,res,{professional:false,expectedSha:EXPECTED_SHA});
-  rows.push({id:tc.id,surface:"FREE_INTERNAL",question:tc.q,status:res.status,releaseSha:res.releaseSha||null,latencyMs:res.ms,errorCode:res.data?.error||null,message:res.data?.message||null,failureDetail:res.data?.failureDetail||null,provider:res.data?.provider||null,model:res.data?.model||null,providerFallback:res.data?.providerFallback||null,missionProfile:res.data?.legalGovernance?.missionProfile||null,hardFailures:a.hard,qualityFindings:a.quality,answer:String(res.data?.answer||"").slice(0,700)});
+  const a=assess(tc,res,{professional:false,expectedSha:EXPECTED_SHA,freeSurface:true});
+  rows.push({id:tc.id,surface:"FREE_INTERNAL",question:tc.q,status:res.status,releaseSha:res.releaseSha||null,latencyMs:res.ms,errorCode:res.data?.error||null,message:res.data?.message||null,failureDetail:res.data?.failureDetail||null,provider:res.data?.provider||null,model:res.data?.model||null,providerFallback:res.data?.providerFallback||null,providerRecovery:res.data?.providerRecovery||null,missionProfile:res.data?.legalGovernance?.missionProfile||null,hardFailures:a.hard,qualityFindings:a.quality,answer:String(res.data?.answer||"").slice(0,700)});
   if(UAT_PACE_MS>0) await sleep(UAT_PACE_MS);
 }
 

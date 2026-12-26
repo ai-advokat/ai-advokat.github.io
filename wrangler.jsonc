@@ -3,6 +3,7 @@
   "name": "ai-advokat-github-io",
   "main": "./src/index.js",
   "compatibility_date": "2026-09-26",
+  "build": { "command": "node scripts/stamp-r75-build.mjs" },
   "preview_urls": true,
   "workers_dev": true,
   "routes": [
@@ -50,6 +51,8 @@
     }
   ],
   "previews": {
+    "ai": { "binding": "AI" },
+    "vars": { "R75_PREVIEW_READ_ONLY": "true", "R75_ZPP_REVIEW": "true", "R75_WATCH_PREVIEW": "true" },
     "d1_databases": [
       {
         "binding": "DB",

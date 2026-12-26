@@ -19,6 +19,11 @@ export const PUBLIC_ASSETS=Object.freeze([
   ["assets/ai-advokat-voice.mjs","/assets/ai-advokat-voice.mjs","pages-voice.mjs",["AI_ADVOCAT_VOICE_R4","getUserMedia","microphonePermissionErrorMessage","AI_ADVOCAT_VOICE_RESILIENCE_R5"]],
   ["assets/ai-advokat-chat.js","/assets/ai-advokat-chat.js","pages-root-chat.js",["cancelVoiceTurn","transcriptionEndpoint:CHAT_API_BASE"]],
   ["assets/standalone-bot.js","/assets/standalone-bot.js","pages-external-chat.js",["cancelVoiceTurn",'transcriptionEndpoint:base+"/api/voice/transcribe"']],
+  ["assets/zoki-simple-view.js","/assets/zoki-simple-view.js","pages-zoki-simple-view.js",["data-zoki-simple","data-zoki-view-toggle"]],
+  ["assets/zoki-simple-view.css","/assets/zoki-simple-view.css","pages-zoki-simple-view.css",["data-zoki-simple","aiChatEvidence"]],
+  ["academy/index.html","/academy/","pages-academy.html",["academyChatFullHero","academyChatFullLink"]],
+  ["assets/academy-ai-advokat-chat.js","/assets/academy-ai-advokat-chat.js","pages-academy-chat.js",["location.origin","mount.replaceChildren(frame)"]],
+  ["assets/casepilot-export.js","/assets/casepilot-export.js","pages-casepilot-export.js",["resolveCaseExportApi","downloadCasePilotExportFromApi"]],
   ["assets/ui-translation-pack.mjs","/assets/ui-translation-pack.mjs","pages-ui-translation-pack.mjs",["loadReviewedPublicUiPack","AI_ADVOCAT_PUBLIC_UI_TRANSLATION_PACK_V1"]]
 ]);
 const digest=bytes=>createHash("sha256").update(bytes).digest("hex");
