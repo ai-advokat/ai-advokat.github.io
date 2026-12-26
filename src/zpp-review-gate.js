@@ -5,7 +5,11 @@ const NAMED=/(?:^|[^\p{L}\p{N}])(?:зпп|zpp|закон(?:от)?\s+за\s+па�
 export const namesZpp=value=>NAMED.test(String(value??''));
 export function zppReviewHold(instrument,date=null){
   if(instrument!=='mk:zpp') return null;
-  const reference=typeof date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(date)?date:null;
+  let reference=null;
+  if(typeof date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(date)){
+    const t=Date.parse(date+'T00:00:00Z');
+    if(Number.isFinite(t)&&new Date(t).toISOString().slice(0,10)===date)reference=date;
+  }
   if(reference&&reference<QUARANTINE_FROM) return null;
   return {
     ok:false,error:reference?'zpp_transition_review_required':'zpp_reference_date_required',

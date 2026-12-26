@@ -1,0 +1,9 @@
+{
+  "schema": "R77_LOCAL_WORKFLOW_V1",
+  "documents": [
+    {"id":"SYNTHETIC-01","page":1,"text":"На 01.12.2026 е евидентиран настан. На 20.12.2026 е доставено известување. Во рок од 15 дена. Договор: плаќање на надоместок. Член 184. Ова е измислен тестен текст, а не правен извор."}
+  ],
+  "requiredClauses": ["payment","confidentiality","termination"],
+  "citations": [{"id":"CIT-01","documentId":"SYNTHETIC-01","literal":"Член 184"},{"id":"CIT-02","documentId":"SYNTHETIC-01","literal":"Член 999"}],
+  "controls": [{"id":"CTRL-01","documentId":"SYNTHETIC-01","literal":"плаќање"},{"id":"CTRL-02","documentId":"SYNTHETIC-01","literal":"потпис"}]
+}

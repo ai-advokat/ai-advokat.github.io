@@ -69,3 +69,10 @@ test('Wrangler registers the hook without changing preview guard',()=>{
   assert.equal(config.build.command,'node scripts/stamp-r75-build.mjs');
   assert.equal(config.previews.vars.R75_PREVIEW_READ_ONLY,'true');
 });
+
+test('R77 exact review branch stamps without widening production',t=>{
+  const f=fixture(t);
+  const r=f.run({WORKERS_CI_BRANCH:'review/r77-bounded-workflows-20261226'});
+  assert.equal(r.status,0,r.stderr);
+  assert.ok(f.body().includes(JSON.stringify(f.sha)));
+});
