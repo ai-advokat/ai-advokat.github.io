@@ -38,6 +38,7 @@ const close=()=>new Promise(resolve=>server.close(resolve));
 let browser;
 const evidence=[];
 const voiceEvidence=[];
+const localRecorderEvidence=[];
 try{
   await listen();
   const origin="http://127.0.0.1:"+server.address().port;
@@ -193,15 +194,35 @@ try{
     assert.match(String(lastRequest?.q||""),/полномошно/u);
     assert.equal(await page.evaluate(()=>window.__nativeVoiceProbe.states().filter(x=>x==="ended").length),3);
     voiceEvidence.push({bot:testcase.label,fixture:"native_chromium_virtual_device_mock_provider",nativeTracksEnded:await page.evaluate(()=>window.__nativeVoiceProbe.states().filter(x=>x==="ended").length),capturePayloads,cancelledBeforeUpload:true,lateUploadDiscarded:true,recovery:true,voiceUploads:voiceCalls,dictatedChatRequests:calls-2});
+    // The separate "Сними/Стоп/Преземи" local recorder must never call transcription.
+    const prefix=testcase.label==="internal"?"#aiChatRecord":"#record";
+    const start=page.locator(prefix+"Start"),stop=page.locator(prefix+"Stop"),download=page.locator(prefix+"Download");
+    await start.evaluate(el=>el.click()); // explicit local recording operation
+    await page.waitForFunction(()=>window.__nativeVoiceProbe.states().includes("live"),null,{timeout:10000});
+    assert.ok(await start.isDisabled());assert.ok(await stop.isEnabled());
+    await page.waitForTimeout(1000);
+    await stop.evaluate(el=>el.click());
+    await page.waitForFunction(selector=>!document.querySelector(selector)?.disabled,prefix+"Download",{timeout:10000});
+    const event=page.waitForEvent("download",{timeout:10000});
+    await download.evaluate(el=>el.click());
+    const result=await event;
+    const recordingBytes=await readFile(await result.path());
+    const magic=recordingBytes.subarray(0,4).toString("hex");
+    assert.ok(recordingBytes.length>64&&magic==="1a45dfa3","local download is not valid native WebM");
+    assert.equal(voiceCalls,2,"local recording incorrectly contacted transcription");
+    assert.equal(calls,3,"local recording incorrectly sent chat");
+    assert.equal(await page.evaluate(()=>window.__nativeVoiceProbe.states().filter(x=>x==="ended").length),4);
+    await result.delete();
+    localRecorderEvidence.push({bot:testcase.label,localDownloadBytes:recordingBytes.length,magic,nativeTracksEnded:4,providerCalls:0});
     await ctx.close();
   }
   console.log("NATIVE DEVICE DUAL-CHAT BROWSER PREFLIGHT: PASS");
   console.log("NATIVE MEDIARECORDER VIRTUAL DEVICE UI ACCEPTANCE: PASS");
-  console.log(JSON.stringify({evidence,voiceEvidence,abortedSlowGuides},null,2));
+  console.log(JSON.stringify({evidence,voiceEvidence,localRecorderEvidence,abortedSlowGuides},null,2));
 }catch(error){
   console.error("NATIVE DEVICE DUAL-CHAT BROWSER PREFLIGHT: FAIL");
   console.error(String(error?.stack||error));
-  console.error(JSON.stringify({evidence,voiceEvidence,abortedSlowGuides},null,2));
+  console.error(JSON.stringify({evidence,voiceEvidence,localRecorderEvidence,abortedSlowGuides},null,2));
   process.exitCode=1;
 }finally{
   if(browser)await browser.close().catch(()=>{});
