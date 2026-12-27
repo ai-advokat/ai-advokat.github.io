@@ -1,0 +1,53 @@
+name: R78 isolated Worker HTTP acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/r78-local-worker-http.yml"
+      - "scripts/r78-local-worker-http*"
+      - "test/r78-local-worker-http-smoke.test.mjs"
+      - "src/**"
+      - "migrations/**"
+      - "wrangler.staging.jsonc"
+      - "wrangler.preview-migrations.jsonc"
+      - "package-lock.json"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: r78-local-http-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  isolated-local-http:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install pinned local tooling
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Repository guards and harness contracts
+        run: |
+          npm run test:staging-safety
+          npm run test:staging-cicd-safety
+          node --test test/r78-local-worker-http-smoke.test.mjs
+      - name: Local-only Worker HTTP, with network namespace
+        shell: bash
+        run: |
+          set -euo pipefail
+          qa_home="$(mktemp -d "$RUNNER_TEMP/r78-qa-home-XXXXXX")"
+          trap 'rm -rf -- "$qa_home"' EXIT
+          echo "Checkout: $(git rev-parse HEAD)"
+          # Rehearsal runs as the unprivileged runner with an empty environment.
+          # Loopback is the only interface in this transient network namespace.
+          sudo unshare --net -- bash -euo pipefail -c '
+            ip link set lo up
+            test "$(ip -o link show | wc -l)" -eq 1
+            exec sudo -u "$1" env -i PATH="$2" HOME="$3" RUNNER_TEMP="$4" CI=true WRANGLER_SEND_METRICS=false bash "$5"
+          ' bash "$(id -un)" "$PATH" "$qa_home" "$RUNNER_TEMP" "$GITHUB_WORKSPACE/scripts/r78-local-worker-http.sh"
