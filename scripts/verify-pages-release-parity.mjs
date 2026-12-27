@@ -24,7 +24,17 @@ export const PUBLIC_ASSETS=Object.freeze([
   ["academy/index.html","/academy/","pages-academy.html",["academyChatFullHero","academyChatFullLink"]],
   ["assets/academy-ai-advokat-chat.js","/assets/academy-ai-advokat-chat.js","pages-academy-chat.js",["location.origin","mount.replaceChildren(frame)"]],
   ["assets/casepilot-export.js","/assets/casepilot-export.js","pages-casepilot-export.js",["resolveCaseExportApi","downloadCasePilotExportFromApi"]],
-  ["assets/ui-translation-pack.mjs","/assets/ui-translation-pack.mjs","pages-ui-translation-pack.mjs",["loadReviewedPublicUiPack","AI_ADVOCAT_PUBLIC_UI_TRANSLATION_PACK_V1"]]
+  ["assets/ui-translation-pack.mjs","/assets/ui-translation-pack.mjs","pages-ui-translation-pack.mjs",["loadReviewedPublicUiPack","AI_ADVOCAT_PUBLIC_UI_TRANSLATION_PACK_V1"]],
+  ["assets/zpp-timeline.js","/assets/zpp-timeline.js","pages-r78-zpp-timeline.js",[]],
+  ["assets/legal-formatter-v10.4/lfcore.js","/assets/legal-formatter-v10.4/lfcore.js","pages-r78-lfcore.js",[]],
+  ["assets/consolidator-intake-review.js","/assets/consolidator-intake-review.js","pages-r78-consolidator-intake-review.js",[]],
+  ["consolidator/index.html","/consolidator/","pages-r78-consolidator.html",["legal-formatter-v10.4/lfcore.js","consolidator-intake-review.js"]],
+  ["agent-architecture.html","/agent-architecture.html","pages-r78-agent-architecture.html",[]],
+  ["ai-contract.html","/ai-contract.html","pages-r78-ai-contract.html",[]],
+  ["membership.html","/membership.html","pages-r78-membership.html",[]],
+  ["assets/analytics.js","/assets/analytics.js","pages-r78-analytics.js",[]],
+  ["assets/legal-base.js","/assets/legal-base.js","pages-r78-legal-base.js",[]],
+  ["assets/bot-device-access.mjs","/assets/bot-device-access.mjs","pages-r78-bot-device-access.mjs",[]]
 ]);
 const digest=bytes=>createHash("sha256").update(bytes).digest("hex");
 

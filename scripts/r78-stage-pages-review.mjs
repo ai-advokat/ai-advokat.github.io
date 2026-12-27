@@ -11,7 +11,7 @@ export function inventory(workflow){
  if(!copy||!verify)throw Error('missing_curated_inventory');
  const paths=copy[1].trim().split(/\s+/), checked=verify[1].trim().split(/\s+/);
  const safe=p=>/^[a-zA-Z0-9_.-]+(?:\/[a-zA-Z0-9_.-]+)*$/.test(p)&&p.split('/').every(s=>s!=='.'&&s!=='..');
- if(paths.length!==77||paths.some(p=>!safe(p))||new Set(paths).size!==paths.length||
+ if(paths.length!==83||paths.some(p=>!safe(p))||new Set(paths).size!==paths.length||
     checked.length!==paths.length||[...paths].sort().join('\n')!==[...checked].sort().join('\n')||
     PUBLIC_ASSETS.some(([p])=>!paths.includes(p)))throw Error('curated_inventory_mismatch');
  return paths;
