@@ -1,0 +1,52 @@
+name: R78 native virtual microphone acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/r78-native-virtual-microphone.yml"
+      - "scripts/r78-native-virtual-microphone-browser.mjs"
+      - "assets/ai-advokat-voice.mjs"
+      - "assets/ai-advokat-chat.js"
+      - "assets/standalone-bot.js"
+      - "index.html"
+      - "bot/index.html"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: r78-native-mic-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  native-virtual-device-local-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install isolated browser controller
+        run: npm install --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
+      - name: Native microphone with virtual device and loopback-only uploads
+        shell: bash
+        run: |
+          set -euo pipefail
+          chrome="$(command -v google-chrome || command -v chromium || command -v google-chrome-stable || true)"
+          test -n "$chrome"
+          qa_home="$(mktemp -d "$RUNNER_TEMP/r78-mic-home-XXXXXX")"
+          trap 'rm -rf -- "$qa_home"' EXIT
+          node --check scripts/r78-native-virtual-microphone-browser.mjs
+          echo "Checkout: $(git rev-parse HEAD)"
+          sudo unshare --net -- bash -euo pipefail -c '
+            ip link set lo up
+            test "$(ip -o link show | wc -l)" -eq 1
+            exec sudo -u "$1" env -i PATH="$2" HOME="$3" BROWSER_EXECUTABLE="$4" CI=true node "$5"
+          ' bash "$(id -un)" "$PATH" "$qa_home" "$chrome" "$GITHUB_WORKSPACE/scripts/r78-native-virtual-microphone-browser.mjs"
+      - name: Evidence boundary
+        if: always()
+        run: |
+          echo "Native Chromium capture and MediaRecorder use a virtual audio device. Transcription/chat responses are mocked, and no external network is accessible during the capture rehearsal. Not a physical microphone or live provider test; no production authorization." >> "$GITHUB_STEP_SUMMARY"
