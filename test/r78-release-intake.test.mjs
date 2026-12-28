@@ -8,14 +8,14 @@ import {priorDigests,compareIntake,inspectIntake} from '../scripts/r78-check-zpp
 const sha='a'.repeat(40);
 test('R78 verifies exact production curated inventory without delivery',async()=>{
  const yaml=await readFile('.github/workflows/sync-pages-runtime.yml','utf8');
- assert.equal(inventory(yaml).length,77);
+ assert.equal(inventory(yaml).length,83);
  assert.throws(()=>inventory(yaml.replace('            index.html','            ../index.html')),/mismatch/);
  assert.throws(()=>inventory(yaml.replace('            index.html','            academy/index.html')),/mismatch/);
 });
 test('complete isolated disk copy, no prod marker or authorization',async()=>{
  const dir=await mkdtemp(join(tmpdir(),'r78-pages-test-'));
  try{const dest=join(dir,'review');const m=await stageReview({sourceRoot:process.cwd(),outputDir:dest,candidateSha:sha});
-  assert.equal(m.assets.length,77);assert.equal(m.authorized,false);assert.equal(m.productionTouched,false);
+  assert.equal(m.assets.length,83);assert.equal(m.authorized,false);assert.equal(m.productionTouched,false);
   assert.equal((await readdir(dest)).includes('pages-release.txt'),false);
   await assert.rejects(stageReview({sourceRoot:process.cwd(),outputDir:dest,candidateSha:sha}));
   await assert.rejects(stageReview({sourceRoot:process.cwd(),outputDir:join(process.cwd(),'forbidden'),candidateSha:sha}));
@@ -40,4 +40,17 @@ test('R78 denies inherited synthetic-ready fixture without added evidence and FR
  assert.ok(r.issues.some(i=>i.includes('FREE')));
  assert.ok(r.issues.some(i=>i.includes('124/2015')));
  assert.ok(r.issues.some(i=>i.includes('branch parity')));
+});
+
+const r78Required=['assets/zpp-timeline.js','assets/legal-formatter-v10.4/lfcore.js','assets/consolidator-intake-review.js','assets/analytics.js','assets/legal-base.js','assets/bot-device-access.mjs'];
+test('R78 dependency inventory: even matching 83-path lists cannot omit a required runtime',async()=>{
+ const yaml=await readFile('.github/workflows/sync-pages-runtime.yml','utf8');
+ const paths=inventory(yaml);
+ for(const [i,path] of r78Required.entries()){
+  assert.ok(paths.includes(path));
+  assert.ok(yaml.includes('node --check '+path));
+  const replacement='assets/synthetic-replacement-'+i+'.js';
+  const missing=yaml.replace('            '+path+'\n','            '+replacement+'\n').replace(' '+path+' ',' '+replacement+' ');
+  assert.throws(()=>inventory(missing),/curated_inventory_mismatch/);
+ }
 });
