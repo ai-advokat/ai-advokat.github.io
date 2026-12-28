@@ -83,3 +83,20 @@ test('R78 exact review branch stamps without widening production',t=>{
  assert.equal(r.status,0,r.stderr);
  assert.match(f.body(),new RegExp('RUNTIME_RELEASE_SHA = "'+f.sha+'"'));
 });
+
+test('R79 exact review branch stamps; similar branch names do not',t=>{
+ const f=fixture(t);
+ const branch='review/r79-zpp-evidence-20261228';
+ assert.equal(f.run({WORKERS_CI_BRANCH:branch+'-other'}).status,0);
+ assert.equal(f.body(),original);
+ assert.equal(f.run({WORKERS_CI_BRANCH:branch}).status,0);
+ assert.ok(f.body().includes(JSON.stringify(f.sha)));
+});
+
+test('R80 exact review branch stamps without changing production',t=>{
+ const f=fixture(t);const branch='review/r80-handover-preflight-20261228';
+ assert.equal(f.run({WORKERS_CI_BRANCH:branch+'-other'}).status,0);
+ assert.equal(f.body(),original);
+ assert.equal(f.run({WORKERS_CI_BRANCH:branch}).status,0);
+ assert.ok(f.body().includes(JSON.stringify(f.sha)));
+});

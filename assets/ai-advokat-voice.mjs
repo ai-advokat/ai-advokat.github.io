@@ -574,28 +574,49 @@ export function createAIAdvokatVoiceRuntime(win=globalThis,{lang="mk-MK",transcr
   function bindMicrophoneRecorder({startButton,stopButton,downloadButton,status,filename="AI-Advokat-microphone.webm",maxDurationMs=120000}={}){
     if(!startButton||!stopButton||!downloadButton) return {supported:false,stop:()=>{}};
     const supported=Boolean(mediaDevices?.getUserMedia&&MediaRecorderCtor);
-    let recorder=null;
-    let stream=null;
-    let chunks=[];
+    // Local recording owns each stream until it is stopped or cancelled.
+    // Permission can resolve after cancellation or after a newer recording starts.
+    let active=null;
     let lastBlob=null;
-    let timer=null;
-
-    const cleanupStream=()=>{
-      try{stream?.getTracks?.().forEach(track=>track.stop?.());}catch{}
-      stream=null;
+    const current=session=>active===session;
+    const release=owned=>{
+      try{owned?.getTracks?.().forEach(track=>track.stop?.());}catch{}
+    };
+    const clearTimer=session=>{
+      if(session.timer!==null){try{win.clearTimeout?.(session.timer);}catch{} session.timer=null;}
+    };
+    const cleanup=session=>{
+      clearTimer(session);
+      const owned=session.stream;session.stream=null;release(owned);
     };
     const setIdle=()=>{
       startButton.disabled=!supported;
       stopButton.disabled=true;
     };
+    const discard=(session,message)=>{
+      if(!current(session)) return;
+      // Invalidate before recorder.stop(), so any queued callback is stale.
+      active=null;
+      cleanup(session);
+      try{if(session.recorder&&session.recorder.state!=="inactive") session.recorder.stop();}catch{}
+      lastBlob=null;downloadButton.disabled=true;setIdle();
+      if(message) setStatus(status,message);
+    };
     const stop=()=>{
-      if(timer){try{win.clearTimeout?.(timer);}catch{} timer=null;}
-      if(recorder && recorder.state!=="inactive"){
-        try{recorder.stop();}catch{}
-      }else{
-        cleanupStream();
-        setIdle();
+      const session=active;
+      if(!session) return;
+      if(session.phase==="requesting"){
+        discard(session,"Локалното снимање е откажано.");
+        return;
       }
+      if(session.phase!=="recording") return;
+      session.phase="finalizing";
+      clearTimer(session);
+      stopButton.disabled=true;
+      try{
+        if(session.recorder?.state!=="inactive") session.recorder.stop();
+        else discard(session,"Нема активна снимка.");
+      }catch{discard(session,"Снимањето не можеше безбедно да се запре.");}
     };
 
     startButton.type="button";
@@ -610,27 +631,38 @@ export function createAIAdvokatVoiceRuntime(win=globalThis,{lang="mk-MK",transcr
       return {supported:false,stop};
     }
 
+    // Closing/navigating away discards incomplete audio and releases the device.
+    win.addEventListener?.("pagehide",()=>{
+      if(active) discard(active);
+      lastBlob=null;downloadButton.disabled=true;
+    });
+
     startButton.addEventListener("click",async()=>{
-      if(recorder && recorder.state!=="inactive") return;
-      chunks=[];
+      if(active) return;
+      const session={phase:"requesting",stream:null,recorder:null,chunks:[],timer:null};
+      active=session;
       lastBlob=null;
+      startButton.disabled=true;
+      stopButton.disabled=false;
       downloadButton.disabled=true;
+      setStatus(status,"Се бара дозвола за локално снимање…");
       try{
-        stream=await mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,channelCount:1}});
+        const acquired=await mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,channelCount:1}});
+        if(!current(session)){release(acquired);return;}
+        session.stream=acquired;
         const preferred=MediaRecorderCtor.isTypeSupported?.("audio/webm;codecs=opus")
           ?"audio/webm;codecs=opus"
           :(MediaRecorderCtor.isTypeSupported?.("audio/webm")?"audio/webm":"");
-        recorder=preferred?new MediaRecorderCtor(stream,{mimeType:preferred}):new MediaRecorderCtor(stream);
-        recorder.ondataavailable=event=>{if(event?.data?.size) chunks.push(event.data);};
-        recorder.onerror=()=>{
-          setStatus(status,"Снимањето не успеа. Проверете ја дозволата за микрофон.");
-          cleanupStream();
-          setIdle();
-        };
+        const recorder=preferred?new MediaRecorderCtor(acquired,{mimeType:preferred}):new MediaRecorderCtor(acquired);
+        session.recorder=recorder;
+        recorder.ondataavailable=event=>{if(current(session)&&event?.data?.size) session.chunks.push(event.data);};
+        recorder.onerror=()=>discard(session,"Снимањето не успеа. Проверете ја дозволата за микрофон.");
         recorder.onstop=()=>{
-          if(timer){try{win.clearTimeout?.(timer);}catch{} timer=null;}
-          cleanupStream();
-          lastBlob=new Blob(chunks,{type:recorder?.mimeType||"audio/webm"});
+          if(!current(session)) return;
+          cleanup(session);
+          active=null;
+          const chunks=session.chunks;
+          lastBlob=new Blob(chunks,{type:recorder.mimeType||"audio/webm"});
           setIdle();
           downloadButton.disabled=!lastBlob.size;
           setStatus(status,lastBlob.size
@@ -638,15 +670,11 @@ export function createAIAdvokatVoiceRuntime(win=globalThis,{lang="mk-MK",transcr
             :"Снимката е празна. Обидете се повторно.");
         };
         recorder.start(250);
-        startButton.disabled=true;
-        stopButton.disabled=false;
+        if(!current(session)) return;
+        session.phase="recording";
         setStatus(status,"⏺ Се снима локално. Притиснете „■ Стоп“ кога ќе завршите.");
-        timer=win.setTimeout?.(()=>stop(),Math.max(5000,Number(maxDurationMs)||120000))||null;
-      }catch(error){
-        cleanupStream();
-        setIdle();
-        setStatus(status,microphonePermissionErrorMessage(error));
-      }
+        session.timer=win.setTimeout?.(()=>{if(current(session)) stop();},Math.max(5000,Number(maxDurationMs)||120000))??null;
+      }catch(error){if(current(session)) discard(session,microphonePermissionErrorMessage(error));}
     });
 
     stopButton.addEventListener("click",stop);
