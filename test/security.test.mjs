@@ -187,7 +187,10 @@ describe("assistant — anonymous FREE quota", () => {
     assert.equal(statuses[2].body.error, "membership_quota_exhausted");
   });
 
-  test("A5b burst limit: the 6th request within a minute is refused with Retry-After", async () => {
+  test("A5b burst limit: the 6th request within a minute is refused with Retry-After", async (t) => {
+    // The limiter uses fixed UTC minute windows. Keep all six real Worker calls in one window.
+    // Node test-context mock is automatically restored after this test.
+    t.mock.timers.enable({apis:["Date"],now:new Date("2026-12-28T12:00:10Z")});
     const { env } = freshEnv();
     const ip = nextIp();
     const statuses = [];
@@ -195,6 +198,20 @@ describe("assistant — anonymous FREE quota", () => {
     assert.deepEqual(statuses.map((r) => r.status), [200, 200, 200, 200, 200, 429]);
     assert.equal(statuses[5].body.error, "rate_limited");
     assert.ok(Number(statuses[5].headers.get("Retry-After")) > 0);
+  });
+
+  test("A5b boundary: fixed-minute rollover resets only the burst window, not monthly usage", async (t) => {
+    t.mock.timers.enable({apis:["Date"],now:new Date("2026-12-28T12:00:59Z")});
+    const { env, raw } = freshEnv();
+    const ip = nextIp();
+    for(let i=0;i<5;i++) assert.equal((await call(env,assistantRequest("ЗРО член 12",{ip}))).status,200);
+    const denied=await call(env,assistantRequest("ЗРО член 12",{ip}));
+    assert.equal(denied.status,429);
+    assert.equal(Number(denied.headers.get("Retry-After")),1);
+    assert.equal(totalUsage(raw),5);
+    t.mock.timers.setTime(new Date("2026-12-28T12:01:00Z").getTime());
+    assert.equal((await call(env,assistantRequest("ЗРО член 12",{ip}))).status,200);
+    assert.equal(totalUsage(raw),6);
   });
 
   test("A5c missing RATE_LIMIT_SALT fails closed for anonymous callers", async () => {
