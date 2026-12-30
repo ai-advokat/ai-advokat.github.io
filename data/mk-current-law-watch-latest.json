@@ -1,6 +1,6 @@
 {
   "version": "AI_ADVOCAT_MK_CURRENT_LAW_WATCH_R2",
-  "captured_at": "2026-12-29T18:41:57.576Z",
+  "captured_at": "2026-12-30T00:21:19.603Z",
   "poll_interval_minutes": 30,
   "governance": {
     "source_first": true,
@@ -38,7 +38,7 @@
       "ok": false,
       "status": 403,
       "content_type": "text/html; charset=UTF-8",
-      "page_sha256": "ec1cd546e0e76d2fbde3ac6962e3b5208906f5843cb77e173066d44d87a3d16a",
+      "page_sha256": "4486607435bb61008fe00556a79c24f084e79edeb007d10df1776b92a46e2ef5",
       "normalized_sha256": "e048dde4a4dee1590f8d69a62da8c2452454f387014baf997dc49f6a725a713c",
       "anchor_count": 0
     },
@@ -52,8 +52,8 @@
       "ok": false,
       "status": 403,
       "content_type": "text/html; charset=UTF-8",
-      "page_sha256": "8f917f178c1f2be657f7aa195a614391e7fdf51b0a81fed672292d6d045cb32e",
-      "normalized_sha256": "c64c0f31daae424b44c757b2800593ad155652346191921d21800e61624db026",
+      "page_sha256": "75a3704a1bfb65438e23733272d0065094faf1b0dbf51331dc33a7a1eb48c29e",
+      "normalized_sha256": "c754bb74a01035ccbd1b882ec27060f67574e2a885522e1d15e33d86136ba618",
       "anchor_count": 1
     },
     {
@@ -166,7 +166,7 @@
       "ok": true,
       "status": 200,
       "content_type": "text/html; charset=UTF-8",
-      "page_sha256": "5280e7876f3fc65d5d0f1c4e857b294316c9dacd16ff305b18e160dba1b41a88",
+      "page_sha256": "6f09c08587be008637254c9a2557ebf8f62516570723c8a90ab80fe0f0228be8",
       "normalized_sha256": "2c3754ff9d653557da1440bed66f12425e555dff48093fe625e6feda004d66f1",
       "anchor_count": 43
     },
@@ -303,8 +303,8 @@
         "url": "https://www.sobranie.mk/zakon-za-sobranieto-na-rm.nspx",
         "instrument_key": null,
         "change": "CONTENT_FINGERPRINT_CHANGED",
-        "previous_normalized_sha256": "206b22aa2272d520c38bd211a71b98c2f3a2733b97195bcb690d3d550dc9e76d",
-        "current_normalized_sha256": "c64c0f31daae424b44c757b2800593ad155652346191921d21800e61624db026"
+        "previous_normalized_sha256": "c64c0f31daae424b44c757b2800593ad155652346191921d21800e61624db026",
+        "current_normalized_sha256": "c754bb74a01035ccbd1b882ec27060f67574e2a885522e1d15e33d86136ba618"
       }
     ],
     "new_candidates": [],
