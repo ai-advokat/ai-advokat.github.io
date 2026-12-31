@@ -1,0 +1,75 @@
+name: R84.1 temporary isolated HTTPS UAT [HUMAN GATE]
+on:
+  push:
+    branches: [review/r83-closed-worker-20261231]
+    paths: [.github/workflows/r841-temporary-live.yml]
+permissions:
+  contents: read
+concurrency:
+  group: r83-closed-worker-deploy
+  cancel-in-progress: false
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 24e979f479552ff51d6bf28fbfca7949a8c84c12
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24.24.0
+      - name: Full tests and closed build without cloud credentials
+        shell: bash
+        env:
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 24e979f479552ff51d6bf28fbfca7949a8c84c12
+          echo '9af1d1609f43dc590473ee5978f1e796476f8d42c9be1dc011772483e9e2d51a  package-lock.json' | sha256sum -c -
+          npm ci --ignore-scripts
+          npm test
+          node scripts/r841-temporary-live.mjs --preflight
+          node scripts/r83-closed-worker-preflight.mjs --stage
+          node node_modules/wrangler/bin/wrangler.js deploy --dry-run --config wrangler.r841-temporary-review.jsonc --outdir "$RUNNER_TEMP/r841-build"
+  temporary-live:
+    needs: offline
+    environment: staging-r83-worker
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Exact protected push and single attempt
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = ai-advokat/ai-advokat.github.io
+          test "$GITHUB_REF" = refs/heads/review/r83-closed-worker-20261231
+          test "$GITHUB_WORKFLOW_REF" = ai-advokat/ai-advokat.github.io/.github/workflows/r841-temporary-live.yml@refs/heads/review/r83-closed-worker-20261231
+          test "$GITHUB_WORKFLOW_SHA" = "$GITHUB_SHA"
+          test "$GITHUB_RUN_ATTEMPT" = 1
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 24e979f479552ff51d6bf28fbfca7949a8c84c12
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24.24.0
+      - name: Verify pinned source and stage curated assets
+        shell: bash
+        env:
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 24e979f479552ff51d6bf28fbfca7949a8c84c12
+          echo '9af1d1609f43dc590473ee5978f1e796476f8d42c9be1dc011772483e9e2d51a  package-lock.json' | sha256sum -c -
+          npm ci --ignore-scripts
+          node --test test/r841-temporary*.test.mjs
+          node scripts/r841-temporary-live.mjs --preflight
+          node scripts/r83-closed-worker-preflight.mjs --stage
+          node node_modules/wrangler/bin/wrangler.js deploy --dry-run --config wrangler.r841-temporary-review.jsonc --outdir "$RUNNER_TEMP/r841-build"
+      - name: Isolated closed update, expiring-key HTTPS probes, close route
+        env:
+          R83_WORKER_DEPLOY_TOKEN: ${{ secrets.R83_WORKER_DEPLOY_TOKEN }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: node scripts/r841-temporary-live.mjs --live
