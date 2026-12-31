@@ -83,7 +83,13 @@ jobs:
           try{
             await prepareR83('.');
             const token=process.env.R83_WORKER_DEPLOY_TOKEN||'';
-            const api=makeApi(token);
+            const rawApi=makeApi(token);
+            const api=async (suffix)=>{
+              const label=suffix==='/tokens/verify'?'account token authentication':suffix.startsWith('/d1/database?')?'D1 inventory':suffix.startsWith('/d1/database/')?'D1 identity':suffix==='/workers/scripts'?'Worker inventory':suffix.endsWith('/subdomain')?'Worker ingress metadata':suffix.endsWith('/settings')?'Worker binding metadata':'unexpected operation';
+              if(label==='unexpected operation')throw Error('unexpected API operation');
+              try{const result=await rawApi(suffix);console.log('R83 API PASS: '+label);return result;}
+              catch(e){throw Error(label+': '+(e instanceof Error?e.message:'API failure'));}
+            };
             const wrangler=resolve('node_modules/wrangler/bin/wrangler.js');
             const version=JSON.parse(await readFile('node_modules/wrangler/package.json','utf8')).version;
             if(version!=='4.156.0')throw Error('wrong Wrangler version');
