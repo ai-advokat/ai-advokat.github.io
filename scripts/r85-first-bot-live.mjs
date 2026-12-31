@@ -76,6 +76,33 @@ export async function ingress(api,enabled,{pause=sleep,report=console.log}={}){
  }
  throw Error('ingress state mismatch after bounded read-back');
 }
+// Metadata/HTTPS rehearsal on the existing closed deployment: no deploy, no
+// AI binding, no authenticated application access, no provider request.
+export async function rehearseIngress({api,probe=probeClosed,report=console.log}){
+ await identity(api);
+ await settings(api,r83Vars,[...oldSecrets,...newSecrets],false,true);
+ const before=await api(base+'/subdomain');
+ check(before?.enabled===false&&before?.previews_enabled===false,'existing ingress not closed');
+ try{
+  await ingress(api,true,{report});
+  await probe();
+  report('R85.3 DENIAL HTTPS PASS; provider calls 0');
+ }finally{
+  await ingress(api,false,{report});
+  await settings(api,r83Vars,[...oldSecrets,...newSecrets],false,true);
+  report('R85.3 CLOSED PASS; AI binding absent');
+ }
+}
+async function probeClosed(){
+ for(let i=0;i<8;i++){
+  try{
+   const r=await fetch('https://'+HOST+'/api/health',{redirect:'error',signal:AbortSignal.timeout(8000)});
+   if(r.status===404&&r.headers.get('Cache-Control')==='no-store'&&r.headers.get('X-Robots-Tag')==='noindex'&&await r.text()==='Not found')return;
+  }catch{}
+  if(i<7)await sleep(2500);
+ }
+ throw Error('closed Worker denial not verified over HTTPS');
+}
 async function request(key,path,method='GET'){
  const u=new URL(path,'https://'+HOST);
  check(u.origin==='https://'+HOST,'non-staging URL');
@@ -136,7 +163,8 @@ export async function runLive({api,deploy,restore,key,validateFresh,probe=probes
 async function main(){
  await preflight();
  if(process.argv[2]==='--preflight'&&process.argv.length===3){console.log('R85 LIVE SCRIPT PREFLIGHT PASS — NO API CALL');return;}
- check(process.argv[2]==='--live'&&process.argv.length===3&&process.env.GITHUB_ACTIONS==='true'&&process.env.GITHUB_REPOSITORY==='ai-advokat/ai-advokat.github.io'&&process.env.GITHUB_REF==='refs/heads/review/r83-closed-worker-20261231'&&process.env.GITHUB_RUN_ATTEMPT==='1','protected workflow only');
+ check(['--live','--ingress-only'].includes(process.argv[2])&&process.argv.length===3&&process.env.GITHUB_ACTIONS==='true'&&process.env.GITHUB_REPOSITORY==='ai-advokat/ai-advokat.github.io'&&process.env.GITHUB_REF==='refs/heads/review/r83-closed-worker-20261231'&&process.env.GITHUB_RUN_ATTEMPT==='1','protected workflow only');
+ if(process.argv[2]==='--ingress-only'){await rehearseIngress({api:makeApi(process.env.R83_WORKER_DEPLOY_TOKEN||'')});return;}
  const q=quotaProof(process.env),token=process.env.R83_WORKER_DEPLOY_TOKEN||'',api=makeApi(token),key=randomBytes(32).toString('hex');
  const dir=await mkdtemp(resolve(process.env.RUNNER_TEMP||tmpdir(),'r85-'));
  const file=resolve(dir,'secrets.json');
