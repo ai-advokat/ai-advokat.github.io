@@ -1,0 +1,17 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {createR841Worker,HOST,FILES,validWindow} from '../src/r841-temporary-readonly.mjs';
+const cfg=JSON.parse(await readFile('wrangler.r841-temporary-review.jsonc'));
+const now=1800000000,key='a'.repeat(64),names=JSON.parse(await readFile('evidence/hg2-c/migration-manifest.json')).files.map(f=>({name:f.path.slice(11)}));
+const env={...cfg.vars,R841_INGRESS_KEY:key,R841_EXPIRES_AT:String(now+600),OPENAI_API_KEY:'dummy',AI:{run(){throw Error('forbidden')}},DB:{prepare(q){assert.equal(q,'SELECT name FROM d1_migrations ORDER BY name');return {all:async()=>({results:names})}}},ASSETS:{fetch:async()=>new Response('fixture')}};
+let coreCalls=0;
+const worker=createR841Worker({fetch(req,e){coreCalls++;assert.deepEqual([...req.headers.keys()],['accept']);assert.equal(e.OPENAI_API_KEY,undefined);assert.equal(e.AI,undefined);assert.equal(e.R75_PREVIEW_READ_ONLY,'true');return Response.json({ok:true});}},()=>now);
+const call=(path,method='GET',k=key,e=env,host=HOST)=>worker.fetch(new Request('https://'+host+path,{method,headers:{'X-AI-Advokat-UAT-Token':k,Cookie:'test',Authorization:'Bearer dummy'}}),e,{});
+test('exact isolated closed route configuration',()=>{assert.equal(cfg.workers_dev,false);assert.equal(cfg.preview_urls,false);assert.equal(cfg.name,'ai-advokat-r82-uat');assert.equal(cfg.account_id,'a4b58d4d31b84d7a58dbc798b04fc52d');assert.equal(cfg.d1_databases[0].database_id,'f8e43427-cab1-40e5-a20a-79f2fbddd97b');assert.equal(cfg.assets.run_worker_first,true);assert.equal(validWindow(cfg.vars,now),false);});
+for(const [label,k,e,host] of [['bad','b'.repeat(64),env,HOST],['empty','',env,HOST],['expired',key,{...env,R841_EXPIRES_AT:String(now)},HOST],['too long',key,{...env,R841_EXPIRES_AT:String(now+1201)},HOST],['missing',key,cfg.vars,HOST],['production',key,env,'aiadvokat16.mk'],['unsafe phase',key,{...env,R75_PREVIEW_READ_ONLY:'false'},HOST]])test('deny '+label,async()=>{assert.equal((await call('/api/health','GET',k,e,host)).status,404);});
+test('auth read-only status and no secret forwarding',async()=>{assert.equal((await call('/api/r841/status')).status,200);assert.equal((await call('/api/health')).status,200);assert.equal(coreCalls,1);});
+test('deny provider and active UI requests',async()=>{for(const p of ['/api/bot','/api/chat','/api/voice/transcribe','/api/ui-translate'])assert.equal((await call(p,'POST')).status,405);assert.equal((await call('/bot/')).status,404);});
+test('verify exact ledger, reject missing migration',async()=>{const a=await call('/api/r841/schema');assert.equal(a.status,200);assert.equal((await a.json()).migrationCount,53);assert.equal((await call('/api/r841/schema','GET',key,{...env,DB:{prepare(){return{all:async()=>({results:names.slice(1)})}}}})).status,503);});
+test('ZPP HOLD and no original byte claim',async()=>{const r=await call('/api/r841/zpp?date=2027-01-18');assert.equal(r.status,409);const j=await r.json();assert.equal(j.evidence.articleImportAuthorized,false);assert.equal(j.evidence.selectedVersion,null);});
+test('hash only exact assets, not source or executable browser content',async()=>{for(const p of FILES){const r=await call('/api/r841/asset-digest?path='+encodeURIComponent(p));assert.equal(r.status,200);assert.match((await r.json()).sha256,/^[a-f0-9]{64}$/);}assert.equal((await call('/api/r841/asset-digest?path=.env')).status,404);assert.equal((await call('/assets/zpp-timeline.js')).status,404);});
