@@ -1,0 +1,30 @@
+name: R85 first bot UAT safeguards (NO DEPLOY)
+on:
+  push:
+    branches: [review/r85-first-bot-uat-20261231]
+    paths: [.github/workflows/r85-first-bot-uat-offline.yml]
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 045ea365d62d7bc5569afd24fc234c6f9847d0c8
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24.24.0
+      - run: |
+          test "$(git rev-parse HEAD)" = 045ea365d62d7bc5569afd24fc234c6f9847d0c8
+          echo 'f83e8f8f4d90e540db98f016d0cd95206b5a9f981dada6c3137d163a99709ea0  package-lock.json' | sha256sum -c -
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm audit --audit-level=high
+      - name: One-shot guard and real bot route with mock AI and local SQL
+        run: node --test test/r85-first-bot-uat.test.mjs
+      - name: Closed build with AI binding (dry run only)
+        run: node node_modules/wrangler/bin/wrangler.js deploy --dry-run --config wrangler.r85-first-bot-uat.jsonc --outdir "$RUNNER_TEMP/r85-build"
