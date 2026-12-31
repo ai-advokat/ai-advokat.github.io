@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {runLive,quotaProof,makeApi,preflight,ingress} from '../scripts/r85-first-bot-live.mjs';
+import {runLive,quotaProof,makeApi,preflight,ingress,rehearseIngress} from '../scripts/r85-first-bot-live.mjs';
 const now=Date.parse('2026-12-31T16:00:00Z');
 const q={R85_PLAN:'workers_free',R85_QUOTA_DAY:'2026-12-31',R85_QUOTA_OBSERVED_AT:'2026-12-31T15:59:00Z',R85_QUOTA_SOURCE:'owner_dashboard_total',R85_NEURONS_REMAINING:'1000'};
 test('quota proof must be current, same day, verified source and >=1000',()=>{assert.equal(quotaProof(q,now).remaining,'1000');for(const [k,v] of [['R85_PLAN','workers_paid'],['R85_QUOTA_SOURCE','unknown'],['R85_NEURONS_REMAINING','999'],['R85_QUOTA_OBSERVED_AT','2026-12-31T15:44:59Z'],['R85_QUOTA_DAY','2026-12-30']])assert.throws(()=>quotaProof({...q,[k]:v},now));});
@@ -50,4 +50,18 @@ test('closing waits until both route and previews are explicitly disabled',async
  const calls=[],states=[{enabled:true,previews_enabled:true},{enabled:false,previews_enabled:true},{enabled:false,previews_enabled:false}];
  await ingress(async(p,v)=>{calls.push(v);return v===undefined?states.shift():{};},false,{pause:async()=>{},report:()=>{}});
  assert.deepEqual(calls,[false,undefined,undefined,undefined]);
+});
+
+test('closed rehearsal has one open and close, no deploy or provider',async()=>{
+ const f=fixture(true);
+ await rehearseIngress({api:f.api,probe:async()=>{assert.equal(f.enabled,true);f.events.push('denial');},report:()=>{}});
+ assert.deepEqual(f.events,['open','denial','close']);
+});
+test('rehearsal denies other phase and closes if HTTPS fails',async()=>{
+ const a=fixture();
+ await assert.rejects(rehearseIngress({api:a.api,probe:async()=>assert.fail('must not probe'),report:()=>{}}));
+ assert.deepEqual(a.events,[]);
+ const f=fixture(true);
+ await assert.rejects(rehearseIngress({api:f.api,probe:async()=>{throw Error('HTTPS failure');},report:()=>{}}));
+ assert.deepEqual(f.events,['open','close']);assert.equal(f.enabled,false);
 });
