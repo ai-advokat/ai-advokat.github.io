@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createR85Worker,boundedAI,MODEL,PROMPT} from '../src/r85-first-bot-uat.mjs';
+import {createR85Worker,boundedAI,MODEL,PROMPT,emptyPostBody} from '../src/r85-first-bot-uat.mjs';
 import {HOST} from '../src/r841-temporary-readonly.mjs';
 const now=1798693200, day=new Date(now*1000).toISOString().slice(0,10),key='a'.repeat(64);
 const opts={input:[{role:'system',content:'test'},{role:'user',content:PROMPT}],reasoning:{effort:'low'},max_output_tokens:600};
@@ -31,4 +31,15 @@ test('real core /api/chat plus all 53 local SQLite migrations, mock provider, co
   assert.equal(n,1);
   assert.equal(bodies.find(b=>b.ok)?.provider,'workers_ai_free');
  }finally{raw.close();}
+});
+
+test('Cloudflare-style zero-length POST stream succeeds; nonzero stream never invokes provider',async()=>{
+ const s=setup();
+ const empty=new ReadableStream({start(c){c.close();}});
+ const denied=new ReadableStream({start(c){c.enqueue(new Uint8Array([1]));c.close();}});
+ assert.equal((await s.request('/api/chat',key,{body:denied,duplex:'half'})).status,405);
+ assert.equal(s.invoked(),0);
+ assert.equal((await s.request('/api/chat',key,{body:empty,duplex:'half'})).status,200);
+ assert.equal(s.invoked(),1);
+ assert.equal(await emptyPostBody(new Request('https://fixture.invalid',{method:'POST',headers:{'Content-Length':'1'},body:new Uint8Array(0)})),false);
 });
