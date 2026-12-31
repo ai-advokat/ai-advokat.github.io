@@ -1,0 +1,96 @@
+name: R83 isolated closed Worker deployment [HUMAN GATE]
+on:
+  push:
+    branches:
+      - review/r83-closed-worker-20261231
+    paths:
+      - .github/workflows/r83-closed-worker-deploy.yml
+permissions:
+  contents: read
+concurrency:
+  group: r83-isolated-worker-create
+  cancel-in-progress: false
+jobs:
+  closed-offline:
+    if: github.repository == 'ai-advokat/ai-advokat.github.io' && github.ref == 'refs/heads/review/r83-closed-worker-20261231' && github.event_name == 'push' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: a74183aaa572969a6bc7b31e85339165fdcc8788
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.24.0'
+      - name: Test and compile pinned closed candidate without cloud credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "a74183aaa572969a6bc7b31e85339165fdcc8788"
+          echo '9af1d1609f43dc590473ee5978f1e796476f8d42c9be1dc011772483e9e2d51a  package-lock.json' | sha256sum -c -
+          npm ci --ignore-scripts --no-audit --no-fund
+          node --test test/r83-closed-worker.test.mjs test/r83-worker-deploy-guard.test.mjs
+          node scripts/r83-closed-worker-preflight.mjs --stage
+          CI=true WRANGLER_SEND_METRICS=false node node_modules/wrangler/bin/wrangler.js deploy --dry-run --config wrangler.r83-closed.jsonc --outdir "$RUNNER_TEMP/r83-dry-build"
+  closed-deploy:
+    needs: closed-offline
+    if: github.repository == 'ai-advokat/ai-advokat.github.io' && github.ref == 'refs/heads/review/r83-closed-worker-20261231' && github.event_name == 'push' && github.run_attempt == 1
+    environment: staging-r83-worker
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Require owner-approved exact workflow revision
+        env:
+          APPROVED_SHA: ${{ vars.R83_APPROVED_WORKFLOW_SHA }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$APPROVED_SHA"
+          test "$APPROVED_SHA" = "$GITHUB_SHA"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: a74183aaa572969a6bc7b31e85339165fdcc8788
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.24.0'
+      - name: Install pinned tools, test and stage only curated assets without cloud credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "a74183aaa572969a6bc7b31e85339165fdcc8788"
+          echo '9af1d1609f43dc590473ee5978f1e796476f8d42c9be1dc011772483e9e2d51a  package-lock.json' | sha256sum -c -
+          npm ci --ignore-scripts --no-audit --no-fund
+          node --test test/r83-closed-worker.test.mjs test/r83-worker-deploy-guard.test.mjs
+          node scripts/r83-closed-worker-preflight.mjs --stage
+      - name: Create only the dedicated closed Worker and verify remote metadata
+        env:
+          R83_WORKER_DEPLOY_TOKEN: ${{ secrets.R83_WORKER_DEPLOY_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          import {readFile,mkdtemp,rm} from 'node:fs/promises';
+          import {spawnSync} from 'node:child_process';
+          import {resolve} from 'node:path';
+          import {prepareR83} from './scripts/r83-closed-worker-preflight.mjs';
+          import {initialWorkerDeploy,makeApi} from './scripts/r83-worker-deploy-guard.mjs';
+          import {TARGET} from './scripts/r82-isolated-staging-preflight.mjs';
+          const home=await mkdtemp(resolve(process.env.RUNNER_TEMP,'r83-worker-'));
+          try{
+            await prepareR83('.');
+            const token=process.env.R83_WORKER_DEPLOY_TOKEN||'';
+            const api=makeApi(token);
+            const wrangler=resolve('node_modules/wrangler/bin/wrangler.js');
+            const version=JSON.parse(await readFile('node_modules/wrangler/package.json','utf8')).version;
+            if(version!=='4.156.0')throw Error('wrong Wrangler version');
+            const deploy=()=>{
+              const env={PATH:process.env.PATH,HOME:home,TMPDIR:home,CI:'true',WRANGLER_SEND_METRICS:'false',NO_COLOR:'1',CLOUDFLARE_ACCOUNT_ID:TARGET.account,CLOUDFLARE_API_TOKEN:token};
+              const child=spawnSync(process.execPath,[wrangler,'deploy','--strict','--config',resolve('wrangler.r83-closed.jsonc')],{env,stdio:['ignore','pipe','pipe'],timeout:600000,maxBuffer:32*1024*1024});
+              if(child.status!==0)throw Error('Wrangler closed deploy failed/interrupted; inspect remote state; do not retry');
+            };
+            await initialWorkerDeploy({api,deploy});
+          }catch(e){console.error('R83 HOLD: '+(e instanceof Error?e.message:'unknown failure'));process.exitCode=1;}
+          finally{await rm(home,{recursive:true,force:true});}
+          NODE
