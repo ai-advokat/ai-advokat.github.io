@@ -1,3 +1,4 @@
+# Fresh run after owner confirmed environment-scoped secret exists; no logic changed.
 # Fresh run after confirming correctly scoped D1 Write token; no logic changed.
 # Approval probe 52928724683 passed; fresh guarded run, no logic changes.
 name: R82.2 isolated staging D1 initialization [HUMAN GATE]
