@@ -1,0 +1,36 @@
+name: R84 isolated Access offline review (NO DEPLOY)
+on:
+  push:
+    branches: [review/r84-access-review-20261231]
+    paths: [.github/workflows/r84-access-review-offline.yml]
+permissions:
+  contents: read
+concurrency:
+  group: r84-access-review-offline
+  cancel-in-progress: false
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 0c40f4eb88620bc20ff790ebe35c733d56b92d0a
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24.24.0
+      - name: Pinned dependency install and offline review only
+        shell: bash
+        env:
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/review/r84-access-review-20261231
+          test "$(git rev-parse HEAD)" = 0c40f4eb88620bc20ff790ebe35c733d56b92d0a
+          echo '9af1d1609f43dc590473ee5978f1e796476f8d42c9be1dc011772483e9e2d51a  package-lock.json' | sha256sum -c -
+          npm ci --ignore-scripts
+          npm test
+          node scripts/r83-closed-worker-preflight.mjs --stage
+          node node_modules/wrangler/bin/wrangler.js deploy --dry-run --config wrangler.r84-access-review.jsonc --outdir "$RUNNER_TEMP/r84-build"
+          echo 'R84 OFFLINE PASS ONLY — NO CLOUD ACCESS, DEPLOYMENT OR PROVIDER ACCEPTANCE'
