@@ -92,7 +92,10 @@ async function probes(key,validateFresh){
 }
 export async function runLive({api,deploy,restore,key,validateFresh,probe=probes,report=console.log}){
  await identity(api);
- await settings(api,r841Vars,oldSecrets,false,true,oldSecrets);
+ // Accept only the exact prior R84.1 or verified R83 closed restore.
+ const prior=(await api(base+'/settings'))?.bindings;
+ if(prior?.some(x=>x.type==='plain_text'&&x.name==='R83_PHASE'&&x.text==='closed_read_only'))await settings(api,r83Vars,[...oldSecrets,...newSecrets],false,true);
+ else await settings(api,r841Vars,oldSecrets,false,true,oldSecrets);
  const s=await api(base+'/subdomain');
  check(s?.enabled===false&&s?.previews_enabled===false,'existing ingress not closed');
  validateFresh();
