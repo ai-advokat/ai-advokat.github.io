@@ -1,0 +1,25 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "ai-advokat-r82-uat",
+  "account_id": "a4b58d4d31b84d7a58dbc798b04fc52d",
+  "main": "./src/r85-first-bot-uat.mjs",
+  "compatibility_date": "2026-09-26",
+  "workers_dev": false,
+  "preview_urls": false,
+  "vars": {
+    "ALARM_ENABLED": "false",
+    "R85_PHASE": "first_bot_only",
+    "R85_EXPECTED_HOST": "ai-advokat-r82-uat.ai-advokat-4-staging-a4b.workers.dev"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ai-advokat-r82-uat-db",
+      "database_id": "f8e43427-cab1-40e5-a20a-79f2fbddd97b",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "ai": {
+    "binding": "AI"
+  }
+}
