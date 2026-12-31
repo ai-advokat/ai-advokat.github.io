@@ -1,0 +1,18 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "ai-advokat-r82-uat",
+  "account_id": "a4b58d4d31b84d7a58dbc798b04fc52d",
+  "main": "./src/index.js",
+  "compatibility_date": "2026-09-26",
+  "workers_dev": false,
+  "preview_urls": false,
+  "vars": {
+    "ALARM_ENABLED": "false",
+    "R75_PREVIEW_READ_ONLY": "true",
+    "R75_ZPP_REVIEW": "true"
+  },
+  "assets": { "directory": "./", "binding": "ASSETS", "run_worker_first": true },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "ai-advokat-r82-uat-db", "database_id": "f8e43427-cab1-40e5-a20a-79f2fbddd97b", "migrations_dir": "migrations" }
+  ]
+}
