@@ -62,10 +62,19 @@ async function settings(api,vars,secrets,ai,assets,required=[]){
  check(Object.keys(vars).every(n=>b.some(x=>x.name===n&&x.type==='plain_text'&&x.text===vars[n])),'missing variables');
  check(required.every(n=>b.some(x=>x.name===n&&x.type==='secret_text')),'missing secret metadata');
 }
-async function ingress(api,enabled){
+// Cloudflare metadata may lag a successful write. Never repeat the write or
+// proceed unless both fields are explicitly verified; preview exposure fails closed.
+export async function ingress(api,enabled,{pause=sleep,report=console.log}={}){
  await api(base+'/subdomain',enabled);
- const s=await api(base+'/subdomain');
- check(s?.enabled===enabled&&s?.previews_enabled===false,'ingress state mismatch');
+ for(let attempt=1;attempt<=8;attempt++){
+  const s=await api(base+'/subdomain');
+  const actual={enabled:typeof s?.enabled==='boolean'?s.enabled:null,previews_enabled:typeof s?.previews_enabled==='boolean'?s.previews_enabled:null};
+  report('R85 ingress metadata '+JSON.stringify({attempt,expected:enabled,...actual}));
+  if(actual.enabled===enabled&&actual.previews_enabled===false)return;
+  if(enabled&&actual.previews_enabled!==false)throw Error('preview state unsafe or unverified');
+  if(attempt<8)await pause(1500);
+ }
+ throw Error('ingress state mismatch after bounded read-back');
 }
 async function request(key,path,method='GET'){
  const u=new URL(path,'https://'+HOST);
@@ -108,12 +117,12 @@ export async function runLive({api,deploy,restore,key,validateFresh,probe=probes
   const closed=await api(base+'/subdomain');
   check(closed?.enabled===false&&closed?.previews_enabled===false,'R85 was not closed on deploy');
   validateFresh();
-  await ingress(api,true);
+  await ingress(api,true,{report});
   await probe(key,validateFresh);
   report('R85 FIRST BOT REAL PROVIDER PASS');
  }finally{
   if(started){
-   await ingress(api,false);
+   await ingress(api,false,{report});
    report('R85 INGRESS CLOSED PASS');
    await restore();
    await identity(api);
