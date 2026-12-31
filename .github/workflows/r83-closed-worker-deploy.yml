@@ -1,3 +1,4 @@
+# Fresh owner-gated run after correcting environment selection; no logic changes.
 name: R83 isolated closed Worker deployment [HUMAN GATE]
 on:
   push:
