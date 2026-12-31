@@ -1,0 +1,47 @@
+// R85: first real bot's controlled provider check, candidate only.
+// No caller-controlled prompt, no paid credentials, no public UI, one claim/day.
+import core from './index.js';
+import {HOST} from './r841-temporary-readonly.mjs';
+export const MODEL='@cf/openai/gpt-oss-120b';
+export const PROMPT='Explain why clear writing matters in one short sentence.';
+const KEY=/^[a-f0-9]{64}$/;
+const headers={'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; frame-ancestors 'none'",'X-AI-Advokat-Stage':'R85-first-bot-uat'};
+const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers});
+async function eq(a,b){
+ if(!KEY.test(a||'')||!KEY.test(b||''))return false;
+ const enc=new TextEncoder();
+ const [x,y]=await Promise.all([a,b].map(async v=>new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(v)))));
+ let diff=0;for(let i=0;i<x.length;i++)diff|=x[i]^y[i];return diff===0;
+}
+export function approved(env,now){
+ const day=new Date(now*1000).toISOString().slice(0,10);
+ return env?.R85_PHASE==='first_bot_only'&&env.R85_EXPECTED_HOST===HOST&&env.R85_PLAN==='workers_free'&&env.R85_APPROVED_UTC_DAY===day&&env.ALARM_ENABLED==='false'&&/^\d+$/.test(env.R85_NEURONS_REMAINING||'')&&Number(env.R85_NEURONS_REMAINING)>=1000&&Number(env.R85_NEURONS_REMAINING)<=10000&&/^\d{10}$/.test(env.R85_EXPIRES_AT||'')&&Number(env.R85_EXPIRES_AT)>now&&Number(env.R85_EXPIRES_AT)-now<=900&&KEY.test(env.RATE_LIMIT_SALT||'');
+}
+export function boundedAI(binding){
+ let calls=0;
+ return {get calls(){return calls;},async run(model,options){
+   if(calls!==0||model!==MODEL||!options||!Array.isArray(options.input)||options.input.length!==2||options.input[0]?.role!=='system'||options.input[1]?.role!=='user'||!options.input.every(x=>typeof x.content==='string')||new TextEncoder().encode(JSON.stringify(options.input)).length>12000||!Number.isInteger(options.max_output_tokens)||options.max_output_tokens<1||options.max_output_tokens>1600||options.reasoning?.effort!=='low'||Object.keys(options).some(k=>!['input','reasoning','max_output_tokens'].includes(k)))throw Error('R85 provider boundary');
+   calls++;
+   return binding.run(MODEL,{input:options.input,reasoning:{effort:'low'},max_output_tokens:options.max_output_tokens});
+ }};
+}
+export function createR85Worker(handler=core,clock=()=>Math.floor(Date.now()/1000)){
+ return {async fetch(req,env,ctx){
+  const u=new URL(req.url),now=clock();
+  if(u.protocol!=='https:'||u.hostname!==HOST||u.port||u.search||!approved(env,now)||!await eq(req.headers.get('X-AI-Advokat-UAT-Token'),env.R85_INGRESS_KEY))return json({ok:false},404);
+  if(u.pathname==='/api/r85/status'&&req.method==='GET')return json({ok:true,stage:'R85-first-bot-uat',aiBound:typeof env.AI?.run==='function',productionAuthorization:false});
+  if(u.pathname!=='/api/chat'||req.method!=='POST'||req.body!==null)return json({ok:false},405);
+  if(typeof env.AI?.run!=='function'||typeof env.DB?.prepare!=='function')return json({ok:false},503);
+  try{
+   const result=await env.DB.prepare("INSERT OR IGNORE INTO security_rate_limit_windows(scope,subject_key,window_start,request_count) VALUES ('r85-first-bot-uat','single-synthetic-run',?,1)").bind(env.R85_APPROVED_UTC_DAY).run();
+   if(result?.meta?.changes!==1)return json({ok:false,error:'one_shot_unavailable'},409);
+   const ai=boundedAI(env.AI);
+   const request=new Request('https://'+HOST+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json','CF-Connecting-IP':'192.0.2.85'},body:JSON.stringify({q:PROMPT,mode:'auto'})});
+   const response=await handler.fetch(request,{DB:env.DB,AI:{run:ai.run.bind(ai)},RATE_LIMIT_SALT:env.RATE_LIMIT_SALT,ALARM_ENABLED:'false',FREE_CHAT_PROVIDER:'workers_ai',WORKERS_AI_CHAT_MODEL:MODEL,R75_ZPP_REVIEW:'true'},{});
+   const resultBody=await response.json();
+   const pass=response.ok&&resultBody.ok===true&&ai.calls===1&&resultBody.provider==='workers_ai_free'&&resultBody.model===MODEL&&!resultBody.modelFallback&&!resultBody.providerFallback&&typeof resultBody.answer==='string'&&resultBody.answer.trim().length>10;
+   return json({ok:pass,providerCalls:ai.calls,provider:pass?'workers_ai_free':null,model:pass?MODEL:null,answer:pass?resultBody.answer.slice(0,4000):null,productionAuthorization:false},pass?200:502);
+  }catch{return json({ok:false,error:'controlled_test_failed'},503);}
+ }};
+}
+export default createR85Worker();
