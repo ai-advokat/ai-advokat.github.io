@@ -1,0 +1,41 @@
+name: R82 isolated local D1 and Worker acceptance
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/r82-isolated-local.yml"
+      - "scripts/r82-*"
+      - "test/r82-*"
+      - "wrangler.r82-staging.jsonc"
+      - "src/**"
+      - "migrations/**"
+permissions:
+  contents: read
+concurrency:
+  group: r82-local-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  isolated-local:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install pinned local tooling
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: R82 guards
+        run: node --test test/r82-isolated-staging.test.mjs
+      - name: Rehearse D1 and Worker with only loopback
+        shell: bash
+        run: |
+          set -euo pipefail
+          qa_home="$(mktemp -d "$RUNNER_TEMP/r82-qa-home-XXXXXX")"
+          trap 'rm -rf -- "$qa_home"' EXIT
+          sudo unshare --net -- bash -euo pipefail -c '
+            ip link set lo up
+            test "$(ip -o link show | wc -l)" -eq 1
+            exec sudo -u "$1" env -i PATH="$2" HOME="$3" RUNNER_TEMP="$4" CI=true WRANGLER_SEND_METRICS=false bash "$5"
+          ' bash "$(id -un)" "$PATH" "$qa_home" "$RUNNER_TEMP" "$GITHUB_WORKSPACE/scripts/r82-local-worker-http.sh"
