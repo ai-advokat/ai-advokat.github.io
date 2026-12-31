@@ -25,12 +25,29 @@ export function boundedAI(binding){
    return binding.run(MODEL,{input:options.input,reasoning:{effort:'low'},max_output_tokens:options.max_output_tokens});
  }};
 }
+// Some Workers HTTP requests expose even a zero-byte POST as a non-null stream.
+// Accept only EOF with zero bytes; never parse or forward a caller-supplied body.
+export async function emptyPostBody(req){
+ const length=req.headers.get('Content-Length');
+ if(length!==null&&length!=='0')return false;
+ if(req.body===null)return true;
+ const reader=req.body.getReader();
+ try{
+  for(let i=0;i<4;i++){
+   const part=await reader.read();
+   if(part.done)return true;
+   if(part.value?.byteLength!==0)return false;
+  }
+  return false;
+ }catch{return false;}
+ finally{void reader.cancel().catch(()=>{});}
+}
 export function createR85Worker(handler=core,clock=()=>Math.floor(Date.now()/1000)){
  return {async fetch(req,env,ctx){
   const u=new URL(req.url),now=clock();
   if(u.protocol!=='https:'||u.hostname!==HOST||u.port||u.search||!approved(env,now)||!await eq(req.headers.get('X-AI-Advokat-UAT-Token'),env.R85_INGRESS_KEY))return json({ok:false},404);
   if(u.pathname==='/api/r85/status'&&req.method==='GET')return json({ok:true,stage:'R85-first-bot-uat',aiBound:typeof env.AI?.run==='function',productionAuthorization:false});
-  if(u.pathname!=='/api/chat'||req.method!=='POST'||req.body!==null)return json({ok:false},405);
+  if(u.pathname!=='/api/chat'||req.method!=='POST'||!await emptyPostBody(req))return json({ok:false,providerCalls:0},405);
   if(typeof env.AI?.run!=='function'||typeof env.DB?.prepare!=='function')return json({ok:false},503);
   try{
    const result=await env.DB.prepare("INSERT OR IGNORE INTO security_rate_limit_windows(scope,subject_key,window_start,request_count) VALUES ('r85-first-bot-uat','single-synthetic-run',?,1)").bind(env.R85_APPROVED_UTC_DAY).run();
