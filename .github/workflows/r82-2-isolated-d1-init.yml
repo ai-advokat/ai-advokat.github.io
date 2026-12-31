@@ -1,3 +1,4 @@
+# Approval probe 52928724683 passed; fresh guarded run, no logic changes.
 name: R82.2 isolated staging D1 initialization [HUMAN GATE]
 on:
   push:
