@@ -1,0 +1,17 @@
+name: R82.2 credential-free Human Gate probe
+on:
+  push:
+    branches:
+      - review/r82-2-actions-d1-init-20261231
+    paths:
+      - .github/workflows/r82-2-environment-probe.yml
+permissions: {}
+jobs:
+  approval-probe:
+    if: github.repository == 'ai-advokat/ai-advokat.github.io' && github.ref == 'refs/heads/review/r82-2-actions-d1-init-20261231' && github.event_name == 'push'
+    environment: staging-r82-uat
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Confirm manual environment approval only
+        run: echo "R82.2 credential-free probe reached runner; no SQL, token, checkout, or Cloudflare access."
