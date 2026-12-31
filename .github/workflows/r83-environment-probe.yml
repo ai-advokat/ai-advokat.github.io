@@ -1,0 +1,17 @@
+name: R83 credential-free Human Gate probe
+on:
+  push:
+    branches:
+      - review/r83-closed-worker-20261231
+    paths:
+      - .github/workflows/r83-environment-probe.yml
+permissions: {}
+jobs:
+  approval-probe:
+    if: github.repository == 'ai-advokat/ai-advokat.github.io' && github.ref == 'refs/heads/review/r83-closed-worker-20261231' && github.event_name == 'push'
+    environment: staging-r83-worker
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Confirm manual environment approval only
+        run: echo "R83 credential-free probe reached runner; no checkout, token, SQL or Cloudflare calls."
