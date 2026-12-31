@@ -1,4 +1,4 @@
-name: R85.3 isolated HTTPS diagnostic — no deployment or AI [HUMAN GATE]
+name: R86 one controlled FREE first-bot AI UAT [HUMAN GATE]
 on:
   push:
     branches: [review/r83-closed-worker-20261231]
@@ -33,7 +33,7 @@ jobs:
           node scripts/r83-closed-worker-preflight.mjs --stage
           node node_modules/wrangler/bin/wrangler.js deploy --dry-run --config wrangler.r85-first-bot-uat.jsonc --outdir "$RUNNER_TEMP/r85-build"
           node node_modules/wrangler/bin/wrangler.js deploy --dry-run --config wrangler.r83-closed.jsonc --outdir "$RUNNER_TEMP/r85-restore"
-  ingress-only:
+  one-free-bot:
     needs: offline
     environment: staging-r83-worker
     runs-on: ubuntu-latest
@@ -54,7 +54,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 24.24.0
-      - name: Prepare pinned no-deployment diagnostic
+      - name: Prepare exact source and closed restore
         env:
           WRANGLER_SEND_METRICS: 'false'
         run: |
@@ -64,8 +64,14 @@ jobs:
           npm ci --ignore-scripts --no-audit --no-fund
           node scripts/r85-first-bot-live.mjs --preflight
           node scripts/r83-closed-worker-preflight.mjs --stage
-      - name: Protected HTTPS metadata and denial diagnostic, then close
+      - name: One scoped FREE provider call, close and restore
         env:
           R83_WORKER_DEPLOY_TOKEN: ${{ secrets.R83_WORKER_DEPLOY_TOKEN }}
+          R85_PLAN: workers_free
+          R85_QUOTA_SOURCE: account_analytics_reported
+          R85_QUOTA_DAY: '2026-12-31'
+          R85_QUOTA_OBSERVED_AT: '2026-12-31T15:01:53.146Z'
+          # Calculated from empty account-wide analytics; not a real-time balance.
+          R85_NEURONS_REMAINING: '10000'
           WRANGLER_SEND_METRICS: 'false'
-        run: node scripts/r85-first-bot-live.mjs --ingress-only
+        run: node scripts/r85-first-bot-live.mjs --live
