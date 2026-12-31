@@ -1,7 +1,7 @@
-name: R85.1 isolated first real FREE bot UAT [HUMAN GATE]
+name: R85.2 ingress correction offline verification [NO DEPLOY]
 on:
   push:
-    branches: [review/r83-closed-worker-20261231]
+    branches: [review/r85-first-bot-uat-20261231]
     paths: [.github/workflows/r85-first-bot-live.yml]
 permissions:
   contents: read
@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: d6dd2b7542bd50ac2adde595852a9195a82ab37b
+          ref: 800f8cf883e0e66f4317075bbda51fdd0db8017d
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
@@ -25,7 +25,7 @@ jobs:
           WRANGLER_SEND_METRICS: 'false'
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = d6dd2b7542bd50ac2adde595852a9195a82ab37b
+          test "$(git rev-parse HEAD)" = 800f8cf883e0e66f4317075bbda51fdd0db8017d
           echo 'f83e8f8f4d90e540db98f016d0cd95206b5a9f981dada6c3137d163a99709ea0  package-lock.json' | sha256sum -c -
           npm ci --ignore-scripts --no-audit --no-fund
           node --test test/r85-first-bot*.test.mjs
@@ -33,44 +33,3 @@ jobs:
           node scripts/r83-closed-worker-preflight.mjs --stage
           node node_modules/wrangler/bin/wrangler.js deploy --dry-run --config wrangler.r85-first-bot-uat.jsonc --outdir "$RUNNER_TEMP/r85-build"
           node node_modules/wrangler/bin/wrangler.js deploy --dry-run --config wrangler.r83-closed.jsonc --outdir "$RUNNER_TEMP/r85-restore"
-  one-free-bot:
-    needs: offline
-    environment: staging-r83-worker
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - name: Protected exact push, one attempt only
-        run: |
-          set -euo pipefail
-          test "$GITHUB_REPOSITORY" = ai-advokat/ai-advokat.github.io
-          test "$GITHUB_REF" = refs/heads/review/r83-closed-worker-20261231
-          test "$GITHUB_WORKFLOW_REF" = ai-advokat/ai-advokat.github.io/.github/workflows/r85-first-bot-live.yml@refs/heads/review/r83-closed-worker-20261231
-          test "$GITHUB_WORKFLOW_SHA" = "$GITHUB_SHA"
-          test "$GITHUB_RUN_ATTEMPT" = 1
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          ref: d6dd2b7542bd50ac2adde595852a9195a82ab37b
-          persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with:
-          node-version: 24.24.0
-      - name: Prepare exact source and closed restore
-        env:
-          WRANGLER_SEND_METRICS: 'false'
-        run: |
-          set -euo pipefail
-          test "$(git rev-parse HEAD)" = d6dd2b7542bd50ac2adde595852a9195a82ab37b
-          echo 'f83e8f8f4d90e540db98f016d0cd95206b5a9f981dada6c3137d163a99709ea0  package-lock.json' | sha256sum -c -
-          npm ci --ignore-scripts --no-audit --no-fund
-          node scripts/r85-first-bot-live.mjs --preflight
-          node scripts/r83-closed-worker-preflight.mjs --stage
-      - name: One protected FREE provider call, close and restore
-        env:
-          R83_WORKER_DEPLOY_TOKEN: ${{ secrets.R83_WORKER_DEPLOY_TOKEN }}
-          R85_PLAN: workers_free
-          R85_QUOTA_SOURCE: account_analytics_reported
-          R85_QUOTA_DAY: '2026-12-31'
-          R85_QUOTA_OBSERVED_AT: '2026-12-31T14:38:43Z'
-          R85_NEURONS_REMAINING: '10000'
-          WRANGLER_SEND_METRICS: 'false'
-        run: node scripts/r85-first-bot-live.mjs --live
