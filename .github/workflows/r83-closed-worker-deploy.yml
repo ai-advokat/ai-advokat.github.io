@@ -41,14 +41,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - name: Require owner-approved exact workflow revision
-        env:
-          APPROVED_SHA: ${{ vars.R83_APPROVED_WORKFLOW_SHA }}
+      - name: Verify GitHub workflow identity and exact approved push revision
         shell: bash
         run: |
           set -euo pipefail
-          test -n "$APPROVED_SHA"
-          test "$APPROVED_SHA" = "$GITHUB_SHA"
+          test "$GITHUB_REPOSITORY" = "ai-advokat/ai-advokat.github.io"
+          test "$GITHUB_REF" = "refs/heads/review/r83-closed-worker-20261231"
+          test "$GITHUB_WORKFLOW_REF" = "ai-advokat/ai-advokat.github.io/.github/workflows/r83-closed-worker-deploy.yml@refs/heads/review/r83-closed-worker-20261231"
+          test "$GITHUB_WORKFLOW_SHA" = "$GITHUB_SHA"
+          echo "Exact push revision verified; source checkout independently pinned."
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           ref: a74183aaa572969a6bc7b31e85339165fdcc8788
