@@ -1,0 +1,45 @@
+name: R84.2 dependency security and isolated local runtime (NO DEPLOY)
+on:
+  push:
+    branches: [review/r84-2-security-20261231]
+    paths: [.github/workflows/r842-security-review.yml]
+permissions:
+  contents: read
+concurrency:
+  group: r842-security-review
+  cancel-in-progress: false
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ed545e4423835c86d1888e7454b3e634714f17d9
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24.24.0
+      - name: Verify pinned source and install
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/review/r84-2-security-20261231
+          test "$(git rev-parse HEAD)" = ed545e4423835c86d1888e7454b3e634714f17d9
+          echo 'f83e8f8f4d90e540db98f016d0cd95206b5a9f981dada6c3137d163a99709ea0  package-lock.json' | sha256sum -c -
+          npm ci --ignore-scripts --no-audit --no-fund
+      - name: Dependency audit and resolved versions
+        run: |
+          npm audit --audit-level=high
+          npm ls ws wrangler miniflare
+      - name: Full regression suite
+        run: npm test
+      - name: Local HTTP and isolated local D1 acceptance
+        run: env -i PATH="$PATH" HOME="$HOME" CI=true WRANGLER_SEND_METRICS=false RUNNER_TEMP="$RUNNER_TEMP" bash scripts/r82-local-worker-http.sh
+      - name: Closed temporary Worker preflight and dry build only
+        run: |
+          node scripts/r841-temporary-live.mjs --preflight
+          node scripts/r83-closed-worker-preflight.mjs --stage
+          node node_modules/wrangler/bin/wrangler.js deploy --dry-run --config wrangler.r841-temporary-review.jsonc --outdir "$RUNNER_TEMP/r842-build"
+          echo 'R84.2 OFFLINE PASS ONLY — NO CLOUD DEPLOYMENT, PROVIDER CALLS OR PRODUCTION CHANGES'
