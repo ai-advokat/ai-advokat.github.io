@@ -3,7 +3,7 @@
   "historical_metadata": 8638,
   "supplemental_metadata": 319,
   "historical_pdf_candidates": 2,
-  "supplemental_pdf_candidates": 1,
+  "supplemental_pdf_candidates": 2,
   "complete_issue_verified": 0,
   "mapped_pdf_urls": 8,
   "unmapped_url_candidates": 15,
@@ -582,7 +582,7 @@
     {
       "year": 2025,
       "catalogue_records": 2,
-      "pdf_candidates": 0,
+      "pdf_candidates": 1,
       "coverage_state": "OBSERVED_NOT_COMPLETE",
       "complete_issue_verified": 0
     },
@@ -672,5 +672,34 @@
     }
   },
   "year_2025_partial_preview_count": 2,
-  "year_2025_complete_catalogue_verified": false
+  "year_2025_complete_catalogue_verified": false,
+  "post_initial_run": {
+    "new_labels": 0,
+    "new_supplemental_previews": 0,
+    "observed_html_links": 0,
+    "local_pdf_statuses": [
+      "duplicate_hash"
+    ],
+    "network": {
+      "status": "OFFLINE_NO_DOWNLOAD",
+      "downloads": 0,
+      "requests": 0
+    }
+  },
+  "operator_received_270_2025": {
+    "source_url": "https://slvesnik.com.mk/Issues/9c5506fd34ec470695aaa02cf69c4450.pdf",
+    "user_reported_pdf_visible": true,
+    "cloud_direct_download_verified": false,
+    "issue": "270/2025",
+    "date": "2025-12-31",
+    "sha256": "4766da0172a4422bd0cb51e2f490108f384b0bf78ae4cab3e25086cd37bd0a85",
+    "bytes": 3273927,
+    "pdf_pages": 64,
+    "native_readable_pages": 64,
+    "cover_match": "PDF_COVER_MATCHED_PENDING_COMPLETENESS",
+    "duplicate_replay": "duplicate_hash",
+    "full_issue_verified": false,
+    "contents_indexed": false,
+    "legal_authority": false
+  }
 }

@@ -9,7 +9,6 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 from gazette_discover import load_catalog, normal_url, PublicFetcher, StopNetwork, ARCHIVE
-from gazette_batch_intake import read_pdf, header_identity, clean
 
 MONTHS={x:i for i,x in enumerate(('јануари','февруари','март','април','мај','јуни','јули','август','септември','октомври','ноември','декември'),1)}
 LABEL=re.compile(r'^(СЛУЖБЕН\s+(?:ВЕСНИК|ЛИСТ)\s+НА\s+[А-ЯЀ-ӿ ]+?)\s+(\d{1,4})$',re.I)
@@ -149,6 +148,7 @@ def import_supplemental_previews(c,observations):
 
 def cover_scope(path,c):
  import fitz
+ from gazette_batch_intake import header_identity,clean
  with fitz.open(path) as d:
   if d.needs_pass or not 1<=len(d)<=1500:return []
   p=d[0];text=p.get_text('text',clip=fitz.Rect(0,0,p.rect.width,p.rect.height*.38),sort=True)
@@ -184,6 +184,7 @@ def import_pdf(c,path,objects,expected_issue=None,origin='OPERATOR_SUPPLIED'):
  # R89 confirms exact spatial cover identity, native pages, copy restriction.
  # A known headline/date does not establish a complete issue.
  mapping={(row['issue_number'],date):[{**row,'issue_date':date,'scope':'historical_1944_2017' if row['year']<=2017 else 'supplemental_registry_pending_review'}]}
+ from gazette_batch_intake import read_pdf
  result=read_pdf(path,mapping)
  if result.get('status')!='header_match_pending_review' or result.get('sha256')!=digest:return 'identity_hold'
  if row['issue_date'] and row['issue_date']!=date:
