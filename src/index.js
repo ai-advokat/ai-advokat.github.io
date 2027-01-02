@@ -177,7 +177,7 @@ import {
   CASE_DRAFT_TYPES,
   draftRequest
 } from "./case-intelligence.js";
-import { findGovernedGazetteChunks, gazetteChunksToContext } from "./gazette-chunks.js";
+import { findGovernedGazetteChunks, gazetteChunksToContext, parseGovernedSourceArticleRequest } from "./gazette-chunks.js";
 import { extractGazetteIssueNeedles, isDirectGazetteLookup, gazetteIssueCardUrl, findGazetteBoundDocument, findGazetteIssueMetadata, formatGazetteIssueMetadataAnswer, gazetteIssueMetadataToContext } from "./gazette-issue-metadata.js";
 import { findGazetteIssueContents, formatGazetteIssueContents } from "./gazette-issue-contents.js";
 import {
@@ -7242,7 +7242,9 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
     ? parseArticleLocatorRequest(userQ):null;
   const candidate2025=!explicitWebRequested&&!guideDocumentCheck.attachments.length&&!guideIds.length
     ? lookup2025Candidate(userQ):null;
-  const directGazetteRequest=(isDirectGazetteLookup(routingQuery,gazetteNeedles)||supplementalGazetteRequest||archive2026ListingRequest||!!locatorRequest||!!candidate2025)
+  const governedArticleRequest=!explicitWebRequested&&!guideDocumentCheck.attachments.length&&!guideIds.length
+    ? parseGovernedSourceArticleRequest(userQ):null;
+  const directGazetteRequest=(isDirectGazetteLookup(routingQuery,gazetteNeedles)||supplementalGazetteRequest||archive2026ListingRequest||!!locatorRequest||!!candidate2025||!!governedArticleRequest)
     && !explicitWebRequested && !guideDocumentCheck.attachments.length;
   if(!directGazetteRequest && openAIOnly && botMembership && readiness.provider!=="configured" && !freeProviderReady){
     return json(request,{ok:false,error:"gpt_provider_locked",message:"AI provider моментално не е достапен. Обидете се повторно подоцна.",
@@ -7318,6 +7320,18 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
   // Exact issue/year requests are resolved deterministically from official metadata
   // and, where activated, the reconciled official chronological-register contents index.
   // Scholarly/authorial fallback and model inference are forbidden in this lane.
+  if(governedArticleRequest){
+    const result=await findGovernedGazetteChunks(env,userQ,{limit:1,selector:governedArticleRequest});
+    const article=result.state==="matched"&&result.chunks.length===1?result.chunks[0]:null;
+    const english=governedArticleRequest.language==="en"||String(payload.outputLanguage||"").toLowerCase()==="en";
+    const boundary=english?"Published source only. Current law, amendments, temporal and case-specific applicability require separate human verification.":"Само објавениот изворен текст. Важноста, измените, временската и конкретната применливост бараат одделна човечка проверка.";
+    const lines=[article?(english?`Complete verified source article ${article.article_number} · act ${article.act_number||article.act_id} · Gazette ${article.source_issue_number}`:`Целосен проверен изворен член ${article.article_number} · акт ${article.act_number||article.act_id} · Службен весник ${article.source_issue_number}`):(english?"HOLD: no unique authorized complete source article is established.":"HOLD: нема еднозначно одобрен целосен изворен член.")];
+    if(article)lines.push(article.text_content);
+    else if(result.state==="ambiguous")for(const a of result.alternatives||[])lines.push(`• ${a.act_title} · ${a.issue_number}/${a.issue_year} · акт ${a.act_number||a.act_id} · член ${a.article_number}`);
+    if(!article)lines.push(english?"Use the source locator command or a verified local original in the Consolidator; no alternative legal text was substituted.":"Користете ја командата „локација член…“ или проверениот локален оригинал во Консолидаторот. Не е заменет со друг правен текст.");
+    lines.push(boundary);
+    return json(request,{ok:true,answer:lines.join("\n\n"),provider:"canonical_corpus_no_model",model:null,mode:"passive_corpus",displayMode:"gazette_complete_source_article",sourceMode:"gazette_complete_source_article_no_model",gazetteCompleteSourceArticle:{state:article?"matched":result.state,article,reason:result.reason||null,alternatives:result.alternatives||[],currentLawAuthority:false,humanGateRequired:true,caseSpecificApplicabilityVerified:false},sources:article?[{title:`Службен весник ${article.source_issue_number} · акт ${article.act_number||article.act_id} · член ${article.article_number}`,url:article.source_url,category:"official_gazette_document",authorityRole:"historical_source_text_only",registered:true}]:[],legalSources:[],caseLawSources:[],webSearchUsed:false,performance:{providerCalls:0,languageRepairProviderCalls:0},privacy:{providerCalled:false,quotaConsumed:false},humanGate:boundary});
+  }
   if(locatorRequest){
     const result=resolveArticleLocator(locatorRequest);
     const english=locatorRequest.language==="en"||String(payload.outputLanguage||"").toLowerCase()==="en";
@@ -10599,6 +10613,7 @@ async function governedGazetteChunkContext(env,q){
   return {
     state,
     chunks:chunkBundle.chunks||[],
+    chunkRetrievalState:chunkBundle.state,
     issueMetadata:issueMetadataBundle.issues||[],
     issueMetadataState:issueMetadataBundle.state,
     context
@@ -10931,6 +10946,8 @@ async function handleGazetteChunks(request,env,url){
     state:bundle.state,
     count:bundle.chunks.length,
     chunks:bundle.chunks,
+    reason:bundle.reason||null,
+    alternatives:bundle.alternatives||[],
     doctrine:{
       source:"official_gazette",
       runtimeRequiresHumanGate:true,

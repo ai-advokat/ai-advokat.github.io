@@ -1,0 +1,74 @@
+{
+  "review_status": "PRIVATE_HOLD",
+  "synthetic_fixture_only": true,
+  "actual_legal_text_loaded": false,
+  "checks": [
+    {
+      "route": "/api/chat",
+      "ambiguous_source_blocked": true,
+      "complete_source_exact_sha256": "86c52d947b0c88e99f82c6d1db2d2908c53206ee20440c02af76cdee0690b0e8",
+      "pending_middle_chunk_rejected": true
+    },
+    {
+      "route": "/api/bot",
+      "ambiguous_source_blocked": true,
+      "complete_source_exact_sha256": "86c52d947b0c88e99f82c6d1db2d2908c53206ee20440c02af76cdee0690b0e8",
+      "pending_middle_chunk_rejected": true
+    }
+  ],
+  "calls": [
+    {
+      "route": "/api/chat",
+      "status": 200,
+      "providerCalls": 0,
+      "quotaConsumed": false,
+      "state": "ambiguous",
+      "sourceHash": null
+    },
+    {
+      "route": "/api/chat",
+      "status": 200,
+      "providerCalls": 0,
+      "quotaConsumed": false,
+      "state": "matched",
+      "sourceHash": "86c52d947b0c88e99f82c6d1db2d2908c53206ee20440c02af76cdee0690b0e8"
+    },
+    {
+      "route": "/api/chat",
+      "status": 200,
+      "providerCalls": 0,
+      "quotaConsumed": false,
+      "state": "HOLD",
+      "sourceHash": null
+    },
+    {
+      "route": "/api/bot",
+      "status": 200,
+      "providerCalls": 0,
+      "quotaConsumed": false,
+      "state": "ambiguous",
+      "sourceHash": null
+    },
+    {
+      "route": "/api/bot",
+      "status": 200,
+      "providerCalls": 0,
+      "quotaConsumed": false,
+      "state": "matched",
+      "sourceHash": "86c52d947b0c88e99f82c6d1db2d2908c53206ee20440c02af76cdee0690b0e8"
+    },
+    {
+      "route": "/api/bot",
+      "status": 200,
+      "providerCalls": 0,
+      "quotaConsumed": false,
+      "state": "HOLD",
+      "sourceHash": null
+    }
+  ],
+  "real_provider_calls": 0,
+  "production_changed": false,
+  "legal_text_authority": false,
+  "current_law_authority": false,
+  "external_zoki_consolidator_verified": false
+}

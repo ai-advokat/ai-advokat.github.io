@@ -46,3 +46,5 @@ jobs:
           node --check assets/gazette-private-chunks-r97-ui.js
           node --check scripts/r97-exact-private-chunk-review.mjs
           node --check scripts/r97-private-chunks-browser-review.mjs
+          node --check scripts/r98-approved-source-browser-review.mjs
+          node --check src/gazette-chunks.js

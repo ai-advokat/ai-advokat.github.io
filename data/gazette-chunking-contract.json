@@ -63,5 +63,18 @@
     "Bot must not merge incompatible versions into one synthesized rule.",
     "Bot must expose effective date and application date separately when material.",
     "Bot must fall back to Human Gate when version status is unresolved."
-  ]
+  ],
+  "complete_article_release": {
+    "revision": "R98",
+    "requires_source_text_authorized": true,
+    "requires_reviewed_issue_act_article": true,
+    "requires_official_https_pdf_source_and_fingerprint": true,
+    "requires_all_chunk_order_overlap_and_hash_checks": true,
+    "requires_complete_parent_article_sha256": true,
+    "allows_partial_article_context": false,
+    "multiple_source_versions_without_selector": "HOLD",
+    "complete_source_is_not_current_law": true,
+    "exact_source_command": "изворен член <article> акт <act> <issue>/<year>",
+    "actual_legal_text_loaded_in_R98_tests": false
+  }
 }
