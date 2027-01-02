@@ -30,3 +30,6 @@ jobs:
           node --check assets/gazette-consolidator-bridge.js
           node --check assets/gazette-consolidator-bridge-ui.js
           node --check scripts/r91-consolidator-browser-review.mjs
+          python -m py_compile scripts/gazette_archive_pipeline.py
+          python scripts/test-gazette-archive-pipeline.py
+          node --check scripts/r92-archive-browser-review.mjs

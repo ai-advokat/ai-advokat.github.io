@@ -1,0 +1,14 @@
+import test from 'node:test';import assert from 'node:assert/strict';import core from '../src/index.js';import fs from 'node:fs';
+import {listing2026} from '../assets/gazette-2026-listing-r92.mjs';
+import {lookupArchive2026,isArchive2026ListingRequest} from '../src/gazette-archive-listing-r92.js';
+import {extractGazetteIssueNeedles} from '../src/gazette-issue-metadata.js';
+const root='https://aiadvokat16.mk',env={EXTERNAL_BOT_TRAINING_OPEN:'true',R75_ZPP_REVIEW:'true'};
+async function chat(path,q,e=env){const r=await core.fetch(new Request(root+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({q,mode:'auto'})}),e,{});return [r.status,await r.json()]}
+test('317 operator-listed labels cover all 12 months separately from historical index',()=>{
+ assert.equal(listing2026.observed_count,317);assert.equal(listing2026.monthByIssue.length,318);assert.deepEqual([...new Set(listing2026.monthByIssue.slice(1))],Array.from({length:12},(_,i)=>i+1));assert.equal(listing2026.completeness_verified,false);assert.equal(listing2026.operator_copy_parity,true);
+ assert.equal(lookupArchive2026('317').issue_month,12);assert.equal(lookupArchive2026('151').issue_month,7);assert.equal(lookupArchive2026('318'),null);assert.equal(lookupArchive2026('001'),null);
+});
+test('exact simple issue only; do not capture article inquiries or date questions',()=>{for(const q of ['317/2026','Службен весник бр. 317/2026'])assert.ok(isArchive2026ListingRequest(q,extractGazetteIssueNeedles(q)));for(const q of ['ЗПП 151/2026','член 317/2026','Службен весник бр. 317/2026 од 31.12.2026','предмет 317/2026','318/2026'])assert.equal(isArchive2026ListingRequest(q,extractGazetteIssueNeedles(q)),false)});
+for(const route of ['/api/chat','/api/bot'])test(route+' 2026 listing is source-only, zero provider calls, original 151 gate retained',async()=>{const [status,b]=await chat(route,'Службен весник бр. 317/2026');assert.equal(status,200,JSON.stringify(b));assert.equal(b.gazetteArchiveListing.issue_number,'317');assert.equal(b.gazetteArchiveListing.issue_date,null);assert.equal(b.gazetteArchiveListing.pdf_url,null);assert.equal(b.gazetteArchiveListing.legal_text_authority,false);assert.equal(b.performance.providerCalls,0);assert.equal(b.privacy.quotaConsumed,false);assert.match(b.answer,/не се потврдени/);const [s2,c]=await chat(route,'Службен весник бр. 151/2026');assert.equal(s2,200);assert.equal(c.sourceIntake.pdfPages,192);assert.equal((await chat(route,'ЗПП 151/2026'))[0],409)});
+test('external access policy stays in force',async()=>{assert.equal((await chat('/api/bot','317/2026',{...env,EXTERNAL_BOT_TRAINING_OPEN:'false'}))[0],401)});
+test('archive UI separates 317 candidate labels from historical count',()=>{const h=fs.readFileSync('sluzben-vesnik/index.html','utf8');assert.match(h,/archive-listing-r92/);assert.match(h,/8\.638 уникатни/);assert.match(h,/317 ознаки/);assert.match(h,/gazette-archive-r92-ui\.mjs/)});

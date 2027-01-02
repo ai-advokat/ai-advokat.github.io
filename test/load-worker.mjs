@@ -16,7 +16,7 @@ export async function loadWorker() {
   for (const file of fs.readdirSync("src").filter((f) => f.endsWith(".js"))) {
     fs.copyFileSync(path.join("src", file), path.join(sourceDir, file));
   }
-  for(const file of ["gazette-snapshot-lookup.mjs","gazette-metadata-snapshot.mjs"]){
+  for(const file of ["gazette-snapshot-lookup.mjs","gazette-metadata-snapshot.mjs","gazette-2026-listing-r92.mjs"]){
     fs.copyFileSync(path.join("assets",file),path.join(assetDir,file));
   }
   const worker = await import(pathToFileURL(path.join(sourceDir, "index.js")).href);

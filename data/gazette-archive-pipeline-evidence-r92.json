@@ -1,0 +1,676 @@
+{
+  "status": "PRIVATE_HOLD",
+  "historical_metadata": 8638,
+  "supplemental_metadata": 319,
+  "historical_pdf_candidates": 2,
+  "supplemental_pdf_candidates": 1,
+  "complete_issue_verified": 0,
+  "mapped_pdf_urls": 8,
+  "unmapped_url_candidates": 15,
+  "source_locators": 972,
+  "acts": 3,
+  "legal_authority_approved": 0,
+  "production_changed": false,
+  "years": [
+    {
+      "year": 1944,
+      "catalogue_records": 1,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1945,
+      "catalogue_records": 106,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1946,
+      "catalogue_records": 143,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1947,
+      "catalogue_records": 147,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1948,
+      "catalogue_records": 153,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1949,
+      "catalogue_records": 137,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1950,
+      "catalogue_records": 106,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1951,
+      "catalogue_records": 93,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1952,
+      "catalogue_records": 101,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1953,
+      "catalogue_records": 99,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1954,
+      "catalogue_records": 97,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1955,
+      "catalogue_records": 98,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1956,
+      "catalogue_records": 90,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1957,
+      "catalogue_records": 95,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1958,
+      "catalogue_records": 89,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1959,
+      "catalogue_records": 97,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1960,
+      "catalogue_records": 95,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1961,
+      "catalogue_records": 95,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1962,
+      "catalogue_records": 94,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1963,
+      "catalogue_records": 97,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1964,
+      "catalogue_records": 97,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1965,
+      "catalogue_records": 100,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1966,
+      "catalogue_records": 90,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1967,
+      "catalogue_records": 98,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1968,
+      "catalogue_records": 100,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1969,
+      "catalogue_records": 101,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1970,
+      "catalogue_records": 93,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1971,
+      "catalogue_records": 103,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1972,
+      "catalogue_records": 117,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1973,
+      "catalogue_records": 118,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1974,
+      "catalogue_records": 116,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1975,
+      "catalogue_records": 108,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1976,
+      "catalogue_records": 103,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1977,
+      "catalogue_records": 109,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1978,
+      "catalogue_records": 116,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1979,
+      "catalogue_records": 111,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1980,
+      "catalogue_records": 119,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1981,
+      "catalogue_records": 115,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1982,
+      "catalogue_records": 127,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1983,
+      "catalogue_records": 108,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1984,
+      "catalogue_records": 109,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1985,
+      "catalogue_records": 120,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1986,
+      "catalogue_records": 119,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1987,
+      "catalogue_records": 137,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1988,
+      "catalogue_records": 129,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1989,
+      "catalogue_records": 136,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1990,
+      "catalogue_records": 132,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1991,
+      "catalogue_records": 156,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1992,
+      "catalogue_records": 84,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1993,
+      "catalogue_records": 81,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1994,
+      "catalogue_records": 70,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1995,
+      "catalogue_records": 66,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1996,
+      "catalogue_records": 72,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1997,
+      "catalogue_records": 70,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1998,
+      "catalogue_records": 64,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 1999,
+      "catalogue_records": 86,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 2000,
+      "catalogue_records": 112,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 2001,
+      "catalogue_records": 106,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 2002,
+      "catalogue_records": 100,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 2003,
+      "catalogue_records": 85,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 2004,
+      "catalogue_records": 96,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 2005,
+      "catalogue_records": 120,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 2006,
+      "catalogue_records": 138,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 2007,
+      "catalogue_records": 161,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 2008,
+      "catalogue_records": 168,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 2009,
+      "catalogue_records": 163,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 2010,
+      "catalogue_records": 172,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 2011,
+      "catalogue_records": 185,
+      "pdf_candidates": 1,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 2012,
+      "catalogue_records": 173,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 2013,
+      "catalogue_records": 189,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 2014,
+      "catalogue_records": 202,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 2015,
+      "catalogue_records": 231,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 2016,
+      "catalogue_records": 226,
+      "pdf_candidates": 1,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 2017,
+      "catalogue_records": 198,
+      "pdf_candidates": 0,
+      "coverage_state": "PINNED_METADATA",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 2018,
+      "catalogue_records": 0,
+      "pdf_candidates": 0,
+      "coverage_state": "CATALOGUE_NOT_OBTAINED",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 2019,
+      "catalogue_records": 0,
+      "pdf_candidates": 0,
+      "coverage_state": "CATALOGUE_NOT_OBTAINED",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 2020,
+      "catalogue_records": 0,
+      "pdf_candidates": 0,
+      "coverage_state": "CATALOGUE_NOT_OBTAINED",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 2021,
+      "catalogue_records": 0,
+      "pdf_candidates": 0,
+      "coverage_state": "CATALOGUE_NOT_OBTAINED",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 2022,
+      "catalogue_records": 0,
+      "pdf_candidates": 0,
+      "coverage_state": "CATALOGUE_NOT_OBTAINED",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 2023,
+      "catalogue_records": 0,
+      "pdf_candidates": 0,
+      "coverage_state": "CATALOGUE_NOT_OBTAINED",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 2024,
+      "catalogue_records": 0,
+      "pdf_candidates": 0,
+      "coverage_state": "CATALOGUE_NOT_OBTAINED",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 2025,
+      "catalogue_records": 2,
+      "pdf_candidates": 0,
+      "coverage_state": "OBSERVED_NOT_COMPLETE",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 2026,
+      "catalogue_records": 317,
+      "pdf_candidates": 1,
+      "coverage_state": "OBSERVED_NOT_COMPLETE",
+      "complete_issue_verified": 0
+    },
+    {
+      "year": 2027,
+      "catalogue_records": 0,
+      "pdf_candidates": 0,
+      "coverage_state": "CATALOGUE_NOT_OBTAINED",
+      "complete_issue_verified": 0
+    }
+  ],
+  "run": {
+    "new_labels": 0,
+    "new_supplemental_previews": 2,
+    "observed_html_links": 0,
+    "local_pdf_statuses": [],
+    "network": {
+      "status": "HOLD_ACCESS_TERMS_NOT_VERIFIED",
+      "downloads": 0,
+      "requests": 0
+    }
+  },
+  "desktop_mobile_browser": [
+    {
+      "width": 1200,
+      "all317": true,
+      "exact317": true,
+      "january19": true,
+      "source151": true,
+      "missing318": true,
+      "postRequests": 0
+    },
+    {
+      "width": 390,
+      "all317": true,
+      "exact317": true,
+      "january19": true,
+      "source151": true,
+      "missing318": true,
+      "postRequests": 0
+    }
+  ],
+  "html_evidence": {
+    "source_sha256": "9982e2ecda13dcb26b454eca532bc6ffd33f80c55977edfd4e25ebf467270b07",
+    "source_count": 4,
+    "same_hash": true,
+    "observed_pdf_links": 0,
+    "dynamic_module_reference": "FreeIssue/FreeIssue/freeIssue",
+    "archive_url": "https://slvesnik.com.mk/besplaten-pristap-do-izdanija.nspx",
+    "terms_url": "https://slvesnik.com.mk/uslovi-za-koristenje.nspx",
+    "terms_status": "NOT_RETRIEVED",
+    "browser_status": "ERR_HTTP2_PROTOCOL_ERROR",
+    "earlier_robots_status": "HTTP_503"
+  },
+  "copied_listing_count_2026": 317,
+  "originals_2026_missing": 316,
+  "unknown_years_2018_2025": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "private_db_only": true,
+  "prior_run": {
+    "new_labels": 0,
+    "new_supplemental_previews": 0,
+    "observed_html_links": 0,
+    "local_pdf_statuses": [
+      "duplicate_hash",
+      "duplicate_hash",
+      "duplicate_hash"
+    ],
+    "network": {
+      "status": "HOLD_ACCESS_TERMS_NOT_VERIFIED",
+      "downloads": 0,
+      "requests": 0
+    }
+  },
+  "year_2025_partial_preview_count": 2,
+  "year_2025_complete_catalogue_verified": false
+}

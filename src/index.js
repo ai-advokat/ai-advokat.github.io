@@ -1,4 +1,5 @@
 import {getIntakeEvidence} from "./gazette-source-intake-r89.js";
+import {lookupArchive2026,isArchive2026ListingRequest,formatArchive2026Listing} from "./gazette-archive-listing-r92.js";
 import { snapshotIndex } from "../assets/gazette-snapshot-lookup.mjs";
 import { RUNTIME_RELEASE_SHA } from "./runtime-release-id.js";
 const PUBLIC_CURRENT_LAW_WATCH_URL="https://ai-advokat.github.io/data/mk-current-law-watch-latest.json";
@@ -7233,7 +7234,8 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
   const gazetteYear=Number(gazetteNeedles.year||0);
   // A separately evidenced 2026 issue is not part of the 1944–2017 count.
   const supplementalGazetteRequest=(gazetteYear===2026 && gazetteNeedles.issueNumber==="151" && (!gazetteNeedles.issueDate || gazetteNeedles.issueDate==="2026-07-08") && (gazetteNeedles.explicitSignal || /^\s*151\s*\/\s*2026\s*$/u.test(routingQuery))) && !explicitWebRequested && !guideDocumentCheck.attachments.length;
-  const directGazetteRequest=(isDirectGazetteLookup(routingQuery,gazetteNeedles)||supplementalGazetteRequest)
+  const archive2026ListingRequest=!supplementalGazetteRequest && isArchive2026ListingRequest(routingQuery,gazetteNeedles) && !explicitWebRequested && !guideDocumentCheck.attachments.length;
+  const directGazetteRequest=(isDirectGazetteLookup(routingQuery,gazetteNeedles)||supplementalGazetteRequest||archive2026ListingRequest)
     && !explicitWebRequested && !guideDocumentCheck.attachments.length;
   if(!directGazetteRequest && openAIOnly && botMembership && readiness.provider!=="configured" && !freeProviderReady){
     return json(request,{ok:false,error:"gpt_provider_locked",message:"AI provider моментално не е достапен. Обидете се повторно подоцна.",
@@ -7312,6 +7314,10 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
   if(supplementalGazetteRequest){
     const sourceIntake=getIntakeEvidence("151",2026,"2026-07-08","СЛУЖБЕН ВЕСНИК НА РСМ");
     return json(request,{ok:true,answer:"Службен весник на РСМ бр. 151/2026, 8 јули 2026. Доставеното целосно издание има 192/192 страници со нативен текст. Акт 2194 — Закон за парничната постапка: проверени 519 наслови на членови; чл. 517–519 на PDF стр. 59, десна колона. Акт 2193 — Закон за изменување на Законот за судовите, почеток на стр. 2. Ова е одделен доказен запис за 2026, надвор од историските 8.638. Директна јавна PDF врска, сертификатска доверливост и применливо право остануваат HUMAN GATE.",provider:"canonical_corpus_no_model",model:null,mode:"passive_corpus",displayMode:"gazette_source_intake",sourceMode:"gazette_source_intake_no_model",sourceIntake,webSearchUsed:false,legalSources:[],caseLawSources:[],sources:[{title:"ЛДБИС · регистар на ЗПП 151/2026 (не директен PDF)",url:"https://ldbis.pravda.gov.mk/PregledNaZakon.aspx?id=74234",category:"official_registry",authorityRole:"registry_metadata_only"}],performance:{providerCalls:0,languageRepairProviderCalls:0},privacy:{providerCalled:false,quotaConsumed:false},humanGate:"Metadata and source intake only. Date selection and legal text promotion are not authorized."});
+  }
+  if(archive2026ListingRequest){
+    const row=lookupArchive2026(gazetteNeedles.issueNumber);
+    return json(request,{ok:true,answer:formatArchive2026Listing(row),provider:"canonical_corpus_no_model",model:null,mode:"passive_corpus",displayMode:"gazette_archive_listing",sourceMode:"gazette_archive_listing_no_model",gazetteArchiveListing:row,legalSources:[],caseLawSources:[],sources:[],performance:{providerCalls:0,languageRepairProviderCalls:0},privacy:{providerCalled:false,quotaConsumed:false},webSearchUsed:false,humanGate:"Operator-supplied listing; no PDF/date/current-law authority."});
   }
   if(directGazetteRequest){
     const [directGazette,issueContents]=await Promise.all([
