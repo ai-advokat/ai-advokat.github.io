@@ -1,3 +1,4 @@
+import {parseLegalProductRequest,legalProduct,formatLegalProduct} from './legal-product-dossiers-r101.js';
 import {parseIndependentPortalRequest,independentPortals,formatIndependentPortals} from './independent-legal-portals-r100.js';
 import {parseFreeSourceRequest,freeSourceCandidates,formatFreeSourceCandidates} from "./free-legal-source-candidates-r99.js";
 import {parseArticleLocatorRequest,resolveArticleLocator,formatArticleLocator,lookup2025Candidate,format2025Candidate} from "./gazette-article-locator-r96.js";
@@ -7249,7 +7250,8 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
   const freeSourceRequest=!explicitWebRequested&&!guideDocumentCheck.attachments.length
     ? parseFreeSourceRequest(userQ):null;
   const independentPortalRequest=!explicitWebRequested&&!guideDocumentCheck.attachments.length ? parseIndependentPortalRequest(userQ):null;
-  const directGazetteRequest=(isDirectGazetteLookup(routingQuery,gazetteNeedles)||supplementalGazetteRequest||archive2026ListingRequest||!!locatorRequest||!!candidate2025||!!governedArticleRequest||!!freeSourceRequest||!!independentPortalRequest)
+  const legalProductRequest=!explicitWebRequested&&!guideDocumentCheck.attachments.length ? parseLegalProductRequest(userQ):null;
+  const directGazetteRequest=(isDirectGazetteLookup(routingQuery,gazetteNeedles)||supplementalGazetteRequest||archive2026ListingRequest||!!locatorRequest||!!candidate2025||!!governedArticleRequest||!!freeSourceRequest||!!independentPortalRequest||!!legalProductRequest)
     && !explicitWebRequested && !guideDocumentCheck.attachments.length;
   if(!directGazetteRequest && openAIOnly && botMembership && readiness.provider!=="configured" && !freeProviderReady){
     return json(request,{ok:false,error:"gpt_provider_locked",message:"AI provider моментално не е достапен. Обидете се повторно подоцна.",
@@ -7325,6 +7327,12 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
   // Exact issue/year requests are resolved deterministically from official metadata
   // and, where activated, the reconciled official chronological-register contents index.
   // Scholarly/authorial fallback and model inference are forbidden in this lane.
+  if(legalProductRequest){
+    const b=legalProduct(legalProductRequest);
+    const english=legalProductRequest.english||String(payload.outputLanguage||"").toLowerCase()==="en";
+    const sources=[...b.records,...b.eu_source_observations].map(r=>({title:english?r.title_en:r.title_mk,url:r.url,category:"legal_research_navigation",authorityRole:"navigation_only_not_legal_authority",registered:true}));
+    return json(request,{ok:true,answer:formatLegalProduct(b,english),provider:"canonical_corpus_no_model",model:null,mode:"passive_corpus",displayMode:"legal_product_dossier",sourceMode:"legal_product_dossier_no_model",legalProductDossier:b,sources,legalSources:[],caseLawSources:[],webSearchUsed:false,performance:{providerCalls:0,languageRepairProviderCalls:0},privacy:{providerCalled:false,quotaConsumed:false},humanGate:"Research navigation only; no current law, automatic promotion or paid usage."});
+  }
   if(independentPortalRequest){
     const b=independentPortals(independentPortalRequest);
     const english=independentPortalRequest.english||String(payload.outputLanguage||"").toLowerCase()==="en";

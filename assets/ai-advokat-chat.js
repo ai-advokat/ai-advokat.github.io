@@ -593,10 +593,10 @@
     }
     if(Array.isArray(m.sources) && m.sources.length){
       const sourceBox=document.createElement("div");sourceBox.className="ai-msg-source";
-      const label=document.createElement("strong");label.textContent=m.sourceMode==="independent_legal_portals_no_model"?"Официјални портали · навигација":"Web извори";
+      const label=document.createElement("strong");label.textContent=["independent_legal_portals_no_model","legal_product_dossier_no_model"].includes(m.sourceMode)?"Правни извори · навигација":"Web извори";
       sourceBox.append(label);
       const links=document.createElement("div");links.className="ai-msg-tools";
-      m.sources.slice(0,m.sourceMode==="independent_legal_portals_no_model"?24:8).forEach((s,i)=>{
+      m.sources.slice(0,["independent_legal_portals_no_model","legal_product_dossier_no_model"].includes(m.sourceMode)?24:8).forEach((s,i)=>{
         const href=safeHttpUrl(s?.url);
         if(!href) return;
         const a=document.createElement("a");

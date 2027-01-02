@@ -1,0 +1,18 @@
+{
+ "schema":"aiadvokat-eu-association-observations-r101/v1",
+ "checked_on":"2027-01-02",
+ "source_policy":"https://eur-lex.europa.eu/content/legal-notice/legal-notice.html?locale=en",
+ "cellar_documentation":"https://op.europa.eu/en/web/webtools/linked-data-and-sparql-test-linda",
+ "records":[
+  {"celex":"22004A0320(03)","role":"original_agreement","url":"https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX%3A22004A0320%2803%29","publication_date":"2004-03-20","title_mk":"Спогодба за стабилизација и асоцијација — изворно објавен текст","title_en":"Stabilisation and Association Agreement — originally published text","direct_cellar_http_status":404},
+  {"celex":"02004A0320(03)-20150501","role":"dated_informational_consolidation","url":"https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02004A0320%2803%29-20150501","consolidation_as_of":"2015-05-01","title_mk":"Датиран информативен пречистен текст — 1 мај 2015","title_en":"Dated informational consolidation — 1 May 2015","direct_cellar_http_status":404},
+  {"celex":"22004X0323(01)","role":"entry_into_force_notice","url":"https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A22004X0323%2801%29","entry_into_force_reported":"2004-04-01","title_mk":"Посебно известување за влегување во сила — 1 април 2004","title_en":"Separate entry-into-force notice — 1 April 2004","direct_cellar_http_status":404}
+ ],
+ "source_observation":"official_eurlex_public_search_metadata",
+ "original_bytes_verified":false,
+ "current_law_authority":false,
+ "domestic_gazette_authority":false,
+ "bulk_reuse_authorized":false,
+ "retries_authorized":false,
+ "paid_cost_mkd":0
+}

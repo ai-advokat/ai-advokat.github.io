@@ -1,0 +1,156 @@
+{
+  "review_status": "PRIVATE_HOLD",
+  "checks": [
+    {
+      "route": "/api/chat",
+      "scope": "правна карта македонија",
+      "n": 15,
+      "link_verified": true
+    },
+    {
+      "route": "/api/chat",
+      "scope": "правна карта балкан",
+      "n": 8,
+      "link_verified": true
+    },
+    {
+      "route": "/api/chat",
+      "scope": "правна карта регион",
+      "n": 6,
+      "link_verified": true
+    },
+    {
+      "route": "/api/chat",
+      "scope": "правна карта свет",
+      "n": 22,
+      "link_verified": true
+    },
+    {
+      "route": "/api/chat",
+      "scope": "правна карта ЕУ договор",
+      "n": 3,
+      "link_verified": true
+    },
+    {
+      "route": "/api/bot",
+      "scope": "правна карта македонија",
+      "n": 15,
+      "link_verified": true
+    },
+    {
+      "route": "/api/bot",
+      "scope": "правна карта балкан",
+      "n": 8,
+      "link_verified": true
+    },
+    {
+      "route": "/api/bot",
+      "scope": "правна карта регион",
+      "n": 6,
+      "link_verified": true
+    },
+    {
+      "route": "/api/bot",
+      "scope": "правна карта свет",
+      "n": 22,
+      "link_verified": true
+    },
+    {
+      "route": "/api/bot",
+      "scope": "правна карта ЕУ договор",
+      "n": 3,
+      "link_verified": true
+    }
+  ],
+  "calls": [
+    {
+      "route": "/api/chat",
+      "status": 200,
+      "providerCalls": 0,
+      "quotaConsumed": false,
+      "candidateCount": 15,
+      "costMkd": 0
+    },
+    {
+      "route": "/api/chat",
+      "status": 200,
+      "providerCalls": 0,
+      "quotaConsumed": false,
+      "candidateCount": 8,
+      "costMkd": 0
+    },
+    {
+      "route": "/api/chat",
+      "status": 200,
+      "providerCalls": 0,
+      "quotaConsumed": false,
+      "candidateCount": 6,
+      "costMkd": 0
+    },
+    {
+      "route": "/api/chat",
+      "status": 200,
+      "providerCalls": 0,
+      "quotaConsumed": false,
+      "candidateCount": 22,
+      "costMkd": 0
+    },
+    {
+      "route": "/api/chat",
+      "status": 200,
+      "providerCalls": 0,
+      "quotaConsumed": false,
+      "candidateCount": 3,
+      "costMkd": 0
+    },
+    {
+      "route": "/api/bot",
+      "status": 200,
+      "providerCalls": 0,
+      "quotaConsumed": false,
+      "candidateCount": 15,
+      "costMkd": 0
+    },
+    {
+      "route": "/api/bot",
+      "status": 200,
+      "providerCalls": 0,
+      "quotaConsumed": false,
+      "candidateCount": 8,
+      "costMkd": 0
+    },
+    {
+      "route": "/api/bot",
+      "status": 200,
+      "providerCalls": 0,
+      "quotaConsumed": false,
+      "candidateCount": 6,
+      "costMkd": 0
+    },
+    {
+      "route": "/api/bot",
+      "status": 200,
+      "providerCalls": 0,
+      "quotaConsumed": false,
+      "candidateCount": 22,
+      "costMkd": 0
+    },
+    {
+      "route": "/api/bot",
+      "status": 200,
+      "providerCalls": 0,
+      "quotaConsumed": false,
+      "candidateCount": 3,
+      "costMkd": 0
+    }
+  ],
+  "product_count": 4,
+  "unified_source_records": 51,
+  "original_pdf_count_added": 0,
+  "paid_cost_mkd": 0,
+  "real_provider_calls": 0,
+  "production_changed": false,
+  "legal_text_authority": false,
+  "current_law_authority": false,
+  "external_zoki_consolidator_verified": false
+}

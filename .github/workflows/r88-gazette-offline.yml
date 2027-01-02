@@ -54,3 +54,7 @@ jobs:
           node --check src/free-legal-source-candidates-r99.js
           node --check scripts/r100-independent-portals-browser-review.mjs
           node --check src/independent-legal-portals-r100.js
+          python -m py_compile scripts/build-legal-products-r101.py
+          python scripts/test-legal-products-r101.py
+          node --check scripts/r101-legal-product-browser-review.mjs
+          node --check src/legal-product-dossiers-r101.js
