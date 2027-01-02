@@ -1,3 +1,4 @@
+import {getIntakeEvidence} from "./gazette-source-intake-r89.js";
 import { snapshotIndex } from "../assets/gazette-snapshot-lookup.mjs";
 import { RUNTIME_RELEASE_SHA } from "./runtime-release-id.js";
 const PUBLIC_CURRENT_LAW_WATCH_URL="https://ai-advokat.github.io/data/mk-current-law-watch-latest.json";
@@ -7230,7 +7231,9 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
   // require an AI binding or spend model quota for this narrowly scoped request.
   const gazetteNeedles=extractGazetteIssueNeedles(routingQuery);
   const gazetteYear=Number(gazetteNeedles.year||0);
-  const directGazetteRequest=isDirectGazetteLookup(routingQuery,gazetteNeedles)
+  // A separately evidenced 2026 issue is not part of the 1944–2017 count.
+  const supplementalGazetteRequest=(gazetteYear===2026 && gazetteNeedles.issueNumber==="151" && (!gazetteNeedles.issueDate || gazetteNeedles.issueDate==="2026-07-08") && (gazetteNeedles.explicitSignal || /^\s*151\s*\/\s*2026\s*$/u.test(routingQuery))) && !explicitWebRequested && !guideDocumentCheck.attachments.length;
+  const directGazetteRequest=(isDirectGazetteLookup(routingQuery,gazetteNeedles)||supplementalGazetteRequest)
     && !explicitWebRequested && !guideDocumentCheck.attachments.length;
   if(!directGazetteRequest && openAIOnly && botMembership && readiness.provider!=="configured" && !freeProviderReady){
     return json(request,{ok:false,error:"gpt_provider_locked",message:"AI provider моментално не е достапен. Обидете се повторно подоцна.",
@@ -7306,6 +7309,10 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
   // Exact issue/year requests are resolved deterministically from official metadata
   // and, where activated, the reconciled official chronological-register contents index.
   // Scholarly/authorial fallback and model inference are forbidden in this lane.
+  if(supplementalGazetteRequest){
+    const sourceIntake=getIntakeEvidence("151",2026,"2026-07-08","СЛУЖБЕН ВЕСНИК НА РСМ");
+    return json(request,{ok:true,answer:"Службен весник на РСМ бр. 151/2026, 8 јули 2026. Доставеното целосно издание има 192/192 страници со нативен текст. Акт 2194 — Закон за парничната постапка: проверени 519 наслови на членови; чл. 517–519 на PDF стр. 59, десна колона. Акт 2193 — Закон за изменување на Законот за судовите, почеток на стр. 2. Ова е одделен доказен запис за 2026, надвор од историските 8.638. Директна јавна PDF врска, сертификатска доверливост и применливо право остануваат HUMAN GATE.",provider:"canonical_corpus_no_model",model:null,mode:"passive_corpus",displayMode:"gazette_source_intake",sourceMode:"gazette_source_intake_no_model",sourceIntake,webSearchUsed:false,legalSources:[],caseLawSources:[],sources:[{title:"ЛДБИС · регистар на ЗПП 151/2026 (не директен PDF)",url:"https://ldbis.pravda.gov.mk/PregledNaZakon.aspx?id=74234",category:"official_registry",authorityRole:"registry_metadata_only"}],performance:{providerCalls:0,languageRepairProviderCalls:0},privacy:{providerCalled:false,quotaConsumed:false},humanGate:"Metadata and source intake only. Date selection and legal text promotion are not authorized."});
+  }
   if(directGazetteRequest){
     const [directGazette,issueContents]=await Promise.all([
       gazetteYear<=2017
@@ -7349,7 +7356,9 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
 
     const boundDocs=await Promise.all(issueRows.map(i=>findGazetteBoundDocument(env,i)));
     const answerParts=[];
-    if(hasMetadata){answerParts.push(formatGazetteIssueMetadataAnswer(issueRows));if(directGazette.sourceLayer==="verified_cc0_snapshot")answerParts.push("Изворен слој: проверен фиксен CC0 snapshot 1944–2017; не е тековен D1 увид.");}
+    if(hasMetadata){answerParts.push(formatGazetteIssueMetadataAnswer(issueRows));if(directGazette.sourceLayer==="verified_cc0_snapshot")answerParts.push("Изворен слој: проверен фиксен CC0 snapshot 1944–2017; не е тековен D1 увид.");
+      for(const i of issueRows){const evidence=getIntakeEvidence(i.issue_number,i.year,i.issue_date,i.publication_type);if(evidence)answerParts.push(`Доставен извор за бр. ${i.issue_number}/${i.year}: ${evidence.nativeReadablePages}/${evidence.pdfPages} страници со нативен текст. ${evidence.acts.length?"Контролирани наслови и почетни страници: "+evidence.acts.map(a=>a.title+" · "+a.articleCount+" нумерирани членови · PDF стр. "+a.firstPage+"–"+a.lastPage).join("; ")+". ":"Позициите на актите се одделна проверка. "}Директната јавна PDF врска и правната примена се HOLD; ова не е заверен правен текст.`);}
+    }
     answerParts.push(formatGazetteIssueContents(safeContents));
     const answer=answerParts.join("\n\n");
 
@@ -7401,6 +7410,7 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
         year:Number(i.year),
         issueDate:String(i.issue_date),
         evidenceCardUrl:gazetteIssueCardUrl(i),
+        sourceIntake:getIntakeEvidence(i.issue_number,i.year,i.issue_date,i.publication_type),
         documentStatus:boundDocs[index].state,
         officialPdfUrl:boundDocs[index].document?.url||null,
         sourceAuthority:String(i.source_authority||"ЈП „Службен весник на РСМ“"),
@@ -10865,7 +10875,11 @@ async function handleGazetteIssueDocument(request,env,url){
     return json(request,{ok:false,error:"invalid_gazette_issue_identity"},400);
   try{
     const row=await env.DB.prepare(`SELECT publication_type,issue_number,issue_date,year FROM gazette_issue_metadata WHERE issue_number=? AND issue_date=? AND publication_type=?`).bind(number,date,type).first();
-    if(!row)return json(request,{ok:false,error:"gazette_issue_not_found"},404);
+    if(!row){
+      const sourceIntake=getIntakeEvidence(number,Number(date.slice(0,4)),date,type);
+      if(sourceIntake)return json(request,{ok:true,identity:{publication_type:type,issue_number:number,issue_date:date,year:Number(date.slice(0,4))},documentStatus:"not_bound",document:null,sourceIntake,contentsStatus:"not_loaded",contentsComplete:false,contents:[],metadataOnly:true,currentLawAuthority:false});
+      return json(request,{ok:false,error:"gazette_issue_not_found"},404);
+    }
     const bound=await findGazetteBoundDocument(env,row);
     // The contents index identifies a Macedonian issue by year/number, not by type/date.
     // Never attach its entries to a historical ambiguous identity.
@@ -10873,6 +10887,7 @@ async function handleGazetteIssueDocument(request,env,url){
     const contents=(Number(row.year)>=1991&&row.publication_type==="СЛУЖБЕН ВЕСНИК НА РМ"&&Number(variants?.n)===1)
       ? await findGazetteIssueContents(env,{year:Number(row.year),issueNumber:number}) : {state:"not_loaded",items:[],complete:false};
     return json(request,{ok:true,identity:row,documentStatus:bound.state,document:bound.document,
+      sourceIntake:getIntakeEvidence(row.issue_number,row.year,row.issue_date,row.publication_type),
       contentsStatus:contents.state,contentsComplete:contents.complete===true,
       contents:(contents.items||[]).map(i=>({title:i.title,pageStart:i.page_start||null,actType:i.act_type})),
       metadataOnly:true,currentLawAuthority:false});

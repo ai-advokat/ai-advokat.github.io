@@ -17,14 +17,15 @@ test('court corroboration is distinct from original Gazette intake and cannot se
     assert.equal(e.registry.applicationDateListed,'2027-01-18');
     assert.equal(e.quarantineFrom,'2027-01-16');
     assert.equal(e.court.decision,'У.бр.106/2026');
-    assert.deepEqual(e.provisions.map(x=>[x.article,x.status]),[[517,'original_pending'],[518,'official_court_corroborated'],[519,'official_court_corroborated']]);
-    assert.equal(e.provisions[0].summary,null);
+    assert.deepEqual(e.provisions.map(x=>[x.article,x.status]),[[517,'operator_supplied_original_page_checked'],[518,'original_page_checked_and_court_corroborated'],[519,'original_page_checked_and_court_corroborated']]);
+    assert.match(e.provisions[0].summary,/првостепена пресуда/);
+    assert.equal(e.originalPdfReceived,true);assert.equal(e.originalPageContentVerified,true);assert.equal(e.document.pdfPage,59);assert.equal(e.document.certificateTrustVerified,false);
     assert.deepEqual(e.provisions[1].priorGazetteIssues,['79/2005','110/2008','83/2009','116/2010','124/2015']);
     assert.equal(e.provisions[2].generalMonths,6);
     assert.equal(e.provisions[2].exceptionMonths,18);
     assert.equal(e.provisions[2].exceptionArticle,103);
-    assert.equal(p.source.documentPageVerified,false);
-    assert.equal(p.articleMap.verificationStatus,'original_pdf_pending');
+    assert.equal(p.source.documentPageVerified,true);assert.equal(p.source.documentPage,59);
+    assert.equal(p.articleMap.verificationStatus,'candidate_heading_locators_verified_mapping_not_approved');
   }
   assert.equal(zppReviewHold('mk:zpp','2026-11-11'),null);
   assert.equal(zppReviewHold('mk:zkp','2027-01-18'),null);
@@ -40,7 +41,7 @@ for(const path of ['/api/chat','/api/bot']){
   assert.equal(calls,0);
   assert.equal(p.privacy.providerCalled,false);
   assert.equal(p.privacy.quotaConsumed,false);
-  assert.equal(p.transitionEvidence.originalPdfVerified,false);
+  assert.equal(p.transitionEvidence.originalPdfVerified,false);assert.equal(p.transitionEvidence.originalPageContentVerified,true);
   assert.match(p.message,/У\.бр\.106\/2026/);
   assert.match(p.message,/чл\. 103/);
  });

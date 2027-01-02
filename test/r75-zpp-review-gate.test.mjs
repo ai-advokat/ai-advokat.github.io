@@ -13,7 +13,7 @@ test('bounded names and exact comparison mapping without version selection',()=>
     const p=zppReviewHold('mk:zpp',d);
     assert.equal(p.classification,'HOLD');
     assert.deepEqual(p.articleMap.entries.map(x=>[x.historic,x.candidate]),[[184,183],[274,284],[322,342]]);
-    assert.equal(p.source.documentPage,123);
+    assert.equal(p.source.documentPage,59);assert.equal(p.source.documentPageVerified,true);
     assert.match(p.message,/првостепена пресуда.+укината/);
     assert.equal(p.selectedVersion,undefined);
   }
