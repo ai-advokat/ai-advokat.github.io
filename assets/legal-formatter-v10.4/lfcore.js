@@ -511,7 +511,22 @@
   // (1)"), NOT a new paragraph.
   const PARA_REF_WORDS = /(^|[^а-шѓѕјљњќџ])(став|ставот|ставови|ставовите|ставовиte|член|членот|членовите|точка|точката|точки|алинеја|алинејата|алинеи|алинеите)$/i;
 
+  // A line-wrapped statutory reference is not a paragraph marker. Preserve
+  // every reference character; only remove the physical line break.
+  function joinWrappedParagraphReferences(body) {
+    const lines = body.split('\n'), out = [];
+    const chain = /(?:^|[^а-шѓѕјљњќџ])став(?:ови(?:те)?|от)?\s*\(\d+\)(?:\s*[,и]\s*\(\d+\))*\s*(?:и|или|,)$/iu;
+    for (const line of lines) {
+      const prev = out.length ? out[out.length - 1].trimEnd() : '';
+      if (/^\s*\(\d+\)/.test(line) && (PARA_REF_WORDS.test(prev) || chain.test(prev))) {
+        out[out.length - 1] = prev + ' ' + line.trimStart();
+      } else out.push(line);
+    }
+    return out.join('\n');
+  }
+
   function parseParagraphs(body) {
+    body = joinWrappedParagraphReferences(body);
     const paras = [];
     const cand = [];
     let m;
@@ -533,7 +548,12 @@
       const prevText = idx.length ? body.slice(idx[idx.length - 1].contentStart, c.start).trim() : body.slice(0, c.start).trim();
       const prevEndsOk = idx.length === 0 || /[.;:!?“"»)]$/.test(prevText);   // (b)
       const startsLower = /^[а-шѓѕјљњќџ]/.test(after.trim());                 // (c)
-      const ok = (c.num === expected) && (prevEndsOk || !startsLower);        // (a)+(b/c)
+      // A source may print an unnumbered opening passage followed by explicit
+      // (2). Preserve the printed marker instead of inventing (1). This
+      // anomaly is warned on by the validator, never silently certified.
+      const missingInitial = idx.length === 0 && c.num === 2 && prevText.length > 20 &&
+        /[.!?]$/.test(prevText) && /^[А-ШЃЅЈЉЊЌЏ]/.test(after.trim());
+      const ok = ((c.num === expected) && (prevEndsOk || !startsLower)) || missingInitial;        // (a)+(b/c)
       if (ok) { idx.push(c); expected = c.num + 1; }
       // rejected → left inline (no split here)
     }
@@ -584,7 +604,7 @@
   // first paragraph. Returns {title, titleConfidence, possibleTitle, body}.
   // Strict guards stop a PDF/OCR-clipped sentence from being mistaken for a title.
   function splitTitleAndBody(block) {
-    const lines = block.split('\n');
+    const lines = joinWrappedParagraphReferences(block).split('\n');
     let i = 0;
     while (i < lines.length && !lines[i].trim()) i++;
     const first = (lines[i] || '').trim();
@@ -747,21 +767,68 @@
   function popGap(block, options) {
     let lines = block.split('\n');
     while (lines.length && !lines[lines.length - 1].trim()) lines.pop();
-    // Opt-in, layout-preserving intake: keep a paired and indented lettered
-    // subheading out of the previous article, never a normal list item.
-    let letteredTail=null;
-    if(options?.letteredSectionTail && lines.length){
-      const tail=lines[lines.length-1];
-      let i=lines.length-2;
-      while(i>=0&&!lines[i].trim()) i--;
-      const parent=lines[i]||'';
-      let j=i-1;
-      while(j>=0&&!lines[j].trim()) j--;
-      if(i<lines.length-2 && /^ {8,}[a-zа-шѓѕјљњќџ]\)\s+[А-ШЃЅЈЉЊЌЏ][^.;:!?]{2,100}$/u.test(tail.trimEnd()) &&
-        /^ {8,}\d{1,2}\.\s+/.test(parent) && classifyStructuralLine(parent)?.type==='поднаслов' &&
-        /[.!?]$/.test((lines[j]||'').trim())){
-        letteredTail={text:tail.trim(),type:'потточка-наслов'};
-        lines.pop();
+    // Layout-bound heading recognition: only in an article gap immediately
+    // before the next article. A blank-delimited group may contain a paired
+    // section/subsection and an optional article title. Do not eat normal lists.
+    let layoutTail = [];
+    if (options?.letteredSectionTail && lines.length) {
+      const blocks = [];
+      for (let i = 0; i < lines.length;) {
+        if (!lines[i].trim()) { i++; continue; }
+        const start = i;
+        while (i < lines.length && lines[i].trim()) i++;
+        blocks.push({ start, end:i, text:lines.slice(start,i).map(x=>x.trim()).join(' ') });
+      }
+      const wordHeading = x => x && /^[А-ШЃЅЈЉЊЌЏ]/.test(x.text) && !/[.;:!?]$/.test(x.text);
+      // An optional short article title must be after the pair or chapter.
+      for (const tailOffset of [0,1]) {
+        const k=blocks.length-1-tailOffset, child=blocks[k], parent=blocks[k-1], before=blocks[k-2];
+        const article=tailOffset?blocks[k+1]:null;
+        if (tailOffset && (!wordHeading(article)||article.text.length>110)) continue;
+        if (!child || !parent) continue;
+        const parentOK=classifyStructuralLine(parent.text)?.type==='поднаслов';
+        const childOK=/^[a-zа-шѓѕјљњќџ]\)\s+[А-ШЃЅЈЉЊЌЏ][^.;:!?]{2,100}$/u.test(child.text);
+        const clearlySeparated=before&&/[.!?]$/.test(before.text)&&parent.start>before.end&&child.start>parent.end;
+        if (parentOK&&childOK&&clearlySeparated) {
+          layoutTail=[{text:parent.text,type:'поднаслов'},{text:child.text,type:'потточка-наслов'}];
+          if(article)layoutTail.push({text:article.text,type:'наслов'});
+          lines=lines.slice(0,parent.start);break;
+        }
+      }
+      // Preserve legacy indented layout when the parent follows the body
+      // without a blank line (R75). As before, both headings must be indented.
+      if (!layoutTail.length) {
+        const tail=lines[lines.length-1]||'';let i=lines.length-2;
+        while(i>=0&&!lines[i].trim())i--;
+        const parent=lines[i]||'';let j=i-1;
+        while(j>=0&&!lines[j].trim())j--;
+        if(i<lines.length-2&&/^ {8,}[a-zа-шѓѕјљњќџ]\)\s+[А-ШЃЅЈЉЊЌЏ][^.;:!?]{2,100}$/u.test(tail.trimEnd())&&
+          /^ {8,}\d{1,2}\.\s+/.test(parent)&&classifyStructuralLine(parent)?.type==='поднаслов'&&/[.!?]$/.test((lines[j]||'').trim())){
+          layoutTail=[{text:parent.trim(),type:'поднаслов'},{text:tail.trim(),type:'потточка-наслов'}];lines=lines.slice(0,i);
+        }
+      }
+      // Chapter-anchored title or tightly printed numbered heading, followed
+      // by an optional article heading. Only remove a group after a completed
+      // provision and an explicit chapter anchor; never infer headings from prose.
+      if(!layoutTail.length){
+        for(let k=blocks.length-2;k>=Math.max(1,blocks.length-5);k--){
+          const anchor=blocks[k];if(!/^Глава\s+\S+/iu.test(anchor.text))continue;
+          const tail=blocks.slice(k+1);
+          if(!tail.length||tail.length>3)continue;
+          let start=k;
+          while(start>0&&(classifyStructuralLine(blocks[start-1].text)?.type==='дел'||isAllCapsCyrillic(blocks[start-1].text)))start--;
+          if(start<1||!/[.!?]$/.test(blocks[start-1].text)||blocks[start].start<=blocks[start-1].end)continue;
+          const special=tail.findIndex(x=>/^\d{1,2}\.[А-ШЃЅЈЉЊЌЏ][^.;:!?]{2,145}$/u.test(x.text)||(wordHeading(x)&&x.text.length>110&&x.text.length<=240&&!/[.!?;:]/.test(x.text)));
+          if(special<0)continue;
+          if(!tail.every((x,i)=>i===special||classifyStructuralLine(x.text)||wordHeading(x)&&x.text.length<=110))continue;
+          layoutTail=blocks.slice(start).map((x,i,all)=>{
+            const cls=classifyStructuralLine(x.text);
+            if(cls)return {text:x.text,type:cls.type};
+            if(/^\d{1,2}\.[А-ШЃЅЈЉЊЌЏ]/u.test(x.text))return {text:x.text,type:'поднаслов'};
+            return {text:x.text,type:x.text.length>110?'секција':i===all.length-1?'наслов':'секција'};
+          });
+          lines=lines.slice(0,blocks[start].start);break;
+        }
       }
     }
     // Join soft-wrapped continuation lines so a wrapped descriptive heading
@@ -792,7 +859,7 @@
     // Merge adjacent ALL-CAPS section lines into one structural title (spec #4):
     // "КОНФИСКАЦИЈА НА ИМОТ И ИМОТНА КОРИСТ" + "И ОДЗЕМАЊЕ НА ПРЕДМЕТИ" → one.
     const gap = gapRev.reverse();
-    if(letteredTail)gap.push(letteredTail);
+    if(layoutTail.length)gap.push(...layoutTail);
     const mergedGap = [];
     for (const item of gap) {
       const prev = mergedGap[mergedGap.length - 1];
@@ -1869,6 +1936,9 @@
       for (let i = 1; i < nums.length; i++) {
         if (nums[i] !== nums[i - 1] + 1) add('warning', 'paragraph_gap', 'Прекинати ставови во член ' + a.number + ' (' + nums.join(',') + ').', a.number);
       }
+      if (nums[0] === 2 && a.paragraphs[0]?.number == null) {
+        add('warning', 'source_initial_paragraph_number_missing', 'Член ' + a.number + ': изворот има ненумериран почеток пред став (2); проверете го оригиналот. Не е додаден став (1).', a.number);
+      }
       // double paragraph marking, e.g. "(1) (1) ..." left by a bad replace
       a.paragraphs.forEach(p => {
         const rendered = (p.number != null ? '(' + p.number + ') ' : '') + (p.text || '');
@@ -2757,7 +2827,10 @@
       if (nums[i] > nums[i - 1] + 1) { flags.push('paragraph_number_regression'); break; }
     }
     const bodyStr = a.paragraphs.map(function (p) { return p.text; }).join(' ');
-    if (/(^|\s)(Глава|ГЛАВА|ДЕЛ|Оддел|Отсек)\s+(прв|втор|трет|четврт|петт|шест|седм|осм|девет|десет|единаес|дванаес|тринаес|четрнаес|петнаес|шеснаес|седумнаес|осумнаес|деветнаес|дваесет|триесет|четириесет|педесет|[IVXLC]+)/.test(bodyStr)) flags.push('structural_heading_leak');
+    // A grammatical statutory cross-reference is not a structural divider.
+    // Mask only this exact reference form for QA; the working text is unchanged.
+    const structuralBody=bodyStr.replace(/(?:^|\s)од\s+Глава\s+[IVXLC]+\s+од\s+овој\s+закон(?=[\s.,;:!?)]|$)/gu,' [упатување] ');
+    if (/(^|\s)(Глава|ГЛАВА|ДЕЛ|Оддел|Отсек)\s+(прв|втор|трет|четврт|петт|шест|седм|осм|девет|десет|единаес|дванаес|тринаес|четрнаес|петнаес|шеснаес|седумнаес|осумнаес|деветнаес|дваесет|триесет|четириесет|педесет|[IVXLC]+)/.test(structuralBody)) flags.push('structural_heading_leak');
     if (/(^|\s)(ПРЕОДНИ|ЗАВРШНИ)\b/.test(bodyStr)) { if (flags.indexOf('structural_heading_leak') < 0) flags.push('structural_heading_leak'); }
     // numbered section heading glued to the very end of the body (spec #3/#7)
     if (RE_INLINE_TAIL.test(bodyStr.replace(/\s+$/, '')) && !/\b(член|членот|став|ставот|точка|алинеја)\s+\d{1,2}\.\s*$/i.test(bodyStr)) flags.push('numbered_section_heading_leak');

@@ -36,3 +36,4 @@ jobs:
           python -m py_compile scripts/gazette_synthetic_cycle_r93.py scripts/r93-build-dashboard.py
           python scripts/test-gazette-synthetic-cycle-r93.py
           node --check scripts/r93-motors-browser-review.mjs
+          node --check scripts/r94-verify-layout-fidelity.mjs
