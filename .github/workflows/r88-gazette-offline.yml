@@ -42,3 +42,7 @@ jobs:
           node --check assets/gazette-warning-review-r95.js
           node --check scripts/r96-dual-bot-browser-review.mjs
           node --check src/gazette-article-locator-r96.js
+          node --check assets/gazette-private-chunks-r97.js
+          node --check assets/gazette-private-chunks-r97-ui.js
+          node --check scripts/r97-exact-private-chunk-review.mjs
+          node --check scripts/r97-private-chunks-browser-review.mjs

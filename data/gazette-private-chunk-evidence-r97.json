@@ -1,0 +1,266 @@
+{
+  "review_status": "PRIVATE_HOLD",
+  "proof": [
+    {
+      "act_id": "sv-151-2026-61e5f84906ab586d-act-2194",
+      "source_sha256": "61e5f84906ab586df3bea07d74967f3827c8ef5fc40cd7f3775bef80bdd21fa7",
+      "text_sha256": "3b3a74103c6c8cbe6b5df0e4bc3c85c1107356c21dae253246e3cccf997e6a91",
+      "articles": 519,
+      "chunks": 1558,
+      "paragraphs": 1411,
+      "points": 147,
+      "alineas": 0,
+      "completeParagraphSelections": 1411,
+      "completePointSelections": 147,
+      "fullActExact": true,
+      "lawAnalysis": {
+        "article_count": 519,
+        "paragraph_count": 1411,
+        "point_count": 147,
+        "alinea_count": 0,
+        "articles_with_reference_mentions": 148,
+        "articles_with_legacy_typography_normalization": 5,
+        "legal_interpretation_performed": false,
+        "references_resolved": false,
+        "review_status": "PRIVATE_HOLD",
+        "human_gate_required": true,
+        "legal_text_authority": false,
+        "current_law_authority": false,
+        "publishable": false,
+        "case_specific_applicability_verified": false
+      }
+    },
+    {
+      "act_id": "sv-72-2016-803008db61114ae3-act-2060",
+      "source_sha256": "803008db61114ae3aad8513eff73d3142b9e6520df0309bc697b21257be7ed82",
+      "text_sha256": "6a720d96771d1c2b4b4cf3f5bb53dae339ce4c55826baa1317febf5b2f7f7ea0",
+      "articles": 184,
+      "chunks": 942,
+      "paragraphs": 731,
+      "points": 109,
+      "alineas": 100,
+      "completeParagraphSelections": 731,
+      "completePointSelections": 109,
+      "fullActExact": true,
+      "lawAnalysis": {
+        "article_count": 184,
+        "paragraph_count": 731,
+        "point_count": 109,
+        "alinea_count": 100,
+        "articles_with_reference_mentions": 32,
+        "articles_with_legacy_typography_normalization": 11,
+        "legal_interpretation_performed": false,
+        "references_resolved": false,
+        "review_status": "PRIVATE_HOLD",
+        "human_gate_required": true,
+        "legal_text_authority": false,
+        "current_law_authority": false,
+        "publishable": false,
+        "case_specific_applicability_verified": false
+      }
+    },
+    {
+      "act_id": "sv-72-2016-803008db61114ae3-act-2061",
+      "source_sha256": "803008db61114ae3aad8513eff73d3142b9e6520df0309bc697b21257be7ed82",
+      "text_sha256": "3854d561b6880ca56f451782abb44c4d8c4587b0bf2f3a31497d99b354c967e6",
+      "articles": 269,
+      "chunks": 1198,
+      "paragraphs": 906,
+      "points": 125,
+      "alineas": 165,
+      "completeParagraphSelections": 906,
+      "completePointSelections": 125,
+      "fullActExact": true,
+      "lawAnalysis": {
+        "article_count": 269,
+        "paragraph_count": 906,
+        "point_count": 125,
+        "alinea_count": 165,
+        "articles_with_reference_mentions": 66,
+        "articles_with_legacy_typography_normalization": 2,
+        "legal_interpretation_performed": false,
+        "references_resolved": false,
+        "review_status": "PRIVATE_HOLD",
+        "human_gate_required": true,
+        "legal_text_authority": false,
+        "current_law_authority": false,
+        "publishable": false,
+        "case_specific_applicability_verified": false
+      }
+    }
+  ],
+  "all_article_source_spans_exact": true,
+  "all_chunk_order_sha256_verified": true,
+  "no_remote_requests": true,
+  "source_text_republished": false,
+  "legal_authority_approved": false,
+  "publishable": false,
+  "human_gate_required": true,
+  "browser": {
+    "review_status": "PRIVATE_HOLD",
+    "proof": [
+      {
+        "act_id": "sv-151-2026-61e5f84906ab586d-act-2194",
+        "article_count": 519,
+        "source_article_169_exact": true,
+        "paragraph_2_exact": true,
+        "point_exact": true,
+        "keyword_search": true,
+        "law_analysis": true,
+        "full_act_export_exact_sha256": "3b3a74103c6c8cbe6b5df0e4bc3c85c1107356c21dae253246e3cccf997e6a91",
+        "unverified_amendment_invalidates": true
+      },
+      {
+        "act_id": "sv-72-2016-803008db61114ae3-act-2060",
+        "article_count": 184,
+        "source_article_169_exact": true,
+        "paragraph_2_exact": true,
+        "point_exact": true,
+        "keyword_search": true,
+        "law_analysis": true,
+        "full_act_export_exact_sha256": "6a720d96771d1c2b4b4cf3f5bb53dae339ce4c55826baa1317febf5b2f7f7ea0",
+        "unverified_amendment_invalidates": true
+      },
+      {
+        "act_id": "sv-72-2016-803008db61114ae3-act-2061",
+        "article_count": 269,
+        "source_article_169_exact": true,
+        "paragraph_2_exact": true,
+        "point_exact": true,
+        "keyword_search": true,
+        "law_analysis": true,
+        "full_act_export_exact_sha256": "3854d561b6880ca56f451782abb44c4d8c4587b0bf2f3a31497d99b354c967e6",
+        "unverified_amendment_invalidates": true
+      }
+    ],
+    "post_requests": 0,
+    "external_requests": 0,
+    "page_errors": [],
+    "legal_authority_approved": false,
+    "source_text_republished": false,
+    "publishable": false
+  },
+  "r95_browser_regression": {
+    "proof": [
+      {
+        "warningUnique": 14,
+        "warningEvidenceAttached": true,
+        "act": "sv-151-2026-61e5f84906ab586d-act-2194",
+        "articles": 519,
+        "classification": "WORKING_COPY · HUMAN GATE",
+        "validationErrors": 0,
+        "validationWarnings": 26,
+        "tracePage": 59,
+        "traceColumn": 2,
+        "sourceEvidence": true
+      },
+      {
+        "warningUnique": 10,
+        "warningEvidenceAttached": true,
+        "act": "sv-72-2016-803008db61114ae3-act-2060",
+        "articles": 184,
+        "classification": "WORKING_COPY · HUMAN GATE",
+        "validationErrors": 0,
+        "validationWarnings": 17,
+        "tracePage": 39,
+        "traceColumn": 1,
+        "sourceEvidence": true
+      },
+      {
+        "warningUnique": 14,
+        "warningEvidenceAttached": true,
+        "act": "sv-72-2016-803008db61114ae3-act-2061",
+        "articles": 269,
+        "classification": "WORKING_COPY · HUMAN GATE",
+        "validationErrors": 0,
+        "validationWarnings": 23,
+        "tracePage": 122,
+        "traceColumn": 1,
+        "sourceEvidence": true
+      }
+    ],
+    "qualifiedArticle169Choices": 3,
+    "unverifiedSelectionRejected": true,
+    "wrongPdfRejected": true,
+    "staleEditRejected": true,
+    "postRequests": 0,
+    "blockedExternalRequests": 0,
+    "pageErrors": []
+  },
+  "r96_dual_bot_browser_regression": {
+    "review_status": "PRIVATE_HOLD",
+    "checks": [
+      {
+        "route": "/api/chat",
+        "qualified_links": 3,
+        "second_turn_exact": true,
+        "deep_link_correct": true,
+        "unverified_export_disabled": true,
+        "provided_2025_pdf_candidate": true
+      },
+      {
+        "route": "/api/bot",
+        "qualified_links": 3,
+        "second_turn_exact": true,
+        "deep_link_correct": true,
+        "unverified_export_disabled": true,
+        "provided_2025_pdf_candidate": true
+      }
+    ],
+    "calls": [
+      {
+        "route": "/api/chat",
+        "status": 200,
+        "providerCalls": 0,
+        "quotaConsumed": false,
+        "locator": "ambiguous",
+        "sourceCandidate": null
+      },
+      {
+        "route": "/api/chat",
+        "status": 200,
+        "providerCalls": 0,
+        "quotaConsumed": false,
+        "locator": "matched",
+        "sourceCandidate": null
+      },
+      {
+        "route": "/api/chat",
+        "status": 200,
+        "providerCalls": 0,
+        "quotaConsumed": false,
+        "locator": null,
+        "sourceCandidate": "270/2025"
+      },
+      {
+        "route": "/api/bot",
+        "status": 200,
+        "providerCalls": 0,
+        "quotaConsumed": false,
+        "locator": "ambiguous",
+        "sourceCandidate": null
+      },
+      {
+        "route": "/api/bot",
+        "status": 200,
+        "providerCalls": 0,
+        "quotaConsumed": false,
+        "locator": "matched",
+        "sourceCandidate": null
+      },
+      {
+        "route": "/api/bot",
+        "status": 200,
+        "providerCalls": 0,
+        "quotaConsumed": false,
+        "locator": null,
+        "sourceCandidate": "270/2025"
+      }
+    ],
+    "real_provider_calls": 0,
+    "production_changed": false,
+    "legal_text_authority": false,
+    "current_law_authority": false,
+    "external_zoki_consolidator_verified": false
+  }
+}

@@ -29,6 +29,15 @@
  <div style="margin-top:8px"><label for="r91Article">Член (точна PDF локација)</label><input id="r91Article" type="number" min="1" step="1" value="1" disabled><div class="small" id="r91Locator" style="margin:6px 0">—</div><button id="r91Trace" type="button" class="secondary" disabled>Извези доказна локација JSON</button></div>
  <p class="small">Овој мост не внесува неидентификувани измени, не утврдува важечко право и не испраќа датотеки на сервер. За локална подготовка на работен JSON користете R91 extractor; ниту една верзија не е одобрена за објава.</p>
  </div></div>
+ <div class="card" style="margin-top:15px" id="r97PrivateChunks"><div class="head"><h2>R97 · Целосен член и закон</h2><span class="small">Локално · Human Gate</span></div><div class="body">
+ <div class="status warn" id="r97Status" role="status">Вчитајте го точниот R91 PDF и работен JSON погоре. Без проверен оригинал нема пребарување.</div>
+ <div class="actions"><button id="r97Build" type="button" class="primary" disabled>Изгради локален индекс</button></div>
+ <div class="two" style="margin-top:10px"><div><label for="r97Article">Член</label><input id="r97Article" type="number" min="1" step="1" value="1" disabled></div><div><label for="r97Paragraph">Став (опционално)</label><input id="r97Paragraph" type="number" min="1" step="1" placeholder="Сите ставови" disabled><label for="r97ParagraphMode" style="margin-top:6px">Како да се идентификува ставот</label><select id="r97ParagraphMode" disabled><option value="number">Печатен број</option><option value="index">Редослед (вклучително ненумериран)</option></select></div></div><label for="r97Point" style="margin-top:8px">Точка (опционално; точна ознака, без заграда)</label><input id="r97Point" disabled placeholder="1 или а">
+ <div class="actions"><button id="r97Read" type="button" class="secondary" disabled>Целосен баран член / став</button><button id="r97Full" type="button" class="secondary" disabled>Цел закон · локално TXT</button><button id="r97LawAnalysis" type="button" class="secondary" disabled>Структурна анализа на закон</button><button id="r97Export" type="button" class="secondary" disabled>Извези доказен резултат JSON</button></div>
+ <label for="r97Query" style="margin-top:10px">Термин во точниот акт</label><input id="r97Query" disabled placeholder="На пр. надлежност"><div class="actions"><button id="r97Search" type="button" class="secondary" disabled>Пребарај ги сите членови</button></div>
+ <div class="watch-list" id="r97SearchResults"></div><div class="status" id="r97Analysis">Структурна анализа: —</div><pre id="r97Text">Нема локален изворен текст.</pre>
+ <p class="small">Се составува само непроменетиот текстуален слој на одобрениот локален извод со SHA-256; не е заверена или важечка верзија на закон. Фактичка и правна интерпретација, измени, важност и примена остануваат за човечка проверка. Нема испраќање, AI повик или серверско зачувување.</p>
+ </div></div>
  <div class="card" style="margin-top:15px"><div class="head"><h2>2. Editorial Resolution Workflow</h2><span class="small">5 задолжителни полиња</span></div><div class="body"><div id="issues" class="issues"><div class="small">Прво изврши консолидација.</div></div><div class="actions"><button class="gold" id="resolve" disabled>Примени редакциски одлуки</button></div></div></div>
   <div class="card" style="margin-top:15px"><div class="head"><h2>3. Излез</h2><div class="tabs"><button class="active" data-tab="annotated">Annotated law</button><button data-tab="workflow">Workflow</button><button data-tab="audit">Audit</button><button data-tab="footnotes">Footnotes</button></div></div><div class="body"><pre id="output">Нема резултат.</pre><div class="actions"><button class="secondary" data-export="annotated">JSON · закон</button><button class="secondary" data-export="workflow">JSON · workflow</button><button class="secondary" data-export="audit">JSON · audit</button><button class="secondary" data-export="footnotes">JSON · footnotes</button><button class="secondary" id="exportMd">Markdown</button><button class="secondary" id="exportReview" type="button">JSON · пакет за проверка</button></div></div></div>
 </section>
@@ -54,6 +63,8 @@
 <script src="/assets/gazette-consolidator-bridge.js"></script>
 <script src="/assets/gazette-consolidator-bridge-ui.js"></script>
 <script src="/assets/gazette-warning-review-r95.js"></script>
+<script src="/assets/gazette-private-chunks-r97.js"></script>
+<script src="/assets/gazette-private-chunks-r97-ui.js"></script>
 <script>
 (()=>{'use strict';const C=window.LFCore,G=window.ConsolidatorIntake;const $=id=>document.getElementById(id);const state={base:null,ops:[],con:null,validation:null,fidelity:null,workflow:null,annotated:null,active:'annotated'};
 function esc(v){return String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}

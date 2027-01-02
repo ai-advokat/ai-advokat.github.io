@@ -76,6 +76,6 @@ $('r91Trace').onclick=()=>{
  const raw=JSON.stringify({schema:'aiadvokat-gazette-locator-r91/v1',review_status:'PRIVATE_HOLD',...l,current_law_eligible:false,human_gate_required:true},null,2);
  const url=URL.createObjectURL(new Blob([raw],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='R91-source-locator-REVIEW.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
-root.R91GazetteEvidence=Object.freeze({getHandoff:(engineResult)=>B.createHandoff(verified,$('baseText').value,workingText,$('amdText').value,engineResult)});
+root.R91GazetteEvidence=Object.freeze({getHandoff:(engineResult)=>B.createHandoff(verified,$('baseText').value,workingText,$('amdText').value,engineResult),getLocalSource:()=>verified&&typeof workingText==='string'&&$('baseText').value===workingText&&!$('amdText').value.trim()?Object.freeze({verified,text:workingText}):null});
 init();
 })(window);
