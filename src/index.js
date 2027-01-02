@@ -1,3 +1,4 @@
+import {parseFreeSourceRequest,freeSourceCandidates,formatFreeSourceCandidates} from "./free-legal-source-candidates-r99.js";
 import {parseArticleLocatorRequest,resolveArticleLocator,formatArticleLocator,lookup2025Candidate,format2025Candidate} from "./gazette-article-locator-r96.js";
 import {getIntakeEvidence} from "./gazette-source-intake-r89.js";
 import {lookupArchive2026,isArchive2026ListingRequest,formatArchive2026Listing} from "./gazette-archive-listing-r92.js";
@@ -7244,7 +7245,9 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
     ? lookup2025Candidate(userQ):null;
   const governedArticleRequest=!explicitWebRequested&&!guideDocumentCheck.attachments.length&&!guideIds.length
     ? parseGovernedSourceArticleRequest(userQ):null;
-  const directGazetteRequest=(isDirectGazetteLookup(routingQuery,gazetteNeedles)||supplementalGazetteRequest||archive2026ListingRequest||!!locatorRequest||!!candidate2025||!!governedArticleRequest)
+  const freeSourceRequest=!explicitWebRequested&&!guideDocumentCheck.attachments.length
+    ? parseFreeSourceRequest(userQ):null;
+  const directGazetteRequest=(isDirectGazetteLookup(routingQuery,gazetteNeedles)||supplementalGazetteRequest||archive2026ListingRequest||!!locatorRequest||!!candidate2025||!!governedArticleRequest||!!freeSourceRequest)
     && !explicitWebRequested && !guideDocumentCheck.attachments.length;
   if(!directGazetteRequest && openAIOnly && botMembership && readiness.provider!=="configured" && !freeProviderReady){
     return json(request,{ok:false,error:"gpt_provider_locked",message:"AI provider моментално не е достапен. Обидете се повторно подоцна.",
@@ -7320,6 +7323,11 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
   // Exact issue/year requests are resolved deterministically from official metadata
   // and, where activated, the reconciled official chronological-register contents index.
   // Scholarly/authorial fallback and model inference are forbidden in this lane.
+  if(freeSourceRequest){
+    const b=freeSourceCandidates(freeSourceRequest);
+    const english=freeSourceRequest.english||String(payload.outputLanguage||"").toLowerCase()==="en";
+    return json(request,{ok:true,answer:formatFreeSourceCandidates(b,english),provider:"canonical_corpus_no_model",model:null,mode:"passive_corpus",displayMode:"free_official_source_candidates",sourceMode:"free_official_source_candidates_no_model",freeOfficialSourceCandidates:b,sources:b.records.map(r=>({title:r.label,url:r.url,category:"official_registry_candidate",authorityRole:"public_search_preview_not_legal_authority",registered:true})),legalSources:[],caseLawSources:[],webSearchUsed:false,performance:{providerCalls:0,languageRepairProviderCalls:0},privacy:{providerCalled:false,quotaConsumed:false},humanGate:"Candidate URLs only. No automatic download, paid access or legal authority."});
+  }
   if(governedArticleRequest){
     const result=await findGovernedGazetteChunks(env,userQ,{limit:1,selector:governedArticleRequest});
     const article=result.state==="matched"&&result.chunks.length===1?result.chunks[0]:null;

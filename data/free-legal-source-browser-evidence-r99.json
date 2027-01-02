@@ -1,0 +1,61 @@
+{
+  "review_status": "PRIVATE_HOLD",
+  "checks": [
+    {
+      "route": "/api/chat",
+      "registry_links": 3,
+      "notary_candidate_link": true,
+      "second_turn_topic": true,
+      "no_direct_download": true
+    },
+    {
+      "route": "/api/bot",
+      "registry_links": 3,
+      "notary_candidate_link": true,
+      "second_turn_topic": true,
+      "no_direct_download": true
+    }
+  ],
+  "calls": [
+    {
+      "route": "/api/chat",
+      "status": 200,
+      "providerCalls": 0,
+      "quotaConsumed": false,
+      "candidateCount": 3,
+      "costMkd": 0
+    },
+    {
+      "route": "/api/chat",
+      "status": 200,
+      "providerCalls": 0,
+      "quotaConsumed": false,
+      "candidateCount": 6,
+      "costMkd": 0
+    },
+    {
+      "route": "/api/bot",
+      "status": 200,
+      "providerCalls": 0,
+      "quotaConsumed": false,
+      "candidateCount": 3,
+      "costMkd": 0
+    },
+    {
+      "route": "/api/bot",
+      "status": 200,
+      "providerCalls": 0,
+      "quotaConsumed": false,
+      "candidateCount": 6,
+      "costMkd": 0
+    }
+  ],
+  "source_candidates": 38,
+  "original_pdf_count_added": 0,
+  "paid_cost_mkd": 0,
+  "real_provider_calls": 0,
+  "production_changed": false,
+  "legal_text_authority": false,
+  "current_law_authority": false,
+  "external_zoki_consolidator_verified": false
+}

@@ -48,3 +48,7 @@ jobs:
           node --check scripts/r97-private-chunks-browser-review.mjs
           node --check scripts/r98-approved-source-browser-review.mjs
           node --check src/gazette-chunks.js
+          python -m py_compile scripts/free_legal_source_discovery_r99.py
+          python scripts/test-free-legal-source-discovery-r99.py
+          node --check scripts/r99-free-source-browser-review.mjs
+          node --check src/free-legal-source-candidates-r99.js
