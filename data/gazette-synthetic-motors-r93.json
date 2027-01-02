@@ -1,0 +1,217 @@
+{
+  "version": "R93",
+  "status": "PRIVATE_HOLD",
+  "snapshot_at": "2027-01-02T14:27:56.233700+00:00",
+  "cycle_history": {
+    "sequence": 4,
+    "previous_sha256": "5e0f1bdf3cc88b73b0c815b4f7a98a84ea256b25d8beee9f70d6d868b7d3978b",
+    "event_sha256": "8c0a815e8b6d4dafccb49d6cf32d46eed27927da3835f12ebcd42582a9e8aa2f"
+  },
+  "archive": {
+    "historical_pinned_metadata": 8638,
+    "supplemental_observed_or_preview": 319,
+    "catalogue_records": 8957,
+    "pdf_candidates": 4,
+    "native_readable_pages": 580,
+    "scoped_article_heading_locators": 972,
+    "actual_received_pdf_new": 0,
+    "full_original_completeness_verified": false
+  },
+  "actual_search": {
+    "previous_historical_url_candidates": 21,
+    "current_historical_url_candidates": 27,
+    "new_observed_url_candidates": 6,
+    "new_pdf_downloads": 0,
+    "queries_completed": [
+      "year:1949",
+      "year:1950",
+      "year:1951",
+      "year:1952"
+    ]
+  },
+  "motors": [
+    {
+      "motor": "M1_DISCOVERY",
+      "status": "PASS_LOCAL",
+      "catalogue_records": 8957,
+      "new_catalogue_records": 0,
+      "new_listing_labels": 0,
+      "new_supplemental_previews": 0,
+      "observed_html_links": 0,
+      "new_mapped_links": 0,
+      "new_unmapped_url_candidates": 0,
+      "unmapped_url_candidates": 21,
+      "next_query_ids": [
+        "year:1953",
+        "year:1954",
+        "year:1955",
+        "year:1956"
+      ],
+      "network_requests": 0,
+      "scope": "Imported actual evidence; external discovery runs through scheduled search."
+    },
+    {
+      "motor": "M2_INTAKE",
+      "status": "ACCESS_HOLD",
+      "document_candidates": 4,
+      "new_candidates": 0,
+      "operator_intake_statuses": [
+        "duplicate_hash"
+      ],
+      "exact_object_repairs": 0,
+      "network": {
+        "status": "HOLD_ACCESS_TERMS_NOT_VERIFIED",
+        "downloads": 0,
+        "requests": 0
+      },
+      "verified_complete_issues": 0,
+      "scope": "PDF-cover and readability checks; access terms, original completeness and legal use separate."
+    },
+    {
+      "motor": "M3_EVIDENCE",
+      "status": "REVIEW_HOLD",
+      "mapped_acts": 3,
+      "article_heading_locators": 972,
+      "structural_errors_in_R91_review": 15,
+      "amendment_chain_verified": false,
+      "zoki_external_build_verified": false,
+      "scope": "R91 pinned heading locators only; not fulltext, applicability or verified consolidation."
+    },
+    {
+      "motor": "M4_AUDIT",
+      "status": "PASS_LOCAL",
+      "db_integrity": "ok",
+      "foreign_key_errors": 0,
+      "objects_checked_this_cycle": 4,
+      "objects_total": 4,
+      "objects_checked_bytes": 19980419,
+      "object_failures_this_cycle": [],
+      "held_document_candidates": 0,
+      "metadata_conflicts": 0,
+      "article_locators_from_nonheld_objects": 972,
+      "legal_authority_approved": 0,
+      "scope": "Bounded rotating audit; completed object verification reports actual checked count only."
+    }
+  ],
+  "synthetic_algorithm": {
+    "algorithm": "WPA_SYNTHETIC_EVIDENCE_LOOP_R93",
+    "cycle_decision": "CONTINUE_BOUNDED_WITH_HUMAN_GATE",
+    "historical_complete_claim": false,
+    "full_archive_complete_claim": false,
+    "known_catalogue_records_without_received_pdf_candidate": 8953,
+    "unknown_annual_catalogues": [
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "incomplete_annual_catalogues": [
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "prioritized_actions": [
+      {
+        "priority": 1,
+        "action": "watch_current_year_new_issues",
+        "reason": "Preserve observed labels and exact public cover evidence, no fabricated number/date."
+      },
+      {
+        "priority": 2,
+        "action": "obtain_or_verify_annual_catalogues",
+        "years": [
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025,
+          2026
+        ],
+        "entirely_unavailable_years": [
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024
+        ]
+      },
+      {
+        "priority": 3,
+        "action": "await_permitted_archive_route",
+        "reason": "HOLD_ACCESS_TERMS_NOT_VERIFIED"
+      },
+      {
+        "priority": 4,
+        "action": "discover_missing_originals_in_bounded_batches",
+        "known_missing_candidates": 8953,
+        "next_query_ids": [
+          "year:1953",
+          "year:1954",
+          "year:1955",
+          "year:1956"
+        ]
+      },
+      {
+        "priority": 5,
+        "action": "human_review_R91_structure",
+        "known_errors": 15
+      },
+      {
+        "priority": 6,
+        "action": "verify_latest_external_consolidator_before_integration"
+      }
+    ],
+    "human_gate_required": true,
+    "legal_authority_approved": 0,
+    "current_law_eligible": false,
+    "production_changed": false,
+    "publishable": false
+  },
+  "isolated_recovery": {
+    "test_only": true,
+    "real_archive_untouched": true,
+    "detected_corrupt_objects": 1,
+    "locators_held": 453,
+    "corrupt_bytes_preserved": true,
+    "exact_original_restorations": 1,
+    "restored_locators": 972,
+    "incomplete_checkpoint_recovered": true,
+    "post_repair_integrity": "PASS_LOCAL"
+  },
+  "cadence": "Existing supervised automation every 2 hours; external source access remains HOLD",
+  "scope": "Read-only public metadata discovery, local private acquisition and evidence audit. No live production, current-law approval, fulltext publication, paid AI or external handoff.",
+  "desktop_mobile_browser": [
+    {
+      "width": 1200,
+      "four_motors": true,
+      "hold_visibility": true,
+      "proof_download": true,
+      "horizontal_overflow": false,
+      "post_requests": 0,
+      "page_errors": 0
+    },
+    {
+      "width": 390,
+      "four_motors": true,
+      "hold_visibility": true,
+      "proof_download": true,
+      "horizontal_overflow": false,
+      "post_requests": 0,
+      "page_errors": 0
+    }
+  ]
+}

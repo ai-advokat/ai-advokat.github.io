@@ -210,7 +210,7 @@ def import_bridge(c,m):
  for a in m['acts']:
   s=sources[a['source_id']];digest=s['source_sha256']
   d=c.execute('SELECT * FROM documents WHERE sha=?',(digest,)).fetchone()
-  if not d or d['copy_restricted'] or d['status']=='CONFLICTING_BINARY_HOLD':continue
+  if not d or d['copy_restricted'] or d['status']!='PDF_COVER_MATCHED_PENDING_COMPLETENESS':continue
   c.execute('INSERT OR IGNORE INTO acts VALUES(?,?,?,?,?)',(a['act_id'],digest,a['title'],a['article_count'],'HEADING_LOCATORS_ONLY_PRIVATE_HOLD'))
   for l in a['article_locators']:c.execute('INSERT OR IGNORE INTO locators VALUES(?,?,?,?)',(a['act_id'],l['article'],l['pdf_page'],l['column']))
  c.commit()

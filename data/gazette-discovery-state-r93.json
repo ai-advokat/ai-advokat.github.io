@@ -1,0 +1,550 @@
+{
+  "status": "PRIVATE_HOLD",
+  "metadata_sha256": "4d111eb03ed0b8e877d151e030bf38096831cedc7a26f4a09121d9e6dfac5a18",
+  "historical_total": 8638,
+  "summary": {
+    "missing_link": 8625,
+    "ambiguous_or_conflicting_link": 5,
+    "preview_link_pending_pdf": 6,
+    "original_received_separately": 2
+  },
+  "candidate_url_count": 27,
+  "candidates": [
+    {
+      "url": "https://slvesnik.com.mk/Issues/1193F67299934E06B8D417E70A9D968C.pdf",
+      "discovery_method": "public_search_preview",
+      "evidence_url": "https://slvesnik.com.mk/Issues/1193F67299934E06B8D417E70A9D968C.pdf",
+      "status": "url_only_unverified",
+      "catalogue_candidates": [],
+      "runtime_eligible": false,
+      "current_law_eligible": false,
+      "pdf_redistribution_authorized": false,
+      "complete_issue_verified": false
+    },
+    {
+      "url": "https://slvesnik.com.mk/Issues/1CF47B99B15B41E6AAC1110B98E11F12.pdf",
+      "discovery_method": "public_search_preview",
+      "evidence_url": "https://slvesnik.com.mk/Issues/1CF47B99B15B41E6AAC1110B98E11F12.pdf",
+      "status": "url_only_unverified",
+      "catalogue_candidates": [],
+      "runtime_eligible": false,
+      "current_law_eligible": false,
+      "pdf_redistribution_authorized": false,
+      "complete_issue_verified": false
+    },
+    {
+      "url": "https://slvesnik.com.mk/Issues/1F8B51EDD25A4BAAAA387AD6F5E45E1E.pdf",
+      "discovery_method": "public_search_preview",
+      "evidence_url": "https://slvesnik.com.mk/Issues/1F8B51EDD25A4BAAAA387AD6F5E45E1E.pdf",
+      "status": "preview_identity_pending_pdf",
+      "catalogue_candidates": [
+        [
+          "СЛУЖБЕН ВЕСНИК НА РМ",
+          "46",
+          "1991-10-16"
+        ]
+      ],
+      "runtime_eligible": false,
+      "current_law_eligible": false,
+      "pdf_redistribution_authorized": false,
+      "cover_issue_number": "46",
+      "cover_issue_date": "1991-10-16",
+      "complete_issue_verified": false
+    },
+    {
+      "url": "https://slvesnik.com.mk/Issues/35E696B0E51A45BC947D35972133D108.pdf",
+      "discovery_method": "public_search_preview",
+      "evidence_url": "https://slvesnik.com.mk/Issues/35E696B0E51A45BC947D35972133D108.pdf",
+      "status": "ambiguous_preview",
+      "catalogue_candidates": [
+        [
+          "СЛУЖБЕН ВЕСНИК НА ФЕМ ВО ДФЈ",
+          "19",
+          "1945-09-07"
+        ],
+        [
+          "СЛУЖБЕН ВЕСНИК НА НРМ",
+          "19",
+          "1945-09-07"
+        ]
+      ],
+      "runtime_eligible": false,
+      "current_law_eligible": false,
+      "pdf_redistribution_authorized": false,
+      "cover_issue_number": "19",
+      "cover_issue_date": "1945-09-07",
+      "complete_issue_verified": false
+    },
+    {
+      "url": "https://slvesnik.com.mk/Issues/3C5ECAB906D54FE9A3F08F0D007621D6.pdf",
+      "discovery_method": "public_search_preview",
+      "evidence_url": "https://slvesnik.com.mk/Issues/3C5ECAB906D54FE9A3F08F0D007621D6.pdf",
+      "status": "url_only_unverified",
+      "catalogue_candidates": [],
+      "runtime_eligible": false,
+      "current_law_eligible": false,
+      "pdf_redistribution_authorized": false,
+      "complete_issue_verified": false
+    },
+    {
+      "url": "https://slvesnik.com.mk/Issues/465A64DCB939574A90F8A18B0DEF6ACF.pdf",
+      "discovery_method": "public_search_preview",
+      "evidence_url": "https://slvesnik.com.mk/Issues/465A64DCB939574A90F8A18B0DEF6ACF.pdf",
+      "status": "preview_identity_pending_pdf",
+      "catalogue_candidates": [
+        [
+          "СЛУЖБЕН ВЕСНИК НА РМ",
+          "65",
+          "2011-05-10"
+        ]
+      ],
+      "runtime_eligible": false,
+      "current_law_eligible": false,
+      "pdf_redistribution_authorized": false,
+      "cover_issue_number": "65",
+      "cover_issue_date": "2011-05-10",
+      "complete_issue_verified": false
+    },
+    {
+      "url": "https://slvesnik.com.mk/Issues/484EEA286439459F83EE98E5F675DBBC.pdf",
+      "discovery_method": "public_search_preview",
+      "evidence_url": "https://slvesnik.com.mk/Issues/484EEA286439459F83EE98E5F675DBBC.pdf",
+      "status": "preview_identity_pending_pdf",
+      "catalogue_candidates": [
+        [
+          "СЛУЖБЕН ВЕСНИК НА СРМ",
+          "17",
+          "1991-04-26"
+        ]
+      ],
+      "runtime_eligible": false,
+      "current_law_eligible": false,
+      "pdf_redistribution_authorized": false,
+      "cover_issue_number": "17",
+      "cover_issue_date": "1991-04-26",
+      "complete_issue_verified": false
+    },
+    {
+      "url": "https://slvesnik.com.mk/Issues/4F1C2449ECB54553A1041CB46EC22867.pdf",
+      "discovery_method": "public_search_preview",
+      "evidence_url": "https://slvesnik.com.mk/Issues/4F1C2449ECB54553A1041CB46EC22867.pdf",
+      "status": "ambiguous_preview",
+      "catalogue_candidates": [
+        [
+          "СЛУЖБЕН ЛИСТ НА ФНРЈ",
+          "2",
+          "1945-02-23"
+        ],
+        [
+          "СЛУЖБЕН ВЕСНИК НА ФЕМ ВО ДФЈ",
+          "2",
+          "1945-02-23"
+        ],
+        [
+          "СЛУЖБЕН ВЕСНИК НА НРМ",
+          "2",
+          "1945-02-23"
+        ]
+      ],
+      "runtime_eligible": false,
+      "current_law_eligible": false,
+      "pdf_redistribution_authorized": false,
+      "cover_issue_number": "2",
+      "cover_issue_date": "1945-02-23",
+      "complete_issue_verified": false
+    },
+    {
+      "url": "https://slvesnik.com.mk/Issues/510163781C694BD8B6E38EAF41C10CC9.pdf",
+      "discovery_method": "public_search_preview",
+      "evidence_url": "https://slvesnik.com.mk/Issues/510163781C694BD8B6E38EAF41C10CC9.pdf",
+      "status": "preview_identity_pending_pdf",
+      "catalogue_candidates": [
+        [
+          "СЛУЖБЕН ВЕСНИК НА СРМ",
+          "22",
+          "1991-05-24"
+        ]
+      ],
+      "runtime_eligible": false,
+      "current_law_eligible": false,
+      "pdf_redistribution_authorized": false,
+      "cover_issue_number": "22",
+      "cover_issue_date": "1991-05-24",
+      "complete_issue_verified": false
+    },
+    {
+      "url": "https://slvesnik.com.mk/Issues/60FC4E94F9C14FE4A6100B1EC16F7BB2.pdf",
+      "discovery_method": "public_search_preview",
+      "evidence_url": "https://slvesnik.com.mk/Issues/60FC4E94F9C14FE4A6100B1EC16F7BB2.pdf",
+      "status": "url_only_unverified",
+      "catalogue_candidates": [],
+      "runtime_eligible": false,
+      "current_law_eligible": false,
+      "pdf_redistribution_authorized": false,
+      "complete_issue_verified": false
+    },
+    {
+      "url": "https://slvesnik.com.mk/Issues/65C755E92DAC440A928D29A997E7685D.pdf",
+      "discovery_method": "public_search_preview",
+      "evidence_url": "https://slvesnik.com.mk/Issues/65C755E92DAC440A928D29A997E7685D.pdf",
+      "status": "url_only_unverified",
+      "catalogue_candidates": [],
+      "runtime_eligible": false,
+      "current_law_eligible": false,
+      "pdf_redistribution_authorized": false,
+      "complete_issue_verified": false
+    },
+    {
+      "url": "https://slvesnik.com.mk/Issues/7196EA54C3C6427CAF95E51F1F5990AD.pdf",
+      "discovery_method": "public_search_preview",
+      "evidence_url": "https://slvesnik.com.mk/Issues/7196EA54C3C6427CAF95E51F1F5990AD.pdf",
+      "status": "preview_identity_pending_pdf",
+      "catalogue_candidates": [
+        [
+          "СЛУЖБЕН ВЕСНИК НА РМ",
+          "30",
+          "1991-06-21"
+        ]
+      ],
+      "runtime_eligible": false,
+      "current_law_eligible": false,
+      "pdf_redistribution_authorized": false,
+      "cover_issue_number": "30",
+      "cover_issue_date": "1991-06-21",
+      "complete_issue_verified": false
+    },
+    {
+      "url": "https://slvesnik.com.mk/Issues/7FC21E28534446B5A96D5717864D88A4.pdf",
+      "discovery_method": "public_search_preview",
+      "evidence_url": "https://slvesnik.com.mk/Issues/7FC21E28534446B5A96D5717864D88A4.pdf",
+      "status": "url_only_unverified",
+      "catalogue_candidates": [],
+      "runtime_eligible": false,
+      "current_law_eligible": false,
+      "pdf_redistribution_authorized": false,
+      "complete_issue_verified": false
+    },
+    {
+      "url": "https://slvesnik.com.mk/Issues/8AAB4F8804A2464CA24A559C00A9B280.pdf",
+      "discovery_method": "public_search_preview",
+      "evidence_url": "https://slvesnik.com.mk/Issues/8AAB4F8804A2464CA24A559C00A9B280.pdf",
+      "status": "url_only_unverified",
+      "catalogue_candidates": [],
+      "runtime_eligible": false,
+      "current_law_eligible": false,
+      "pdf_redistribution_authorized": false,
+      "complete_issue_verified": false
+    },
+    {
+      "url": "https://slvesnik.com.mk/Issues/99CFDDB7614A4C5289E2735DA8E25E88.pdf",
+      "discovery_method": "public_search_preview",
+      "evidence_url": "https://slvesnik.com.mk/Issues/99CFDDB7614A4C5289E2735DA8E25E88.pdf",
+      "status": "url_only_unverified",
+      "catalogue_candidates": [],
+      "runtime_eligible": false,
+      "current_law_eligible": false,
+      "pdf_redistribution_authorized": false,
+      "complete_issue_verified": false
+    },
+    {
+      "url": "https://slvesnik.com.mk/Issues/9A9824981CFB437EA7D5D543C397B890.pdf",
+      "discovery_method": "public_search_preview",
+      "evidence_url": "https://slvesnik.com.mk/Issues/9A9824981CFB437EA7D5D543C397B890.pdf",
+      "status": "url_only_unverified",
+      "catalogue_candidates": [],
+      "runtime_eligible": false,
+      "current_law_eligible": false,
+      "pdf_redistribution_authorized": false,
+      "complete_issue_verified": false
+    },
+    {
+      "url": "https://slvesnik.com.mk/Issues/D04FD9C1A7894D48ADAC9323D99B2859.pdf",
+      "discovery_method": "public_search_preview",
+      "evidence_url": "https://slvesnik.com.mk/Issues/D04FD9C1A7894D48ADAC9323D99B2859.pdf",
+      "status": "url_only_unverified",
+      "catalogue_candidates": [],
+      "runtime_eligible": false,
+      "current_law_eligible": false,
+      "pdf_redistribution_authorized": false,
+      "complete_issue_verified": false
+    },
+    {
+      "url": "https://slvesnik.com.mk/Issues/D39BAA4D88D38F49A7F6275A344927F6.pdf",
+      "discovery_method": "public_search_preview",
+      "evidence_url": "https://slvesnik.com.mk/Issues/D39BAA4D88D38F49A7F6275A344927F6.pdf",
+      "status": "url_only_unverified",
+      "catalogue_candidates": [],
+      "runtime_eligible": false,
+      "current_law_eligible": false,
+      "pdf_redistribution_authorized": false,
+      "complete_issue_verified": false
+    },
+    {
+      "url": "https://slvesnik.com.mk/Issues/DBC306EDC8C742A880DDBA45B0EF93E7.pdf",
+      "discovery_method": "public_search_preview",
+      "evidence_url": "https://slvesnik.com.mk/Issues/DBC306EDC8C742A880DDBA45B0EF93E7.pdf",
+      "status": "url_only_unverified",
+      "catalogue_candidates": [],
+      "runtime_eligible": false,
+      "current_law_eligible": false,
+      "pdf_redistribution_authorized": false,
+      "complete_issue_verified": false
+    },
+    {
+      "url": "https://slvesnik.com.mk/Issues/E0B77E3148EE460AA4C0DC8C8BCB2CED.pdf",
+      "discovery_method": "public_search_preview",
+      "evidence_url": "https://slvesnik.com.mk/Issues/E0B77E3148EE460AA4C0DC8C8BCB2CED.pdf",
+      "status": "url_only_unverified",
+      "catalogue_candidates": [],
+      "runtime_eligible": false,
+      "current_law_eligible": false,
+      "pdf_redistribution_authorized": false,
+      "complete_issue_verified": false
+    },
+    {
+      "url": "https://slvesnik.com.mk/Issues/E6F0D8655AB34D21BD3231C0876FEF3F.pdf",
+      "discovery_method": "public_search_preview",
+      "evidence_url": "https://slvesnik.com.mk/Issues/E6F0D8655AB34D21BD3231C0876FEF3F.pdf",
+      "status": "preview_identity_pending_pdf",
+      "catalogue_candidates": [
+        [
+          "СЛУЖБЕН ВЕСНИК НА РМ",
+          "29",
+          "1991-06-20"
+        ]
+      ],
+      "runtime_eligible": false,
+      "current_law_eligible": false,
+      "pdf_redistribution_authorized": false,
+      "cover_issue_number": "29",
+      "cover_issue_date": "1991-06-20",
+      "complete_issue_verified": false
+    },
+    {
+      "url": "https://slvesnik.com.mk/Issues/E866DF822E38482D83046D099171AC24.pdf",
+      "discovery_method": "public_search_preview",
+      "evidence_url": "https://slvesnik.com.mk/Issues/E866DF822E38482D83046D099171AC24.pdf",
+      "status": "url_only_unverified",
+      "catalogue_candidates": [],
+      "runtime_eligible": false,
+      "current_law_eligible": false,
+      "pdf_redistribution_authorized": false,
+      "complete_issue_verified": false
+    },
+    {
+      "url": "https://slvesnik.com.mk/Issues/E91BCEE2F9F74519BE741EC4624B3DD1.pdf",
+      "discovery_method": "public_search_preview",
+      "evidence_url": "https://slvesnik.com.mk/Issues/E91BCEE2F9F74519BE741EC4624B3DD1.pdf",
+      "status": "url_only_unverified",
+      "catalogue_candidates": [],
+      "runtime_eligible": false,
+      "current_law_eligible": false,
+      "pdf_redistribution_authorized": false,
+      "complete_issue_verified": false
+    },
+    {
+      "url": "https://slvesnik.com.mk/Issues/F5AF678E01B340229739761B2C3D4704.pdf",
+      "discovery_method": "public_search_preview",
+      "evidence_url": "https://slvesnik.com.mk/Issues/F5AF678E01B340229739761B2C3D4704.pdf",
+      "status": "url_only_unverified",
+      "catalogue_candidates": [],
+      "runtime_eligible": false,
+      "current_law_eligible": false,
+      "pdf_redistribution_authorized": false,
+      "complete_issue_verified": false
+    },
+    {
+      "url": "https://slvesnik.com.mk/Issues/d7f47aa88a9247219eb4a0a07419e665.pdf",
+      "discovery_method": "public_search_preview",
+      "evidence_url": "https://slvesnik.com.mk/Issues/d7f47aa88a9247219eb4a0a07419e665.pdf",
+      "status": "url_only_unverified",
+      "catalogue_candidates": [],
+      "runtime_eligible": false,
+      "current_law_eligible": false,
+      "pdf_redistribution_authorized": false,
+      "complete_issue_verified": false
+    },
+    {
+      "url": "https://slvesnik.com.mk/Issues/e30339a7d6d746969df12373a759fccb.pdf",
+      "discovery_method": "public_search_preview",
+      "evidence_url": "https://slvesnik.com.mk/Issues/e30339a7d6d746969df12373a759fccb.pdf",
+      "status": "url_only_unverified",
+      "catalogue_candidates": [],
+      "runtime_eligible": false,
+      "current_law_eligible": false,
+      "pdf_redistribution_authorized": false,
+      "complete_issue_verified": false
+    },
+    {
+      "url": "https://slvesnik.com.mk/Issues/f6545af91a3e4230b76e1bd27505b35e.pdf",
+      "discovery_method": "public_search_preview",
+      "evidence_url": "https://slvesnik.com.mk/Issues/f6545af91a3e4230b76e1bd27505b35e.pdf",
+      "status": "url_only_unverified",
+      "catalogue_candidates": [],
+      "runtime_eligible": false,
+      "current_law_eligible": false,
+      "pdf_redistribution_authorized": false,
+      "complete_issue_verified": false
+    }
+  ],
+  "completed_query_ids": [
+    "year:1944",
+    "year:1945",
+    "year:1946",
+    "year:1947",
+    "year:1948",
+    "year:1949",
+    "year:1950",
+    "year:1951",
+    "year:1952",
+    "year:1991",
+    "year:2011",
+    "year:2015",
+    "year:2016",
+    "year:2017"
+  ],
+  "next_queries": [
+    {
+      "id": "year:1953",
+      "query": "site:slvesnik.com.mk/Issues/ filetype:pdf \"СЛУЖБЕН ВЕСНИК\" \"1953\" \"Број\"",
+      "expected_year": 1953
+    },
+    {
+      "id": "year:1954",
+      "query": "site:slvesnik.com.mk/Issues/ filetype:pdf \"СЛУЖБЕН ВЕСНИК\" \"1954\" \"Број\"",
+      "expected_year": 1954
+    },
+    {
+      "id": "year:1955",
+      "query": "site:slvesnik.com.mk/Issues/ filetype:pdf \"СЛУЖБЕН ВЕСНИК\" \"1955\" \"Број\"",
+      "expected_year": 1955
+    },
+    {
+      "id": "year:1956",
+      "query": "site:slvesnik.com.mk/Issues/ filetype:pdf \"СЛУЖБЕН ВЕСНИК\" \"1956\" \"Број\"",
+      "expected_year": 1956
+    },
+    {
+      "id": "year:1957",
+      "query": "site:slvesnik.com.mk/Issues/ filetype:pdf \"СЛУЖБЕН ВЕСНИК\" \"1957\" \"Број\"",
+      "expected_year": 1957
+    },
+    {
+      "id": "year:1958",
+      "query": "site:slvesnik.com.mk/Issues/ filetype:pdf \"СЛУЖБЕН ВЕСНИК\" \"1958\" \"Број\"",
+      "expected_year": 1958
+    },
+    {
+      "id": "year:1959",
+      "query": "site:slvesnik.com.mk/Issues/ filetype:pdf \"СЛУЖБЕН ВЕСНИК\" \"1959\" \"Број\"",
+      "expected_year": 1959
+    },
+    {
+      "id": "year:1960",
+      "query": "site:slvesnik.com.mk/Issues/ filetype:pdf \"СЛУЖБЕН ВЕСНИК\" \"1960\" \"Број\"",
+      "expected_year": 1960
+    },
+    {
+      "id": "year:1961",
+      "query": "site:slvesnik.com.mk/Issues/ filetype:pdf \"СЛУЖБЕН ВЕСНИК\" \"1961\" \"Број\"",
+      "expected_year": 1961
+    },
+    {
+      "id": "year:1962",
+      "query": "site:slvesnik.com.mk/Issues/ filetype:pdf \"СЛУЖБЕН ВЕСНИК\" \"1962\" \"Број\"",
+      "expected_year": 1962
+    },
+    {
+      "id": "year:1963",
+      "query": "site:slvesnik.com.mk/Issues/ filetype:pdf \"СЛУЖБЕН ВЕСНИК\" \"1963\" \"Број\"",
+      "expected_year": 1963
+    },
+    {
+      "id": "year:1964",
+      "query": "site:slvesnik.com.mk/Issues/ filetype:pdf \"СЛУЖБЕН ВЕСНИК\" \"1964\" \"Број\"",
+      "expected_year": 1964
+    },
+    {
+      "id": "year:1965",
+      "query": "site:slvesnik.com.mk/Issues/ filetype:pdf \"СЛУЖБЕН ВЕСНИК\" \"1965\" \"Број\"",
+      "expected_year": 1965
+    },
+    {
+      "id": "year:1966",
+      "query": "site:slvesnik.com.mk/Issues/ filetype:pdf \"СЛУЖБЕН ВЕСНИК\" \"1966\" \"Број\"",
+      "expected_year": 1966
+    },
+    {
+      "id": "year:1967",
+      "query": "site:slvesnik.com.mk/Issues/ filetype:pdf \"СЛУЖБЕН ВЕСНИК\" \"1967\" \"Број\"",
+      "expected_year": 1967
+    },
+    {
+      "id": "year:1968",
+      "query": "site:slvesnik.com.mk/Issues/ filetype:pdf \"СЛУЖБЕН ВЕСНИК\" \"1968\" \"Број\"",
+      "expected_year": 1968
+    },
+    {
+      "id": "year:1969",
+      "query": "site:slvesnik.com.mk/Issues/ filetype:pdf \"СЛУЖБЕН ВЕСНИК\" \"1969\" \"Број\"",
+      "expected_year": 1969
+    },
+    {
+      "id": "year:1970",
+      "query": "site:slvesnik.com.mk/Issues/ filetype:pdf \"СЛУЖБЕН ВЕСНИК\" \"1970\" \"Број\"",
+      "expected_year": 1970
+    },
+    {
+      "id": "year:1971",
+      "query": "site:slvesnik.com.mk/Issues/ filetype:pdf \"СЛУЖБЕН ВЕСНИК\" \"1971\" \"Број\"",
+      "expected_year": 1971
+    },
+    {
+      "id": "year:1972",
+      "query": "site:slvesnik.com.mk/Issues/ filetype:pdf \"СЛУЖБЕН ВЕСНИК\" \"1972\" \"Број\"",
+      "expected_year": 1972
+    }
+  ],
+  "unattempted_query_count": 8690,
+  "network": {
+    "status": "offline",
+    "requests": 0,
+    "pdfs_checked_this_run": 0
+  },
+  "archive_cursor": {
+    "pending": [
+      "https://www.slvesnik.com.mk/besplaten-pristap-do-izdanija.nspx"
+    ],
+    "seen": []
+  },
+  "legal_authority_approved": 0,
+  "production_changed": false,
+  "coverage": [
+    {
+      "identity": [
+        "СЛУЖБЕН ВЕСНИК НА РМ",
+        "7",
+        "2011-01-20"
+      ],
+      "status": "original_received_separately",
+      "candidate_urls": [],
+      "runtime_eligible": false,
+      "current_law_eligible": false,
+      "pdf_redistribution_authorized": false,
+      "complete_issue_verified": false
+    },
+    {
+      "identity": [
+        "СЛУЖБЕН ВЕСНИК НА РМ",
+        "72",
+        "2016-04-12"
+      ],
+      "status": "original_received_separately",
+      "candidate_urls": [],
+      "runtime_eligible": false,
+      "current_law_eligible": false,
+      "pdf_redistribution_authorized": false,
+      "complete_issue_verified": false
+    }
+  ]
+}
