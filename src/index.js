@@ -1,3 +1,4 @@
+import {parseIndependentPortalRequest,independentPortals,formatIndependentPortals} from './independent-legal-portals-r100.js';
 import {parseFreeSourceRequest,freeSourceCandidates,formatFreeSourceCandidates} from "./free-legal-source-candidates-r99.js";
 import {parseArticleLocatorRequest,resolveArticleLocator,formatArticleLocator,lookup2025Candidate,format2025Candidate} from "./gazette-article-locator-r96.js";
 import {getIntakeEvidence} from "./gazette-source-intake-r89.js";
@@ -7247,7 +7248,8 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
     ? parseGovernedSourceArticleRequest(userQ):null;
   const freeSourceRequest=!explicitWebRequested&&!guideDocumentCheck.attachments.length
     ? parseFreeSourceRequest(userQ):null;
-  const directGazetteRequest=(isDirectGazetteLookup(routingQuery,gazetteNeedles)||supplementalGazetteRequest||archive2026ListingRequest||!!locatorRequest||!!candidate2025||!!governedArticleRequest||!!freeSourceRequest)
+  const independentPortalRequest=!explicitWebRequested&&!guideDocumentCheck.attachments.length ? parseIndependentPortalRequest(userQ):null;
+  const directGazetteRequest=(isDirectGazetteLookup(routingQuery,gazetteNeedles)||supplementalGazetteRequest||archive2026ListingRequest||!!locatorRequest||!!candidate2025||!!governedArticleRequest||!!freeSourceRequest||!!independentPortalRequest)
     && !explicitWebRequested && !guideDocumentCheck.attachments.length;
   if(!directGazetteRequest && openAIOnly && botMembership && readiness.provider!=="configured" && !freeProviderReady){
     return json(request,{ok:false,error:"gpt_provider_locked",message:"AI provider моментално не е достапен. Обидете се повторно подоцна.",
@@ -7323,6 +7325,11 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
   // Exact issue/year requests are resolved deterministically from official metadata
   // and, where activated, the reconciled official chronological-register contents index.
   // Scholarly/authorial fallback and model inference are forbidden in this lane.
+  if(independentPortalRequest){
+    const b=independentPortals(independentPortalRequest);
+    const english=independentPortalRequest.english||String(payload.outputLanguage||"").toLowerCase()==="en";
+    return json(request,{ok:true,answer:formatIndependentPortals(b,english),provider:"canonical_corpus_no_model",model:null,mode:"passive_corpus",displayMode:"independent_legal_portals",sourceMode:"independent_legal_portals_no_model",independentLegalPortals:b,sources:b.records.map(r=>({title:english?r.title_en:r.title_mk,url:r.url,category:"official_portal_navigation",authorityRole:"navigation_only_not_legal_authority",registered:true})),legalSources:[],caseLawSources:[],webSearchUsed:false,performance:{providerCalls:0,languageRepairProviderCalls:0},privacy:{providerCalled:false,quotaConsumed:false},humanGate:"Independent official navigation links only; no commercial database ingestion, bulk reuse or current law authority."});
+  }
   if(freeSourceRequest){
     const b=freeSourceCandidates(freeSourceRequest);
     const english=freeSourceRequest.english||String(payload.outputLanguage||"").toLowerCase()==="en";

@@ -52,3 +52,5 @@ jobs:
           python scripts/test-free-legal-source-discovery-r99.py
           node --check scripts/r99-free-source-browser-review.mjs
           node --check src/free-legal-source-candidates-r99.js
+          node --check scripts/r100-independent-portals-browser-review.mjs
+          node --check src/independent-legal-portals-r100.js
