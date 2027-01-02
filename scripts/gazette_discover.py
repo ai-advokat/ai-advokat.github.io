@@ -93,6 +93,14 @@ def candidate(raw, rows):
         return None
     out = {"url": url, "discovery_method": kind, "evidence_url": evidence,
            "status": "url_only_unverified", "catalogue_candidates": [], **GATES}
+    if kind=="operator_public_url" and raw.get("listing_sha256"):
+        year=raw.get("observed_year");month=raw.get("observed_month");number=str(raw.get("observed_issue_number",""));typ=raw.get("observed_publication_type")
+        if not re.fullmatch(r"[a-f0-9]{64}",str(raw.get("listing_sha256",""))) or type(year)!=int or type(month)!=int or not 1944<=year<=2017 or not 1<=month<=12 or not re.fullmatch(r"[0-9]{1,4}",number):
+            return None
+        matches=[r for r in rows if r["year"]==year and str(r["issue_number"])==str(int(number)) and r["publication_type"]==typ and int(r["issue_date"][5:7])==month]
+        if len(matches)!=1:return None
+        out.update(listing_sha256=raw["listing_sha256"],observed_year=year,observed_month=month,observed_issue_number=str(int(number)),observed_publication_type=typ,catalogue_candidates=[identity(matches[0])],status="operator_listing_identity_pending_pdf")
+        return out
     number, date = str(raw.get("cover_issue_number", "")), raw.get("cover_issue_date")
     if re.fullmatch(r"[0-9]{1,4}", number):
         try:
@@ -265,6 +273,8 @@ def combine(rows, inputs, previous=None):
             pool[x["url"]]=x
         elif existing.get("status")=="url_only_unverified" and x.get("catalogue_candidates"):
             pool[x["url"]]=x
+        elif existing.get("status")=="operator_listing_identity_pending_pdf" and x.get("status")=="preview_identity_pending_pdf" and existing.get("catalogue_candidates")==x.get("catalogue_candidates"):
+            pool[x["url"]]=x
         elif existing.get("catalogue_candidates") and x.get("catalogue_candidates") and existing["catalogue_candidates"]!=x["catalogue_candidates"]:
             # Never replace conflicting evidence or promote a preview.
             existing["status"]="conflicting_discovery_hints"
@@ -285,6 +295,7 @@ def report(rows,candidates,previous=None,completed=(),received=()):
         if i in received: status="original_received_separately"
         elif any(x.get("status")=="pdf_cover_matched_pending_review" for x in matched): status="pdf_cover_matched_pending_review"
         elif any(x.get("status")=="preview_identity_pending_pdf" for x in matched): status="preview_link_pending_pdf"
+        elif any(x.get("status")=="operator_listing_identity_pending_pdf" for x in matched): status="operator_listing_link_pending_pdf"
         elif matched: status="ambiguous_or_conflicting_link"
         else: status="missing_link"
         coverage.append({"identity":identity(r),"status":status,"candidate_urls":sorted(x["url"] for x in matched),**GATES})
@@ -292,12 +303,18 @@ def report(rows,candidates,previous=None,completed=(),received=()):
             date=dt.date.fromisoformat(r["issue_date"])
             queries.append({"id":i,"query":f'site:slvesnik.com.mk/Issues/ filetype:pdf "Број {r["issue_number"]}" "{date.year}"', "expected_identity":identity(r)})
     # Round-robin year-wide searches expose many URLs, then exact issue work.
-    annual=[{"id":f"year:{y}","query":f'site:slvesnik.com.mk/Issues/ filetype:pdf "СЛУЖБЕН ВЕСНИК" "{y}" "Број"', "expected_year":y} for y in sorted({r["year"] for r in rows}) if f"year:{y}" not in searched]
+    # A year with every pinned identity linked does not need another broad
+    # search. Preserve completed search IDs separately from listing coverage.
+    fully_linked_years=[]
+    for y in sorted({r["year"] for r in rows}):
+        scope=[x for x in coverage if int(x["identity"][2][:4])==y]
+        if scope and all(x["status"] in {"operator_listing_link_pending_pdf","preview_link_pending_pdf","pdf_cover_matched_pending_review","original_received_separately"} for x in scope):fully_linked_years.append(y)
+    annual=[{"id":f"year:{y}","query":f'site:slvesnik.com.mk/Issues/ filetype:pdf "СЛУЖБЕН ВЕСНИК" "{y}" "Број"', "expected_year":y} for y in sorted({r["year"] for r in rows}) if f"year:{y}" not in searched and y not in fully_linked_years]
     counts=defaultdict(int)
     for x in coverage: counts[x["status"]]+=1
     return {"status":"PRIVATE_HOLD","metadata_sha256":EXPECTED_SHA256,"historical_total":len(rows),
             "summary":dict(counts),"candidate_url_count":len(candidates),"candidates":candidates,
-            "completed_query_ids":sorted(searched),"next_queries":(annual+queries)[:20],
+            "completed_query_ids":sorted(searched),"annual_link_coverage_years":fully_linked_years,"next_queries":(annual+queries)[:20],
             "unattempted_query_count":len(annual)+len(queries),"coverage":coverage,
             "legal_authority_approved":0,"production_changed":False}
 

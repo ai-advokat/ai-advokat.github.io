@@ -59,3 +59,5 @@ jobs:
           node --check scripts/r101-legal-product-browser-review.mjs
           node --check src/legal-product-dossiers-r101.js
           python scripts/test-restricted-visual-intake-r103.py
+          python -m py_compile scripts/gazette_annual_listing_r104.py
+          python scripts/test-gazette-annual-listing-r104.py

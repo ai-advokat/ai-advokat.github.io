@@ -123,11 +123,13 @@ def import_discovery(c,ledger):
   url=normal_url(x.get('url'),'pdf')
   if not url:continue
   identities=x.get('catalogue_candidates',[])
-  if len(identities)==1 and x.get('status')=='preview_identity_pending_pdf':
+  if len(identities)==1 and x.get('status') in ('preview_identity_pending_pdf','operator_listing_identity_pending_pdf'):
    typ,num,date=identities[0]
    if iso(date):
     k=issue_key(typ,int(date[:4]),str(num),date)
-    store_link(c,url,'pdf',k,'R90_PUBLIC_SEARCH_PREVIEW','PREVIEW_MATCH_PENDING_PDF')
+    if x.get('status')=='operator_listing_identity_pending_pdf':
+     store_link(c,url,'pdf',k,'OPERATOR_MARKDOWN_LISTING:'+x['listing_sha256'],'LINK_OBSERVED_PENDING_PDF')
+    else:store_link(c,url,'pdf',k,'R90_PUBLIC_SEARCH_PREVIEW','PREVIEW_MATCH_PENDING_PDF')
   else:event(c,'unmapped_official_url',url,{'kind':'pdf','evidence':'R90_PUBLIC_SEARCH_PREVIEW'})
  c.commit()
 def import_supplemental_previews(c,observations):
