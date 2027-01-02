@@ -123,7 +123,18 @@ async function probes(key,validateFresh){
  const r=await request(key,'/api/chat','POST');
  const j=await r.json();
  check(r.headers.get('X-AI-Advokat-Stage')==='R85-first-bot-uat','unexpected response stage');
- console.log(JSON.stringify({httpStatus:r.status,ok:j.ok===true,providerCalls:Number.isInteger(j.providerCalls)?j.providerCalls:null,model:j.model??null,provider:j.provider??null,answer:j.ok===true?j.answer:null}));
+ const d=j.diagnostic;
+ const enumValue=(v,allowed)=>allowed.includes(v)?v:null;
+ const diagnostic=j.ok!==true&&d?{
+  coreHttpStatus:Number.isInteger(d.coreHttpStatus)&&d.coreHttpStatus>=100&&d.coreHttpStatus<=599?d.coreHttpStatus:null,
+  coreError:enumValue(d.coreError,['free_workers_ai_empty_response','workers_ai_daily_capacity_exhausted','free_workers_ai_provider_error','free_workers_ai_failed','macedonian_language_release_blocked','unknown']),
+  modelFallbackReason:enumValue(d.modelFallbackReason,['primary_timeout','empty_final_text','unknown']),
+  bindingState:enumValue(d.bindingState,['not_called','pending','fulfilled','rejected']),
+  bindingError:enumValue(d.bindingError,['provider_rejected','capacity_exhausted']),
+  bindingFirstOutcome:enumValue(d.bindingFirstOutcome,['not_called','pending','final_text_present','no_final_text','nonfinal_status','shape_unknown','daily_quota_exhausted','temporary_capacity_exceeded','provider_timeout','paid_plan_required','provider_aborted','provider_rejected']),
+  blockedSecondAttempts:Number.isInteger(d.blockedSecondAttempts)&&d.blockedSecondAttempts>=0&&d.blockedSecondAttempts<=10?d.blockedSecondAttempts:null
+ }:null;
+ console.log(JSON.stringify({httpStatus:r.status,ok:j.ok===true,providerCalls:Number.isInteger(j.providerCalls)?j.providerCalls:null,model:j.ok===true?j.model??null:null,provider:j.ok===true?j.provider??null:null,answer:j.ok===true?j.answer:null,diagnostic}));
  check(r.status===200&&j.ok===true&&j.providerCalls===1&&j.provider==='workers_ai_free'&&j.model===MODEL,'first real bot UAT HOLD');
 }
 export async function runLive({api,deploy,restore,key,validateFresh,probe=probes,report=console.log}){

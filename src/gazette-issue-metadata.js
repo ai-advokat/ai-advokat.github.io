@@ -1,3 +1,4 @@
+import { snapshotExact } from "../assets/gazette-snapshot-lookup.mjs";
 import { enforceCanonicalContextProvenance } from "./canonical-provenance-gate.js";
 
 export const GAZETTE_OPEN_DATA_DATASET_URL="https://data.gov.mk/dataset/n3dahnja-ha-cjiyx6eh-bechnk-do-2017";
@@ -12,9 +13,11 @@ function norm(v){
 export function extractGazetteIssueNeedles(q){
   const raw=norm(q);
   const explicitSignal=/(службен(?:иот|и)?\s+(?:весник(?:от)?|веслник(?:от)?|лист(?:от)?)|сл\.?\s*(?:весник|веслник|лист)|газет|official\s+gazette)/u.test(raw);
-  const pair=raw.match(/(?:бр\.?|број\.?)?\s*([0-9]{1,4})\s*\/\s*((?:19|20)[0-9]{2})/u);
   const isoDate=raw.match(/\b((?:19|20)[0-9]{2}-[01][0-9]-[0-3][0-9])\b/u);
   const mkDate=raw.match(/\b([0-3]?[0-9])[.\/-]([01]?[0-9])[.\/-]((?:19|20)[0-9]{2})\b/u);
+  // A slash-separated calendar date must never be interpreted as issue/month + year.
+  const pairInput=mkDate ? raw.replace(mkDate[0]," ") : raw;
+  const pair=pairInput.match(/(?:бр\.?|број\.?)?\s*([0-9]{1,4})\s*\/\s*((?:19|20)[0-9]{2})/u);
   const labeledIssue=raw.match(/(?:бр\.?|број\.?)\s*([0-9]{1,4})\b/u);
   const labeledYear=raw.match(/\b((?:19|20)[0-9]{2})\s*(?:г\.?|год(?:ина)?(?:та)?)(?!\p{L})/u);
   let issueDate=isoDate?.[1]||null;
@@ -28,6 +31,40 @@ export function extractGazetteIssueNeedles(q){
     explicitSignal,
     usable:Boolean(pair || isoDate || mkDate || (explicitSignal && labeledIssue))
   };
+}
+
+// Only exact historical issue identifiers or explicit Gazette requests enter this
+// no-model lane. Do not capture arbitrary case numbers, free-form dates or ZPP.
+export function isDirectGazetteLookup(q, needles=extractGazetteIssueNeedles(q)){
+  const y=Number(needles.year||0);
+  const bare=/^\s*[0-9]{1,4}\s*\/\s*(?:19|20)[0-9]{2}\s*$/u.test(String(q||""));
+  return needles.usable===true && ((needles.explicitSignal===true && y>=1944 && y<=2025) || (bare && y>=1944 && y<=2017));
+}
+
+export function gazetteIssueCardUrl(row){
+  const params=new URLSearchParams({q:String(row.issue_number)+"/"+String(row.year),date:String(row.issue_date),type:String(row.publication_type)});
+  return "https://aiadvokat16.mk/sluzben-vesnik/?"+params.toString()+"#official-issue-index";
+}
+
+// Only a separately reviewed exact issue binding may expose a direct PDF URL.
+// The open-data row itself never supplies a PDF, title of act or legal authority.
+export async function findGazetteBoundDocument(env,row){
+  try{
+    const res=await env.DB.prepare(`SELECT source_url,source_sha256,page_count
+      FROM gazette_issues WHERE year=? AND issue_number=? AND issue_date=?
+      AND (publication_name_historical=? OR publication_name=?)
+      AND source_access_class='official_public' AND human_review_status='approved'`).bind(Number(row.year),String(row.issue_number),String(row.issue_date),String(row.publication_type),String(row.publication_type)).all();
+    const unique=new Map();
+    for(const item of res.results||[]){
+      if(!/^[0-9a-f]{64}$/i.test(String(item.source_sha256||"")))continue;
+      let url;try{url=new URL(item.source_url);}catch{continue;}
+      if(url.protocol!=="https:" || url.username || url.password || url.port || !["slvesnik.com.mk","www.slvesnik.com.mk","ldbis.pravda.gov.mk"].includes(url.hostname) || !/\.pdf$/i.test(url.pathname)) continue;
+      const key=url.href+"|"+item.source_sha256.toLowerCase();
+      unique.set(key,{url:url.href,sha256:item.source_sha256.toLowerCase(),pageCount:Number(item.page_count)||null});
+    }
+    if(unique.size!==1)return {state:unique.size>1?"ambiguous":"not_bound",document:null};
+    return {state:"approved_public_source_bound",document:[...unique.values()][0]};
+  }catch{return {state:"unavailable",document:null};}
 }
 
 export function scoreGazetteIssueMetadata(row,q){
@@ -69,9 +106,12 @@ export async function findGazetteIssueMetadata(env,q,{limit=6}={}){
       .filter(x=>x.score>0)
       .sort((a,b)=>b.score-a.score || String(b.row.issue_date).localeCompare(String(a.row.issue_date)))
       .slice(0,take);
-    return {state:ranked.length?"matched":"no_match",issues:ranked.map(x=>({...x.row,relevance_score:x.score}))};
+    if(ranked.length)return {state:"matched",sourceLayer:"cloudflare_d1",issues:ranked.map(x=>({...x.row,relevance_score:x.score}))};
+    const historic=snapshotExact(n,take);
+    return {state:historic.length?"matched":"no_match",sourceLayer:"verified_cc0_snapshot",issues:historic};
   }catch(error){
-    return {state:"unavailable",issues:[],error:String(error?.message||error).slice(0,180)};
+    const historic=snapshotExact(n,take);
+    return {state:historic.length?"matched":"no_match",sourceLayer:"verified_cc0_snapshot",issues:historic};
   }
 }
 

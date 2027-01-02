@@ -9,10 +9,17 @@ import { pathToFileURL } from "node:url";
 export async function loadWorker() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ai-advokat-worker-"));
   fs.writeFileSync(path.join(dir, "package.json"), JSON.stringify({ type: "module" }));
+  // Preserve production directory topology: the historical metadata asset is
+  // a shared, immutable ES module imported by both the Worker and the browser.
+  const sourceDir=path.join(dir,"src"), assetDir=path.join(dir,"assets");
+  fs.mkdirSync(sourceDir);fs.mkdirSync(assetDir);
   for (const file of fs.readdirSync("src").filter((f) => f.endsWith(".js"))) {
-    fs.copyFileSync(path.join("src", file), path.join(dir, file));
+    fs.copyFileSync(path.join("src", file), path.join(sourceDir, file));
   }
-  const worker = await import(pathToFileURL(path.join(dir, "index.js")).href);
-  const security = await import(pathToFileURL(path.join(dir, "security.js")).href);
+  for(const file of ["gazette-snapshot-lookup.mjs","gazette-metadata-snapshot.mjs"]){
+    fs.copyFileSync(path.join("assets",file),path.join(assetDir,file));
+  }
+  const worker = await import(pathToFileURL(path.join(sourceDir, "index.js")).href);
+  const security = await import(pathToFileURL(path.join(sourceDir, "security.js")).href);
   return { worker: worker.default, workerModule: worker, security };
 }

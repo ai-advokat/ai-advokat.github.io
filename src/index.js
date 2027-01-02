@@ -1,3 +1,4 @@
+import { snapshotIndex } from "../assets/gazette-snapshot-lookup.mjs";
 import { RUNTIME_RELEASE_SHA } from "./runtime-release-id.js";
 const PUBLIC_CURRENT_LAW_WATCH_URL="https://ai-advokat.github.io/data/mk-current-law-watch-latest.json";
 import { namesZpp, zppReviewHold } from "./zpp-review-gate.js";
@@ -174,7 +175,7 @@ import {
   draftRequest
 } from "./case-intelligence.js";
 import { findGovernedGazetteChunks, gazetteChunksToContext } from "./gazette-chunks.js";
-import { extractGazetteIssueNeedles, findGazetteIssueMetadata, formatGazetteIssueMetadataAnswer, gazetteIssueMetadataToContext } from "./gazette-issue-metadata.js";
+import { extractGazetteIssueNeedles, isDirectGazetteLookup, gazetteIssueCardUrl, findGazetteBoundDocument, findGazetteIssueMetadata, formatGazetteIssueMetadataAnswer, gazetteIssueMetadataToContext } from "./gazette-issue-metadata.js";
 import { findGazetteIssueContents, formatGazetteIssueContents } from "./gazette-issue-contents.js";
 import {
   CANONICAL_PROVENANCE_GATE_VERSION,
@@ -7224,12 +7225,19 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
     });
   }
 
-  if(openAIOnly && botMembership && readiness.provider!=="configured" && !freeProviderReady){
+  // Official issue metadata is a deterministic, read-only source lookup.
+  // Continue through privacy, membership, ZPP and injection gates above; do not
+  // require an AI binding or spend model quota for this narrowly scoped request.
+  const gazetteNeedles=extractGazetteIssueNeedles(routingQuery);
+  const gazetteYear=Number(gazetteNeedles.year||0);
+  const directGazetteRequest=isDirectGazetteLookup(routingQuery,gazetteNeedles)
+    && !explicitWebRequested && !guideDocumentCheck.attachments.length;
+  if(!directGazetteRequest && openAIOnly && botMembership && readiness.provider!=="configured" && !freeProviderReady){
     return json(request,{ok:false,error:"gpt_provider_locked",message:"AI provider моментално не е достапен. Обидете се повторно подоцна.",
       failureTrace:preProviderFailureTrace("provider_readiness","gpt_provider_locked")
     },503,{"X-AI-Advokat-Request-Id":runtimeRequestId});
   }
-  if(readiness.provider!=="configured" && !freeProviderReady){
+  if(!directGazetteRequest && readiness.provider!=="configured" && !freeProviderReady){
     return json(request,{
       ok:false,
       error:"gpt_provider_locked",
@@ -7298,19 +7306,12 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
   // Exact issue/year requests are resolved deterministically from official metadata
   // and, where activated, the reconciled official chronological-register contents index.
   // Scholarly/authorial fallback and model inference are forbidden in this lane.
-  const gazetteNeedles=extractGazetteIssueNeedles(routingQuery);
-  const gazetteYear=Number(gazetteNeedles.year||0);
-  const directGazetteRequest=
-    gazetteNeedles.explicitSignal===true
-    && gazetteNeedles.usable===true
-    && gazetteYear>=1944
-    && gazetteYear<=2025;
   if(directGazetteRequest){
     const [directGazette,issueContents]=await Promise.all([
       gazetteYear<=2017
         ? findGazetteIssueMetadata(env,routingQuery,{limit:8})
         : Promise.resolve({state:"out_of_coverage",issues:[]}),
-      gazetteYear>=1991
+      gazetteYear>=1991 && gazetteNeedles.issueNumber
         ? findGazetteIssueContents(env,{year:gazetteYear,issueNumber:gazetteNeedles.issueNumber})
         : Promise.resolve({state:"not_loaded",complete:false,items:[],manifest:null})
     ]);
@@ -7329,7 +7330,9 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
 
     const issueRows=Array.isArray(directGazette.issues)?directGazette.issues:[];
     const hasMetadata=directGazette.state==="matched" && issueRows.length>0;
-    const hasContents=issueContents.state==="matched" && Array.isArray(issueContents.items) && issueContents.items.length>0;
+    const ambiguousHistorical=gazetteYear<=2017 && (!hasMetadata || issueRows.length!==1 || issueRows[0].publication_type!=="СЛУЖБЕН ВЕСНИК НА РМ");
+    const safeContents=ambiguousHistorical ? {state:"not_loaded",complete:false,items:[],manifest:null} : issueContents;
+    const hasContents=safeContents.state==="matched" && Array.isArray(safeContents.items) && safeContents.items.length>0;
 
     if(!hasMetadata && !hasContents){
       return json(request,{
@@ -7344,9 +7347,10 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
       },404);
     }
 
+    const boundDocs=await Promise.all(issueRows.map(i=>findGazetteBoundDocument(env,i)));
     const answerParts=[];
-    if(hasMetadata) answerParts.push(formatGazetteIssueMetadataAnswer(issueRows));
-    answerParts.push(formatGazetteIssueContents(issueContents));
+    if(hasMetadata){answerParts.push(formatGazetteIssueMetadataAnswer(issueRows));if(directGazette.sourceLayer==="verified_cc0_snapshot")answerParts.push("Изворен слој: проверен фиксен CC0 snapshot 1944–2017; не е тековен D1 увид.");}
+    answerParts.push(formatGazetteIssueContents(safeContents));
     const answer=answerParts.join("\n\n");
 
     const sourceMode=hasContents
@@ -7355,6 +7359,12 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
 
     const sources=[];
     if(hasMetadata){
+      // Prefer clickable exact evidence cards, not guessed Gazette PDF URLs.
+      issueRows.forEach((i,index)=>{
+        sources.push({title:`Метаподаточна картичка · ${i.publication_type} · бр. ${i.issue_number}/${i.year} · ${i.issue_date}`,url:gazetteIssueCardUrl(i),category:"official_gazette",jurisdiction:"MK",registered:true,authorityRole:"primary_official_metadata"});
+        const doc=boundDocs[index].document;
+        if(doc) sources.push({title:`Врзан официјален PDF · бр. ${i.issue_number}/${i.year} · проверете го оригиналот`,url:doc.url,category:"official_gazette_document",jurisdiction:"MK",registered:true,authorityRole:"approved_public_source_link_not_current_law"});
+      });
       sources.push({
         title:"ЈП Службен весник на РСМ · Изданија на Службен весник до 2017",
         url:String(issueRows[0]?.dataset_url||"https://data.gov.mk/dataset/n3dahnja-ha-cjiyx6eh-bechnk-do-2017"),
@@ -7364,10 +7374,10 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
         authorityRole:"primary_official_metadata"
       });
     }
-    if(hasContents && issueContents.manifest?.register_source_url){
+    if(hasContents && safeContents.manifest?.register_source_url){
       sources.push({
         title:"ЈП Службен весник · официјален хронолошки регистар "+String(gazetteYear),
-        url:String(issueContents.manifest.register_source_url),
+        url:String(safeContents.manifest.register_source_url),
         category:"official_gazette_register",
         jurisdiction:"MK",
         registered:true,
@@ -7384,11 +7394,15 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
       displayMode:hasContents?"canonical_gazette_issue_metadata_and_contents":"canonical_gazette_issue_metadata",
       sourceMode,
       webSearchUsed:false,
-      gazetteIssueMetadata:issueRows.map(i=>({
+      gazetteMetadataSourceLayer:directGazette.sourceLayer||null,
+      gazetteIssueMetadata:issueRows.map((i,index)=>({
         publicationType:String(i.publication_type||""),
         issueNumber:String(i.issue_number),
         year:Number(i.year),
         issueDate:String(i.issue_date),
+        evidenceCardUrl:gazetteIssueCardUrl(i),
+        documentStatus:boundDocs[index].state,
+        officialPdfUrl:boundDocs[index].document?.url||null,
         sourceAuthority:String(i.source_authority||"ЈП „Службен весник на РСМ“"),
         sourceClass:String(i.source_class||"primary_official_metadata"),
         sourceOccurrences:Number(i.source_occurrences||1),
@@ -7405,14 +7419,14 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
         currentLawAuthority:Number(i.current_law_authority||0)===1
       })),
       gazetteIssueContentsStatus:{
-        state:issueContents.state,
-        complete:issueContents.complete===true,
-        completenessBasis:issueContents.completenessBasis||null,
-        total:Number(issueContents.total||0),
+        state:safeContents.state,
+        complete:safeContents.complete===true,
+        completenessBasis:safeContents.completenessBasis||null,
+        total:Number(safeContents.total||0),
         year:gazetteYear,
         issueNumber:String(gazetteNeedles.issueNumber||"")
       },
-      gazetteIssueContents:(issueContents.items||[]).map(i=>({
+      gazetteIssueContents:(safeContents.items||[]).map(i=>({
         ordinalInIssue:Number(i.ordinal_in_issue),
         registerOrdinal:Number(i.register_ordinal),
         actType:String(i.act_type||"other"),
@@ -7435,6 +7449,7 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
         serverLatencyMs:0,
         fastPromptUsed:true
       },
+      privacy:{providerCalled:false,quotaConsumed:false},
       humanGate:"Metadata only. Метаподатоците не се авторитет за текстот на актот или за тековно важечкото право. За правниот текст, правното дејство и тековната важност проверете го официјалниот текст и применливата верзија."
     });
   }
@@ -7928,7 +7943,9 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
     },429,{"Retry-After":String(secondsUntilNextMonth())});
   }
 
-  const plan=buildAgentPlan(q,{preferCorpus});
+  // The language directive is presentation metadata, not the user's legal intent.
+  // Keep it in providerInput, but classify only the actual question (as initialPlan does).
+  const plan=buildAgentPlan(userQ,{preferCorpus});
   const lioeEngaged=plan.legalIntelligenceEngine?.engaged===true;
   const lioeRunStartedMs=Date.now();
   const lioeRunStartedAt=new Date(lioeRunStartedMs).toISOString();
@@ -10694,18 +10711,20 @@ async function handleGazetteRegister(request, env, url) {
 
 async function handleGazetteIssueIndex(request,env,url){
   if(request.method!=="GET" && request.method!=="HEAD") return methodNotAllowed(request,"GET, HEAD, OPTIONS");
-  const database=await dbStatus(env);
-  if(!database.reachable || !database.schemaReady){
-    return json(request,{ok:false,error:"database_not_ready",database},503);
-  }
 
   const q=cleanQuery(url.searchParams.get("q"),160);
   const yearRaw=String(url.searchParams.get("year")||"").trim();
   const type=cleanQuery(url.searchParams.get("type"),120);
+  const date=String(url.searchParams.get("date")||"").trim();
+  if(date && !/^\d{4}-\d{2}-\d{2}$/.test(date)) return json(request,{ok:false,error:"invalid_gazette_date"},400);
   const rawLimit=Number(url.searchParams.get("limit")||100);
   const rawOffset=Number(url.searchParams.get("offset")||0);
   const limit=Number.isFinite(rawLimit)?Math.max(20,Math.min(250,Math.floor(rawLimit))):100;
   const offset=Number.isFinite(rawOffset)?Math.max(0,Math.min(10000,Math.floor(rawOffset))):0;
+  const n=extractGazetteIssueNeedles(q);
+  const fallback=()=>json(request,snapshotIndex({q,year:/^\d{4}$/.test(yearRaw)?yearRaw:"",type,date,issueNumber:n.issueNumber||"",issueDate:n.issueDate||"",queryYear:n.year||"",limit,offset}));
+  const database=await dbStatus(env);
+  if(!database.reachable || !database.schemaReady) return fallback();
 
   const where=[];
   const binds=[];
@@ -10717,22 +10736,20 @@ async function handleGazetteIssueIndex(request,env,url){
     where.push("publication_type=?");
     binds.push(type);
   }
+  if(date){where.push("issue_date=?");binds.push(date);}
   if(q){
-    const nq=q.toLowerCase();
-    const pair=nq.match(/(?:бр\.?|број)?\s*([0-9]{1,4})\s*\/\s*((?:19|20)[0-9]{2})/u);
-    const iso=nq.match(/\b((?:19|20)[0-9]{2}-[01][0-9]-[0-3][0-9])\b/u);
-    if(pair){
-      where.push("issue_number=?");
-      binds.push(pair[1]);
-      where.push("year=?");
-      binds.push(Number(pair[2]));
-    }else if(iso){
-      where.push("issue_date=?");
-      binds.push(iso[1]);
-    }else{
-      where.push("(issue_number LIKE ? OR issue_date LIKE ? OR publication_type LIKE ?)");
-      const like="%"+q+"%";
-      binds.push(like,like,like);
+    if(n.issueDate){where.push("issue_date=?");binds.push(n.issueDate);}
+    if(n.issueNumber){where.push("issue_number=?");binds.push(n.issueNumber);}
+    if(n.year){where.push("year=?");binds.push(Number(n.year));}
+    if(!n.issueNumber && !n.issueDate && !n.year){
+      if(/^(?:19|20)\d{2}$/.test(q)){where.push("year=?");binds.push(Number(q));}
+      else if(/^\d{1,4}$/.test(q)){where.push("issue_number=?");binds.push(q);}
+      else{
+        // SQLite LIKE is ASCII-only for case folding; metadata names are uppercase Cyrillic.
+        where.push("(issue_number LIKE ? ESCAPE '!' OR issue_date LIKE ? ESCAPE '!' OR publication_type LIKE ? ESCAPE '!')");
+        const like="%"+q.toUpperCase().replace(/[!%_]/g,c=>"!"+c)+"%";
+        binds.push(like,like,like);
+      }
     }
   }
 
@@ -10744,7 +10761,7 @@ async function handleGazetteIssueIndex(request,env,url){
                 source_authority,source_class,human_review_status,
                 runtime_eligible,legal_text_authority,current_law_authority
            FROM gazette_issue_metadata${clause}
-          ORDER BY issue_date DESC,publication_type,issue_number
+          ORDER BY issue_date DESC,publication_type,CAST(issue_number AS INTEGER) DESC,issue_number
           LIMIT ? OFFSET ?`
       ).bind(...binds,limit,offset).all(),
       env.DB.prepare(`SELECT COUNT(*) AS n FROM gazette_issue_metadata${clause}`).bind(...binds).first(),
@@ -10756,9 +10773,11 @@ async function handleGazetteIssueIndex(request,env,url){
            FROM gazette_issue_metadata`
       ).first()
     ]);
+    if(!Number(summary?.n||0))return fallback();
     return json(request,{
       ok:true,
       mode:"official_issue_metadata_index",
+      sourceLayer:"cloudflare_d1",
       metadataOnly:true,
       count:Number(total?.n||0),
       limit,
@@ -10784,7 +10803,7 @@ async function handleGazetteIssueIndex(request,env,url){
       }
     });
   }catch(error){
-    return json(request,{ok:false,error:"gazette_register_unavailable",message:String(error?.message||error).slice(0,180)},503);
+    return fallback();
   }
 }
 
@@ -10835,6 +10854,29 @@ async function handleGazetteIssueContents(request,env,url){
       completenessMeans:"complete_against_reconciled_official_chronological_register"
     }
   });
+}
+
+async function handleGazetteIssueDocument(request,env,url){
+  if(request.method!=="GET" && request.method!=="HEAD") return methodNotAllowed(request,"GET, HEAD, OPTIONS");
+  const number=String(url.searchParams.get("issue")||"");
+  const date=String(url.searchParams.get("date")||"");
+  const type=cleanQuery(url.searchParams.get("type"),120);
+  if(!/^\d{1,4}$/.test(number)||!/^\d{4}-\d{2}-\d{2}$/.test(date)||!type)
+    return json(request,{ok:false,error:"invalid_gazette_issue_identity"},400);
+  try{
+    const row=await env.DB.prepare(`SELECT publication_type,issue_number,issue_date,year FROM gazette_issue_metadata WHERE issue_number=? AND issue_date=? AND publication_type=?`).bind(number,date,type).first();
+    if(!row)return json(request,{ok:false,error:"gazette_issue_not_found"},404);
+    const bound=await findGazetteBoundDocument(env,row);
+    // The contents index identifies a Macedonian issue by year/number, not by type/date.
+    // Never attach its entries to a historical ambiguous identity.
+    const variants=await env.DB.prepare(`SELECT COUNT(*) AS n FROM gazette_issue_metadata WHERE year=? AND issue_number=?`).bind(Number(row.year),number).first();
+    const contents=(Number(row.year)>=1991&&row.publication_type==="СЛУЖБЕН ВЕСНИК НА РМ"&&Number(variants?.n)===1)
+      ? await findGazetteIssueContents(env,{year:Number(row.year),issueNumber:number}) : {state:"not_loaded",items:[],complete:false};
+    return json(request,{ok:true,identity:row,documentStatus:bound.state,document:bound.document,
+      contentsStatus:contents.state,contentsComplete:contents.complete===true,
+      contents:(contents.items||[]).map(i=>({title:i.title,pageStart:i.page_start||null,actType:i.act_type})),
+      metadataOnly:true,currentLawAuthority:false});
+  }catch{return json(request,{ok:false,error:"gazette_issue_document_unavailable"},503);}
 }
 
 async function handleGazetteChunks(request,env,url){
@@ -12173,6 +12215,7 @@ export default {
     if (url.pathname === "/api/casepilot/case-law") return handleCasePilotCaseLawResearch(request, env);
     if (url.pathname === "/api/gazette-issue-index") return handleGazetteIssueIndex(request, env, url);
     if (url.pathname === "/api/gazette-issue-contents") return handleGazetteIssueContents(request, env, url);
+    if (url.pathname === "/api/gazette-issue-document") return handleGazetteIssueDocument(request, env, url);
     if (url.pathname === "/api/gazette-register") return handleGazetteRegister(request, env, url);
     if (url.pathname === "/api/gazette-chunks") return handleGazetteChunks(request, env, url);
     if (url.pathname === "/api/gazette-hybrid-status") return handleGazetteHybridStatus(request, env);

@@ -1,0 +1,27 @@
+name: R88 Gazette evidence and full regression (NO DEPLOY)
+on:
+  push:
+    branches: [review/r88-gazette-readonly-20270102]
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24.24.0
+      - name: Exact metadata snapshot, deterministic dual-bot checks and full regression
+        run: |
+          echo 'a9896f664a4e1ff4603cb823fc0717bd46586c2ae2ed000bcc1f3ac510905f6c  assets/gazette-metadata-snapshot.mjs' | sha256sum -c -
+          node --no-warnings --test test/*.test.mjs
+      - name: Syntax and private local extractor
+        run: |
+          node --check scripts/r88-gazette-full-candidate-review.mjs
+          python -m py_compile scripts/gazette_local_issue_audit.py scripts/build-gazette-metadata-snapshot.py

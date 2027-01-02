@@ -74,13 +74,15 @@ footer{border-top:1px solid var(--line);background:#fff;color:var(--muted);paddi
 </div>
 <div class="guard"><strong>METADATA ONLY.</strong> Записот потврдува дека конкретно издание со тој број, датум и тип се наоѓа во официјалниот dataset. Не докажува кој акт или член е објавен во него, ниту дали некоја норма е важечка денес.</div>
 <div class="toolbar" style="margin-bottom:0"><div class="controls">
-<label for="issueQ">Број / датум<input id="issueQ" type="search" placeholder="72/2016 или 2016-04-12"></label>
+<label for="issueQ">Број / датум<input id="issueQ" type="search" placeholder="72/2016, 12.04.2016, 2016"></label>
 <label for="issueYear">Година<select id="issueYear"><option value="">Сите години</option></select></label>
 <label for="issueType">Тип<select id="issueType"><option value="">Сите типови</option></select></label>
-<label for="issueGate">Статус<input id="issueGate" value="READ ONLY · HUMAN GATE" readonly></label>
+<label for="issueDate">Точен датум<input id="issueDate" type="date" min="1944-01-01" max="2017-12-29"></label>
 </div></div>
-<div id="issueStatus" class="empty" style="margin-top:16px">Се вчитува официјалниот индекс…</div>
+<div class="source-actions"><button class="btn" id="issueReset" type="button">Исчисти филтри</button><span class="pill warn">READ ONLY · HUMAN GATE</span></div>
+<div id="issueStatus" class="empty" role="status" aria-live="polite" style="margin-top:16px">Се вчитува официјалниот индекс…</div>
 <section id="issueList" class="list" hidden style="margin-top:16px"></section>
+<nav class="source-actions" aria-label="Страници на индексот" id="issuePager" hidden><button class="btn" id="issueFirst" type="button" disabled>Прва</button><button class="btn" id="issuePrev" type="button" disabled>Претходна</button><span id="issuePage" role="status"></span><button class="btn" id="issueNext" type="button" disabled>Следна</button><button class="btn" id="issueLast" type="button" disabled>Последна</button></nav>
 </section>
 <section class="hero" style="margin-top:22px">
 <div class="eyebrow">HYBRID LEGAL INTELLIGENCE · BOT RUNTIME</div>
@@ -108,7 +110,7 @@ footer{border-top:1px solid var(--line);background:#fff;color:var(--muted);paddi
 <script>
 (function(){
 "use strict";
-var API="https://ai-advokat-github-io.aiadvokat16.workers.dev";
+var API=(location.hostname==="localhost"||location.hostname==="127.0.0.1")?location.origin:"https://ai-advokat-github-io.aiadvokat16.workers.dev";
 var entries=[],gazette=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function reviewLabel(v){return v==="approved"?"ОДОБРЕНО":v==="reviewed"?"ПРЕГЛЕДАНО":"ЧЕКА ПРОВЕРКА";}
@@ -163,35 +165,96 @@ var issueTypes=[
  var thtml="";issueTypes.forEach(function(t){thtml+='<option value="'+esc(t)+'">'+esc(t)+'</option>';});
  document.getElementById("issueType").insertAdjacentHTML("beforeend",thtml);
 })();
-var issueTimer=null;
+var issueTimer=null, issueOffset=0, issueTotal=0, issuePageSize=100, issueRequest=0, issueAbort=null;
+var archiveUrl="https://www.slvesnik.com.mk/besplaten-pristap-do-izdanija.nspx";
+var registryUrl="https://slvesnik.com.mk/Issues/634836914B1C2C48A528E23A94A0CD4B.pdf/hronoloshki-registri.nspx";
+var issueInputs=["issueQ","issueYear","issueType","issueDate"];
+(function(){
+ var initial=new URLSearchParams(location.search);
+ [["issueQ","q"],["issueYear","year"],["issueType","type"],["issueDate","date"]].forEach(function(pair){
+   var value=initial.get(pair[1]);if(value)document.getElementById(pair[0]).value=value.slice(0,160);
+ });
+})();
+function cardUrl(x){
+ var params=new URLSearchParams({q:String(x.issue_number)+"/"+String(x.year),date:String(x.issue_date),type:String(x.publication_type)});
+ return location.pathname+"?"+params.toString()+"#official-issue-index";
+}
+function updatePager(loading){
+ var pager=document.getElementById("issuePager"),page=document.getElementById("issuePage");
+ pager.hidden=issueTotal===0;
+ var last=Math.max(0,Math.floor((issueTotal-1)/issuePageSize)*issuePageSize);
+ document.getElementById("issueFirst").disabled=loading||issueOffset===0;
+ document.getElementById("issuePrev").disabled=loading||issueOffset===0;
+ document.getElementById("issueNext").disabled=loading||issueOffset>=last;
+ document.getElementById("issueLast").disabled=loading||issueOffset>=last;
+ page.textContent=issueTotal?"Страница "+(Math.floor(issueOffset/issuePageSize)+1)+" од "+Math.ceil(issueTotal/issuePageSize):"";
+}
 function loadIssueMetadata(){
+ var seq=++issueRequest;if(issueAbort)issueAbort.abort();issueAbort=new AbortController();
  var q=document.getElementById("issueQ").value.trim();
  var year=document.getElementById("issueYear").value;
  var type=document.getElementById("issueType").value;
- var params=new URLSearchParams({limit:"100"});
- if(q)params.set("q",q);if(year)params.set("year",year);if(type)params.set("type",type);
+ var date=document.getElementById("issueDate").value;
+ var params=new URLSearchParams({limit:String(issuePageSize),offset:String(issueOffset)});
+ if(q)params.set("q",q);if(year)params.set("year",year);if(type)params.set("type",type);if(date)params.set("date",date);
  var status=document.getElementById("issueStatus"),list=document.getElementById("issueList");
- status.hidden=false;status.className="empty";status.textContent="Се вчитува официјалниот индекс…";list.hidden=true;
- fetch(API+"/api/gazette-issue-index?"+params.toString(),{cache:"no-store"}).then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});}).then(function(v){
+ status.hidden=false;status.className="empty";status.textContent="Се вчитува официјалниот индекс…";list.hidden=true;updatePager(true);
+ fetch(API+"/api/gazette-issue-index?"+params.toString(),{cache:"no-store",signal:issueAbort.signal}).then(function(r){return r.json().then(function(j){if(!r.ok||!j.ok)throw new Error("unavailable");return {ok:true,j:j};});}).catch(function(e){
+   if(seq!==issueRequest||e.name==="AbortError")throw e;
+   // The exact official CC0 metadata snapshot is local; no claim of live D1 or current law.
+   return import("/assets/gazette-snapshot-lookup.mjs").then(function(m){return {ok:true,j:m.snapshotIndex({q:q,year:year,type:type,date:date,limit:issuePageSize,offset:issueOffset})};});
+ }).then(function(v){
+   if(seq!==issueRequest)return;
    if(!v.ok||!v.j.ok)throw new Error(v.j.error||"unavailable");
    var rows=Array.isArray(v.j.entries)?v.j.entries:[];
    var coverage=v.j.coverage||{};
    if(coverage.total!=null)document.getElementById("metaCount").textContent=Number(coverage.total).toLocaleString("mk-MK");
    if(coverage.years!=null)document.getElementById("metaYears").textContent=coverage.years;
    if(coverage.publicationTypes!=null)document.getElementById("metaTypes").textContent=coverage.publicationTypes;
-   status.hidden=false;status.innerHTML="<strong>"+Number(v.j.count||0).toLocaleString("mk-MK")+" пронајдени записи.</strong> Прикажани се најмногу 100. Извор: ЈП „Службен весник на РСМ“ · официјални метаподатоци.";
+   issueTotal=Math.max(0,Number(v.j.count)||0);issueOffset=Math.max(0,Number(v.j.offset)||0);
+   if(issueTotal&&issueOffset>=issueTotal){issueOffset=0;loadIssueMetadata();return;}
+   status.textContent=issueTotal?Number(issueTotal).toLocaleString("mk-MK")+" пронајдени записи. Прикажани "+(issueOffset+1)+"–"+(issueOffset+rows.length)+". Извор: ЈП „Службен весник на РСМ“ · официјални метаподатоци.":"Нема записи за избраните филтри.";
+   if(v.j.sourceLayer==="verified_cc0_snapshot")status.textContent+=" Проверен фиксен CC0 индекс 1944–2017 (без жив D1 увид).";
    var html="";
    rows.forEach(function(x){
-     html+='<article class="entry"><div class="entry-head"><div><h2>'+esc(x.publication_type)+' · бр. '+esc(x.issue_number)+'/'+esc(x.year)+'</h2><div class="meta">'+esc(x.issue_date)+' · PRIMARY OFFICIAL METADATA</div></div><div class="badges"><span class="pill ok">ОФИЦИЈАЛЕН METADATA ЗАПИС</span><span class="pill warn">НЕ Е ПРАВЕН ТЕКСТ</span></div></div><div class="details"><div><b>Број</b><span>'+esc(x.issue_number)+'</span></div><div><b>Датум</b><span>'+esc(x.issue_date)+'</span></div><div><b>Тип на издание</b><span>'+esc(x.publication_type)+'</span></div></div><div class="source-actions"><span class="pill ok">ОФИЦИЈАЛНО ПОТЕКЛО ЕВИДЕНТИРАНО</span></div></article>';
+     html+='<article class="entry"><div class="entry-head"><div><h2>'+esc(x.publication_type)+' · бр. '+esc(x.issue_number)+'/'+esc(x.year)+'</h2><div class="meta">'+esc(x.issue_date)+' · PRIMARY OFFICIAL METADATA</div></div><div class="badges"><span class="pill ok">ОФИЦИЈАЛЕН METADATA ЗАПИС</span><span class="pill warn">НЕ Е ПРАВЕН ТЕКСТ</span></div></div><div class="details"><div><b>Број</b><span>'+esc(x.issue_number)+'</span></div><div><b>Датум</b><span>'+esc(x.issue_date)+'</span></div><div><b>Тип на издание</b><span>'+esc(x.publication_type)+'</span></div></div>';
+     html+='<details'+(date&&rows.length===1?' open':'')+'><summary class="btn" style="margin-top:14px;cursor:pointer">Отвори доказна картичка</summary><div class="details"><div><b>Извор</b><span>'+esc(x.source_authority||"ЈП Службен весник на РСМ")+'</span></div><div><b>Појавувања во изворниот индекс</b><span>'+esc(x.source_occurrences)+'</span></div><div><b>Човечка проверка</b><span>'+esc(reviewLabel(x.human_review_status))+'</span></div></div><p class="meta">Идентификувано издание; податокот не е правен текст. Проверете го бројот и датумот во официјалниот извор.</p><div class="issueDocument" aria-live="polite"><p class="meta">Се проверува дали е врзан оригинален документ и прегледан список на акти…</p></div><div class="source-actions"><a class="btn primary" href="'+esc(cardUrl(x))+'">Постојана врска до картичка</a><a class="btn" href="'+esc(archiveUrl)+'" target="_blank" rel="noopener noreferrer">Побарај оригинал во официјалната архива</a><a class="btn" href="'+esc(registryUrl)+'" target="_blank" rel="noopener noreferrer">Официјални хронолошки регистри</a></div></details></article>';
    });
-   list.innerHTML=html||'<div class="empty">Нема записи за избраните филтри.</div>';list.hidden=false;
- }).catch(function(){
-   status.className="error";status.innerHTML="<strong>Metadata индексот моментално не може да се вчита.</strong> Правниот runtime останува fail-closed.";
+   list.innerHTML=html||'<div class="empty">Нема записи за избраните филтри.</div>';list.hidden=false;updatePager(false);
+   list.querySelectorAll("article.entry details").forEach(function(detail,i){
+     var x=rows[i], loaded=false;
+     function loadDocument(){
+       if(loaded||!detail.open)return;loaded=true;
+       var box=detail.querySelector(".issueDocument"),params=new URLSearchParams({issue:String(x.issue_number),date:String(x.issue_date),type:String(x.publication_type)});
+       fetch(API+"/api/gazette-issue-document?"+params.toString(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("source_unavailable");return r.json();}).then(function(j){
+         if(!j.ok||seq!==issueRequest)return;
+         box.replaceChildren();var note=document.createElement("p");note.className="meta";
+         note.textContent="Директен официјален PDF не е потврден за овој запис. Побарајте го оригиналот во архивата.";
+         if(j.documentStatus==="approved_public_source_bound"&&j.document){
+           var u=new URL(j.document.url);
+           if(u.protocol==="https:"&&!u.username&&!u.password&&!u.port&&["slvesnik.com.mk","www.slvesnik.com.mk","ldbis.pravda.gov.mk"].includes(u.hostname)&&/\.pdf$/i.test(u.pathname)){
+             note.textContent="Одобрена изворна врска; достапноста на самиот PDF се проверува при отворање. Не докажува тековно право.";
+             var a=document.createElement("a");a.href=u.href;a.target="_blank";a.rel="noopener noreferrer";a.className="btn primary";a.textContent="Отвори врзан официјален PDF";box.append(a);
+           }
+         }else if(j.documentStatus==="ambiguous"||j.documentStatus==="unavailable")note.textContent="Нема еднозначно потврдена директна врска. Не е генериран заменски PDF.";
+         box.append(note);
+         var heading=document.createElement("p");heading.className="meta";
+         heading.textContent=j.contentsStatus==="matched"?"Акти во официјалниот усогласен регистар (не текст на актите)":"Списокот на акти сè уште не е потврден за овој број.";box.append(heading);
+         if(j.contentsStatus==="matched"&&Array.isArray(j.contents)&&j.contents.length){var ol=document.createElement("ol");j.contents.forEach(function(item){var li=document.createElement("li");li.textContent=String(item.title||"")+(item.pageStart?" · стр. "+item.pageStart:"");ol.append(li);});box.append(ol);}
+       }).catch(function(){if(seq!==issueRequest)return;box.textContent="Проверка на документот моментално е недостапна. Метаподатокот не е заменски законски текст.";loaded=false;});
+     }
+     detail.addEventListener("toggle",loadDocument);if(detail.open)loadDocument();
+   });
+ }).catch(function(e){
+   if(seq!==issueRequest||e.name==="AbortError")return;
+   status.className="error";status.textContent="Metadata индексот моментално не може да се вчита. Правниот runtime останува fail-closed.";list.hidden=true;issueTotal=0;updatePager(false);
  });
 }
-["issueQ","issueYear","issueType"].forEach(function(id){
- document.getElementById(id).addEventListener("input",function(){clearTimeout(issueTimer);issueTimer=setTimeout(loadIssueMetadata,180);});
+issueInputs.forEach(function(id){
+ document.getElementById(id).addEventListener("input",function(){issueOffset=0;clearTimeout(issueTimer);++issueRequest;if(issueAbort)issueAbort.abort();updatePager(true);issueTimer=setTimeout(loadIssueMetadata,180);});
 });
+document.getElementById("issueReset").addEventListener("click",function(){issueInputs.forEach(function(id){document.getElementById(id).value="";});issueOffset=0;clearTimeout(issueTimer);loadIssueMetadata();});
+[["issueFirst",function(){return 0;}],["issuePrev",function(){return Math.max(0,issueOffset-issuePageSize);}],["issueNext",function(){return issueOffset+issuePageSize;}],["issueLast",function(){return Math.max(0,Math.floor((issueTotal-1)/issuePageSize)*issuePageSize);}]].forEach(function(pair){document.getElementById(pair[0]).addEventListener("click",function(){issueOffset=pair[1]();clearTimeout(issueTimer);loadIssueMetadata();});});
 loadIssueMetadata();
 
 fetch(API+"/api/gazette-register?limit=500",{cache:"no-store"}).then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});}).then(function(v){
