@@ -1,3 +1,4 @@
+import {parseArticleLocatorRequest,resolveArticleLocator,formatArticleLocator,lookup2025Candidate,format2025Candidate} from "./gazette-article-locator-r96.js";
 import {getIntakeEvidence} from "./gazette-source-intake-r89.js";
 import {lookupArchive2026,isArchive2026ListingRequest,formatArchive2026Listing} from "./gazette-archive-listing-r92.js";
 import { snapshotIndex } from "../assets/gazette-snapshot-lookup.mjs";
@@ -7235,7 +7236,13 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
   // A separately evidenced 2026 issue is not part of the 1944–2017 count.
   const supplementalGazetteRequest=(gazetteYear===2026 && gazetteNeedles.issueNumber==="151" && (!gazetteNeedles.issueDate || gazetteNeedles.issueDate==="2026-07-08") && (gazetteNeedles.explicitSignal || /^\s*151\s*\/\s*2026\s*$/u.test(routingQuery))) && !explicitWebRequested && !guideDocumentCheck.attachments.length;
   const archive2026ListingRequest=!supplementalGazetteRequest && isArchive2026ListingRequest(routingQuery,gazetteNeedles) && !explicitWebRequested && !guideDocumentCheck.attachments.length;
-  const directGazetteRequest=(isDirectGazetteLookup(routingQuery,gazetteNeedles)||supplementalGazetteRequest||archive2026ListingRequest)
+  // Explicit source locator command is not a legal question or current-law lookup.
+  // Exact self-contained command only; prior confidential history, ZPP, membership, web and attachment guards precede this lane.
+  const locatorRequest=!explicitWebRequested&&!guideDocumentCheck.attachments.length&&!guideIds.length
+    ? parseArticleLocatorRequest(userQ):null;
+  const candidate2025=!explicitWebRequested&&!guideDocumentCheck.attachments.length&&!guideIds.length
+    ? lookup2025Candidate(userQ):null;
+  const directGazetteRequest=(isDirectGazetteLookup(routingQuery,gazetteNeedles)||supplementalGazetteRequest||archive2026ListingRequest||!!locatorRequest||!!candidate2025)
     && !explicitWebRequested && !guideDocumentCheck.attachments.length;
   if(!directGazetteRequest && openAIOnly && botMembership && readiness.provider!=="configured" && !freeProviderReady){
     return json(request,{ok:false,error:"gpt_provider_locked",message:"AI provider моментално не е достапен. Обидете се повторно подоцна.",
@@ -7311,6 +7318,15 @@ async function handleGPTChat(request,env,{openAIOnly=false}={}){
   // Exact issue/year requests are resolved deterministically from official metadata
   // and, where activated, the reconciled official chronological-register contents index.
   // Scholarly/authorial fallback and model inference are forbidden in this lane.
+  if(locatorRequest){
+    const result=resolveArticleLocator(locatorRequest);
+    const english=locatorRequest.language==="en"||String(payload.outputLanguage||"").toLowerCase()==="en";
+    const sources=result.candidates.map(x=>({title:x.title+" · "+x.issue+" · акт "+x.publication_act_number+" · член "+x.article,url:x.evidence_card_url,category:"official_gazette_locator",authorityRole:"heading_location_only",registered:true}));
+    return json(request,{ok:true,answer:formatArticleLocator(result,locatorRequest,english),provider:"canonical_corpus_no_model",model:null,mode:"passive_corpus",displayMode:"gazette_article_locator",sourceMode:"gazette_article_locator_no_model",gazetteArticleLocator:{...result,query:locatorRequest,coverage:{acts:3,headingLocations:972,completeArchive:false},legalTextAuthority:false,currentLawAuthority:false,humanGateRequired:true,publishable:false},sources,legalSources:[],caseLawSources:[],webSearchUsed:false,performance:{providerCalls:0,languageRepairProviderCalls:0},privacy:{providerCalled:false,quotaConsumed:false},humanGate:"Heading location only; source review and current-law eligibility remain HOLD."});
+  }
+  if(candidate2025){
+    return json(request,{ok:true,answer:format2025Candidate(candidate2025,String(payload.outputLanguage||"").toLowerCase()==="en"),provider:"canonical_corpus_no_model",model:null,mode:"passive_corpus",displayMode:"gazette_source_intake",sourceMode:"gazette_source_candidate_no_model",gazetteSourceCandidate:candidate2025,sources:[],legalSources:[],caseLawSources:[],webSearchUsed:false,performance:{providerCalls:0,languageRepairProviderCalls:0},privacy:{providerCalled:false,quotaConsumed:false},humanGate:"Candidate metadata only, no publication approval."});
+  }
   if(supplementalGazetteRequest){
     const sourceIntake=getIntakeEvidence("151",2026,"2026-07-08","СЛУЖБЕН ВЕСНИК НА РСМ");
     return json(request,{ok:true,answer:"Службен весник на РСМ бр. 151/2026, 8 јули 2026. Доставеното целосно издание има 192/192 страници со нативен текст. Акт 2194 — Закон за парничната постапка: проверени 519 наслови на членови; чл. 517–519 на PDF стр. 59, десна колона. Акт 2193 — Закон за изменување на Законот за судовите, почеток на стр. 2. Ова е одделен доказен запис за 2026, надвор од историските 8.638. Директна јавна PDF врска, сертификатска доверливост и применливо право остануваат HUMAN GATE.",provider:"canonical_corpus_no_model",model:null,mode:"passive_corpus",displayMode:"gazette_source_intake",sourceMode:"gazette_source_intake_no_model",sourceIntake,webSearchUsed:false,legalSources:[],caseLawSources:[],sources:[{title:"ЛДБИС · регистар на ЗПП 151/2026 (не директен PDF)",url:"https://ldbis.pravda.gov.mk/PregledNaZakon.aspx?id=74234",category:"official_registry",authorityRole:"registry_metadata_only"}],performance:{providerCalls:0,languageRepairProviderCalls:0},privacy:{providerCalled:false,quotaConsumed:false},humanGate:"Metadata and source intake only. Date selection and legal text promotion are not authorized."});

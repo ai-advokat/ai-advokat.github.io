@@ -34,6 +34,15 @@ async function init(){
   const select=$('r91Act');
   for(const a of manifest.acts){const o=document.createElement('option');o.value=a.act_id;o.textContent=a.title+' · '+a.article_count+' членови';select.append(o);}
   $('r91Verify').disabled=false;$('r91Article').disabled=false;
+  // Bot evidence cards may preselect only a known manifest act/article, never
+  // verify the local PDF or enable export. Unknown parameters fail closed.
+  const params=new URLSearchParams(root.location.search);
+  const act=params.get('act'),article=params.get('article');
+  const entry=act&&manifest.acts.find(a=>a.act_id===act);
+  if(entry&&/^[1-9]\d{0,3}$/.test(article||'')&&entry.article_locators.some(x=>x.article===Number(article))){
+   select.value=act;$('r91Article').value=article;
+  }else if(!act&&/^[1-9]\d{0,3}$/.test(article||'')){$('r91Article').value=article;}
+
   $('r91Summary').textContent=manifest.catalogue.historical_total.toLocaleString('mk-MK')+' каталошки записи · '+manifest.counts.article_heading_locators+' локации · '+manifest.catalogue.missing_original_historical+' историски оригинали недостасуваат';
   status('Доказниот регистар е проверен. Изберете акт и локалните PDF + приватен JSON.');refreshLocator();
  }catch(e){status('R91 HOLD: '+(e?.message||e))}

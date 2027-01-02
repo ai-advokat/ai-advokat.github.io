@@ -40,3 +40,5 @@ jobs:
           node --check scripts/r95-review-source-warnings.mjs
           node --check scripts/r95-consolidator-browser-review.mjs
           node --check assets/gazette-warning-review-r95.js
+          node --check scripts/r96-dual-bot-browser-review.mjs
+          node --check src/gazette-article-locator-r96.js

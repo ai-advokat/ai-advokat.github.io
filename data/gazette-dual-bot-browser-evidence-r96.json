@@ -1,0 +1,76 @@
+{
+  "review_status": "PRIVATE_HOLD",
+  "checks": [
+    {
+      "route": "/api/chat",
+      "qualified_links": 3,
+      "second_turn_exact": true,
+      "deep_link_correct": true,
+      "unverified_export_disabled": true,
+      "provided_2025_pdf_candidate": true
+    },
+    {
+      "route": "/api/bot",
+      "qualified_links": 3,
+      "second_turn_exact": true,
+      "deep_link_correct": true,
+      "unverified_export_disabled": true,
+      "provided_2025_pdf_candidate": true
+    }
+  ],
+  "calls": [
+    {
+      "route": "/api/chat",
+      "status": 200,
+      "providerCalls": 0,
+      "quotaConsumed": false,
+      "locator": "ambiguous",
+      "sourceCandidate": null
+    },
+    {
+      "route": "/api/chat",
+      "status": 200,
+      "providerCalls": 0,
+      "quotaConsumed": false,
+      "locator": "matched",
+      "sourceCandidate": null
+    },
+    {
+      "route": "/api/chat",
+      "status": 200,
+      "providerCalls": 0,
+      "quotaConsumed": false,
+      "locator": null,
+      "sourceCandidate": "270/2025"
+    },
+    {
+      "route": "/api/bot",
+      "status": 200,
+      "providerCalls": 0,
+      "quotaConsumed": false,
+      "locator": "ambiguous",
+      "sourceCandidate": null
+    },
+    {
+      "route": "/api/bot",
+      "status": 200,
+      "providerCalls": 0,
+      "quotaConsumed": false,
+      "locator": "matched",
+      "sourceCandidate": null
+    },
+    {
+      "route": "/api/bot",
+      "status": 200,
+      "providerCalls": 0,
+      "quotaConsumed": false,
+      "locator": null,
+      "sourceCandidate": "270/2025"
+    }
+  ],
+  "real_provider_calls": 0,
+  "production_changed": false,
+  "legal_text_authority": false,
+  "current_law_authority": false,
+  "external_zoki_consolidator_verified": false
+}
