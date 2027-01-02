@@ -1883,6 +1883,8 @@
     const parts = [a.title || ''];
     a.paragraphs.forEach(p => {
       parts.push(p.text);
+      // Enumerated points are substantive provision text, not merely layout.
+      (p.points || []).forEach(pt => parts.push(pt.text));
       p.alineas.forEach(al => parts.push(al.text));
     });
     return parts.join('\n');

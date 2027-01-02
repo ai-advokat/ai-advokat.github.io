@@ -37,3 +37,6 @@ jobs:
           python scripts/test-gazette-synthetic-cycle-r93.py
           node --check scripts/r93-motors-browser-review.mjs
           node --check scripts/r94-verify-layout-fidelity.mjs
+          node --check scripts/r95-review-source-warnings.mjs
+          node --check scripts/r95-consolidator-browser-review.mjs
+          node --check assets/gazette-warning-review-r95.js

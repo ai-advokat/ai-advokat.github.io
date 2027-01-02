@@ -4,12 +4,25 @@ const B=root.GazetteConsolidatorBridge;
 const $=id=>document.getElementById(id);
 let manifest=null,verified=null,workingText=null,generation=0;
 const status=(msg,ok=false)=>{$('r91State').textContent=msg;$('r91State').className='status '+(ok?'ok':'warn')};
-function invalidate(){generation++;verified=null;workingText=null;$('r91Use').disabled=true;$('r91Trace').disabled=true;$('r91Locator').textContent='—';}
+function invalidate(){generation++;verified=null;workingText=null;$('r91Use').disabled=true;$('r91Trace').disabled=true;$('r91Locator').textContent='—';root.dispatchEvent(new Event('r91-evidence-changed'));}
 function refreshLocator(){
- const a=manifest?.acts?.find(x=>x.act_id===$('r91Act').value);
+ const selected=$('r91Act').value;
+ const a=manifest?.acts?.find(x=>x.act_id===selected);
  const n=Number($('r91Article').value);
  const l=a?.article_locators?.find(x=>x.article===n);
  const s=a&&manifest.sources.find(x=>x.source_id===a.source_id);
+ if(manifest&&!selected){
+  const candidates=B.qualifiedArticleCandidates(manifest,n);
+  $('r91Locator').replaceChildren();
+  const summary=document.createElement('div');summary.textContent=candidates.length>1?'Постојат '+candidates.length+' акти со овој број на член. Изберете точен акт.':candidates.length?'Изберете го соодветниот акт за локална проверка.':'Нема точна локација.';$('r91Locator').append(summary);
+  for(const t of candidates){
+   const row=document.createElement('button');row.type='button';row.className='secondary';row.style.margin='4px 4px 4px 0';
+   row.textContent=t.title+' · '+t.issue+' · акт '+t.publication_act_number+' · PDF '+t.pdf_page+'/'+t.column;
+   row.onclick=()=>{$('r91Act').value=t.act_id;$('r91Act').dispatchEvent(new Event('change'));};
+   $('r91Locator').append(row);
+  }
+  return;
+ }
  $('r91Locator').textContent=l&&s?'Службен весник '+s.issue+' · акт '+a.publication_act_number+' · член '+n+' · PDF стр. '+l.pdf_page+' · колона '+l.column+' · локација на насловот, не правна потврда.':'Нема точна локација.';
 }
 async function init(){
@@ -40,7 +53,7 @@ $('r91Verify').onclick=async()=>{
   const b=JSON.parse(raw);
   if(b.act_id!==selected)throw Error('Избраниот акт не одговара на JSON.');
   const e=await B.verifyBundle(manifest,b,buffer);if(token!==generation)return;
-  verified=e;workingText=b.text;$('r91Use').disabled=false;$('r91Trace').disabled=false;status('Оригиналниот PDF, работниот текст и сите '+e.article_count+' локации се совпаѓаат. Правната примена и комплетноста на текстот не се одобрени.',true);refreshLocator();
+  verified=e;workingText=b.text;root.dispatchEvent(new Event('r91-evidence-changed'));$('r91Use').disabled=false;$('r91Trace').disabled=false;status('Оригиналниот PDF, работниот текст и сите '+e.article_count+' локации се совпаѓаат. Правната примена и комплетноста на текстот не се одобрени.',true);refreshLocator();
  }catch(err){if(token===generation)status('HOLD: '+(err?.message||err))}
 };
 $('r91Use').onclick=()=>{

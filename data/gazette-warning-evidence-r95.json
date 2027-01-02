@@ -1,0 +1,763 @@
+{
+  "schema": "aiadvokat-gazette-warning-evidence-r95/v1",
+  "review_status": "PRIVATE_HOLD",
+  "source_reextracted_and_exact_pins_matched": true,
+  "source_text_changed": false,
+  "legal_authority_approved": false,
+  "publishable": false,
+  "human_gate_required": true,
+  "acts": [
+    {
+      "act_id": "sv-151-2026-61e5f84906ab586d-act-2194",
+      "source_sha256": "61e5f84906ab586df3bea07d74967f3827c8ef5fc40cd7f3775bef80bdd21fa7",
+      "text_sha256": "3b3a74103c6c8cbe6b5df0e4bc3c85c1107356c21dae253246e3cccf997e6a91",
+      "articles": 519,
+      "structural_errors": 0,
+      "warning_occurrences": 26,
+      "unique_warnings": 14
+    },
+    {
+      "act_id": "sv-72-2016-803008db61114ae3-act-2060",
+      "source_sha256": "803008db61114ae3aad8513eff73d3142b9e6520df0309bc697b21257be7ed82",
+      "text_sha256": "6a720d96771d1c2b4b4cf3f5bb53dae339ce4c55826baa1317febf5b2f7f7ea0",
+      "articles": 184,
+      "structural_errors": 0,
+      "warning_occurrences": 17,
+      "unique_warnings": 10
+    },
+    {
+      "act_id": "sv-72-2016-803008db61114ae3-act-2061",
+      "source_sha256": "803008db61114ae3aad8513eff73d3142b9e6520df0309bc697b21257be7ed82",
+      "text_sha256": "3854d561b6880ca56f451782abb44c4d8c4587b0bf2f3a31497d99b354c967e6",
+      "articles": 269,
+      "structural_errors": 0,
+      "warning_occurrences": 23,
+      "unique_warnings": 14
+    }
+  ],
+  "warning_occurrences": 66,
+  "unique_warnings": 38,
+  "by_disposition": {
+    "NATIVE_QUOTE_STYLE_AND_EXISTING_NORMALIZATION": 4,
+    "NATIVE_MIXED_SCRIPT_CODEPOINTS": 29,
+    "PRINTED_NUMBERING_ANOMALY": 1,
+    "INTENTIONAL_LATIN_NAME_CONTEXT": 2,
+    "NATIVE_STANDALONE_LATIN_GLYPH": 1,
+    "NATIVE_LATIN_LIST_MARKER": 1
+  },
+  "entries": [
+    {
+      "act_id": "sv-151-2026-61e5f84906ab586d-act-2194",
+      "source_sha256": "61e5f84906ab586df3bea07d74967f3827c8ef5fc40cd7f3775bef80bdd21fa7",
+      "text_sha256": "3b3a74103c6c8cbe6b5df0e4bc3c85c1107356c21dae253246e3cccf997e6a91",
+      "article": 78,
+      "pdf_page": 10,
+      "column": 2,
+      "locator_kind": "article_heading",
+      "warning": "quote_imbalance",
+      "occurrences": 1,
+      "disposition": "NATIVE_QUOTE_STYLE_AND_EXISTING_NORMALIZATION",
+      "facts": {
+        "native_article_segment_sha256": "a1851d3e8eaec1c40ee4ae0718b7568baa898b1a3b453f9b1f5a6f963ef014d1",
+        "normalized_source_contains_working_article": true,
+        "native_segment_quotes": {
+          "U+201C": 1,
+          "U+201D": 1
+        },
+        "working_article_quotes": {
+          "U+201C": 2
+        }
+      },
+      "review_status": "HUMAN_GATE_PENDING"
+    },
+    {
+      "act_id": "sv-151-2026-61e5f84906ab586d-act-2194",
+      "source_sha256": "61e5f84906ab586df3bea07d74967f3827c8ef5fc40cd7f3775bef80bdd21fa7",
+      "text_sha256": "3b3a74103c6c8cbe6b5df0e4bc3c85c1107356c21dae253246e3cccf997e6a91",
+      "article": 234,
+      "pdf_page": 29,
+      "column": 1,
+      "locator_kind": "article_heading",
+      "warning": "quote_imbalance",
+      "occurrences": 1,
+      "disposition": "NATIVE_QUOTE_STYLE_AND_EXISTING_NORMALIZATION",
+      "facts": {
+        "native_article_segment_sha256": "6f23723c165668e4b7086928d3e1b90f5ad88a0ea131e0947fd51e37ae7cb648",
+        "normalized_source_contains_working_article": true,
+        "native_segment_quotes": {
+          "U+201C": 1,
+          "U+201D": 1
+        },
+        "working_article_quotes": {
+          "U+201C": 2
+        }
+      },
+      "review_status": "HUMAN_GATE_PENDING"
+    },
+    {
+      "act_id": "sv-151-2026-61e5f84906ab586d-act-2194",
+      "source_sha256": "61e5f84906ab586df3bea07d74967f3827c8ef5fc40cd7f3775bef80bdd21fa7",
+      "text_sha256": "3b3a74103c6c8cbe6b5df0e4bc3c85c1107356c21dae253246e3cccf997e6a91",
+      "article": 41,
+      "pdf_page": 6,
+      "column": 1,
+      "locator_kind": "article_heading",
+      "warning": "latin_contamination",
+      "occurrences": 2,
+      "disposition": "NATIVE_MIXED_SCRIPT_CODEPOINTS",
+      "facts": {
+        "native_article_segment_sha256": "9311f55cce6f14478ec3dc1f7fb49dc9168546584522778e96e9a74c851e9521",
+        "normalized_source_contains_working_article": true,
+        "mixed_token_count": 1
+      },
+      "review_status": "HUMAN_GATE_PENDING"
+    },
+    {
+      "act_id": "sv-151-2026-61e5f84906ab586d-act-2194",
+      "source_sha256": "61e5f84906ab586df3bea07d74967f3827c8ef5fc40cd7f3775bef80bdd21fa7",
+      "text_sha256": "3b3a74103c6c8cbe6b5df0e4bc3c85c1107356c21dae253246e3cccf997e6a91",
+      "article": 133,
+      "pdf_page": 17,
+      "column": 2,
+      "locator_kind": "article_heading",
+      "warning": "latin_contamination",
+      "occurrences": 2,
+      "disposition": "NATIVE_MIXED_SCRIPT_CODEPOINTS",
+      "facts": {
+        "native_article_segment_sha256": "a0ba6424b2bb7bf03817f564eca1d01d7868fd9b97347cf339827f11c2eaa556",
+        "normalized_source_contains_working_article": true,
+        "mixed_token_count": 1
+      },
+      "review_status": "HUMAN_GATE_PENDING"
+    },
+    {
+      "act_id": "sv-151-2026-61e5f84906ab586d-act-2194",
+      "source_sha256": "61e5f84906ab586df3bea07d74967f3827c8ef5fc40cd7f3775bef80bdd21fa7",
+      "text_sha256": "3b3a74103c6c8cbe6b5df0e4bc3c85c1107356c21dae253246e3cccf997e6a91",
+      "article": 141,
+      "pdf_page": 19,
+      "column": 1,
+      "locator_kind": "article_heading",
+      "warning": "latin_contamination",
+      "occurrences": 2,
+      "disposition": "NATIVE_MIXED_SCRIPT_CODEPOINTS",
+      "facts": {
+        "native_article_segment_sha256": "5cfb86dbe1469fb7703393b3d8c9ad5fb51634fd78b61b4a99d82f6bdf3f3c04",
+        "normalized_source_contains_working_article": true,
+        "mixed_token_count": 1
+      },
+      "review_status": "HUMAN_GATE_PENDING"
+    },
+    {
+      "act_id": "sv-151-2026-61e5f84906ab586d-act-2194",
+      "source_sha256": "61e5f84906ab586df3bea07d74967f3827c8ef5fc40cd7f3775bef80bdd21fa7",
+      "text_sha256": "3b3a74103c6c8cbe6b5df0e4bc3c85c1107356c21dae253246e3cccf997e6a91",
+      "article": 142,
+      "pdf_page": 19,
+      "column": 1,
+      "locator_kind": "article_heading",
+      "warning": "latin_contamination",
+      "occurrences": 2,
+      "disposition": "NATIVE_MIXED_SCRIPT_CODEPOINTS",
+      "facts": {
+        "native_article_segment_sha256": "fbef417deafdcf92136c0d452902326fd5e97e00476de229f9e6c4ae460a81ed",
+        "normalized_source_contains_working_article": true,
+        "mixed_token_count": 1
+      },
+      "review_status": "HUMAN_GATE_PENDING"
+    },
+    {
+      "act_id": "sv-151-2026-61e5f84906ab586d-act-2194",
+      "source_sha256": "61e5f84906ab586df3bea07d74967f3827c8ef5fc40cd7f3775bef80bdd21fa7",
+      "text_sha256": "3b3a74103c6c8cbe6b5df0e4bc3c85c1107356c21dae253246e3cccf997e6a91",
+      "article": 146,
+      "pdf_page": 19,
+      "column": 2,
+      "locator_kind": "article_heading",
+      "warning": "latin_contamination",
+      "occurrences": 2,
+      "disposition": "NATIVE_MIXED_SCRIPT_CODEPOINTS",
+      "facts": {
+        "native_article_segment_sha256": "2d089c022f1136fdad2f738911d08df233d2e40d35919a6358aee89ffd14abac",
+        "normalized_source_contains_working_article": true,
+        "mixed_token_count": 1
+      },
+      "review_status": "HUMAN_GATE_PENDING"
+    },
+    {
+      "act_id": "sv-151-2026-61e5f84906ab586d-act-2194",
+      "source_sha256": "61e5f84906ab586df3bea07d74967f3827c8ef5fc40cd7f3775bef80bdd21fa7",
+      "text_sha256": "3b3a74103c6c8cbe6b5df0e4bc3c85c1107356c21dae253246e3cccf997e6a91",
+      "article": 151,
+      "pdf_page": 20,
+      "column": 2,
+      "locator_kind": "article_heading",
+      "warning": "latin_contamination",
+      "occurrences": 2,
+      "disposition": "NATIVE_MIXED_SCRIPT_CODEPOINTS",
+      "facts": {
+        "native_article_segment_sha256": "6cb98477dda5107628fc820c046b2ac099687443cf48526ae8b314b7d0dd3d32",
+        "normalized_source_contains_working_article": true,
+        "mixed_token_count": 2
+      },
+      "review_status": "HUMAN_GATE_PENDING"
+    },
+    {
+      "act_id": "sv-151-2026-61e5f84906ab586d-act-2194",
+      "source_sha256": "61e5f84906ab586df3bea07d74967f3827c8ef5fc40cd7f3775bef80bdd21fa7",
+      "text_sha256": "3b3a74103c6c8cbe6b5df0e4bc3c85c1107356c21dae253246e3cccf997e6a91",
+      "article": 239,
+      "pdf_page": 30,
+      "column": 1,
+      "locator_kind": "article_heading",
+      "warning": "latin_contamination",
+      "occurrences": 2,
+      "disposition": "NATIVE_MIXED_SCRIPT_CODEPOINTS",
+      "facts": {
+        "native_article_segment_sha256": "015365218ed77a8450b75fea248c0e7d841a83dda5258ed9b3d485bd98522d0e",
+        "normalized_source_contains_working_article": true,
+        "mixed_token_count": 1
+      },
+      "review_status": "HUMAN_GATE_PENDING"
+    },
+    {
+      "act_id": "sv-151-2026-61e5f84906ab586d-act-2194",
+      "source_sha256": "61e5f84906ab586df3bea07d74967f3827c8ef5fc40cd7f3775bef80bdd21fa7",
+      "text_sha256": "3b3a74103c6c8cbe6b5df0e4bc3c85c1107356c21dae253246e3cccf997e6a91",
+      "article": 250,
+      "pdf_page": 31,
+      "column": 1,
+      "locator_kind": "article_heading",
+      "warning": "latin_contamination",
+      "occurrences": 2,
+      "disposition": "NATIVE_MIXED_SCRIPT_CODEPOINTS",
+      "facts": {
+        "native_article_segment_sha256": "b872e7d57514c52bfc550b0d3be40b184c6120ac1fb19baceeed2d206a36d7e3",
+        "normalized_source_contains_working_article": true,
+        "mixed_token_count": 1
+      },
+      "review_status": "HUMAN_GATE_PENDING"
+    },
+    {
+      "act_id": "sv-151-2026-61e5f84906ab586d-act-2194",
+      "source_sha256": "61e5f84906ab586df3bea07d74967f3827c8ef5fc40cd7f3775bef80bdd21fa7",
+      "text_sha256": "3b3a74103c6c8cbe6b5df0e4bc3c85c1107356c21dae253246e3cccf997e6a91",
+      "article": 274,
+      "pdf_page": 33,
+      "column": 1,
+      "locator_kind": "article_heading",
+      "warning": "latin_contamination",
+      "occurrences": 2,
+      "disposition": "NATIVE_MIXED_SCRIPT_CODEPOINTS",
+      "facts": {
+        "native_article_segment_sha256": "dd660d8d889a7b1e6f381f904451e2cbd9ecc9a160fa3b8f8931b70407e87ecd",
+        "normalized_source_contains_working_article": true,
+        "mixed_token_count": 1
+      },
+      "review_status": "HUMAN_GATE_PENDING"
+    },
+    {
+      "act_id": "sv-151-2026-61e5f84906ab586d-act-2194",
+      "source_sha256": "61e5f84906ab586df3bea07d74967f3827c8ef5fc40cd7f3775bef80bdd21fa7",
+      "text_sha256": "3b3a74103c6c8cbe6b5df0e4bc3c85c1107356c21dae253246e3cccf997e6a91",
+      "article": 287,
+      "pdf_page": 35,
+      "column": 1,
+      "locator_kind": "article_heading",
+      "warning": "latin_contamination",
+      "occurrences": 2,
+      "disposition": "NATIVE_MIXED_SCRIPT_CODEPOINTS",
+      "facts": {
+        "native_article_segment_sha256": "58f73bb023a4ff3d2a1efa97feedc194b93e8b8acb2ecf179c98860f40e7cf35",
+        "normalized_source_contains_working_article": true,
+        "mixed_token_count": 1
+      },
+      "review_status": "HUMAN_GATE_PENDING"
+    },
+    {
+      "act_id": "sv-151-2026-61e5f84906ab586d-act-2194",
+      "source_sha256": "61e5f84906ab586df3bea07d74967f3827c8ef5fc40cd7f3775bef80bdd21fa7",
+      "text_sha256": "3b3a74103c6c8cbe6b5df0e4bc3c85c1107356c21dae253246e3cccf997e6a91",
+      "article": 387,
+      "pdf_page": 46,
+      "column": 2,
+      "locator_kind": "article_heading",
+      "warning": "latin_contamination",
+      "occurrences": 2,
+      "disposition": "NATIVE_MIXED_SCRIPT_CODEPOINTS",
+      "facts": {
+        "native_article_segment_sha256": "b64c2ffb6d9356559ea78b2ef5b2194066eab2adc4229fdeaa8fd3190053e4fd",
+        "normalized_source_contains_working_article": true,
+        "mixed_token_count": 1
+      },
+      "review_status": "HUMAN_GATE_PENDING"
+    },
+    {
+      "act_id": "sv-151-2026-61e5f84906ab586d-act-2194",
+      "source_sha256": "61e5f84906ab586df3bea07d74967f3827c8ef5fc40cd7f3775bef80bdd21fa7",
+      "text_sha256": "3b3a74103c6c8cbe6b5df0e4bc3c85c1107356c21dae253246e3cccf997e6a91",
+      "article": 457,
+      "pdf_page": 53,
+      "column": 2,
+      "locator_kind": "article_heading",
+      "warning": "latin_contamination",
+      "occurrences": 2,
+      "disposition": "NATIVE_MIXED_SCRIPT_CODEPOINTS",
+      "facts": {
+        "native_article_segment_sha256": "4f2b2158e4739f54ac0d7bbc3c7b4a3c6ed869217a849662a95619c86661d475",
+        "normalized_source_contains_working_article": true,
+        "mixed_token_count": 1
+      },
+      "review_status": "HUMAN_GATE_PENDING"
+    },
+    {
+      "act_id": "sv-72-2016-803008db61114ae3-act-2060",
+      "source_sha256": "803008db61114ae3aad8513eff73d3142b9e6520df0309bc697b21257be7ed82",
+      "text_sha256": "6a720d96771d1c2b4b4cf3f5bb53dae339ce4c55826baa1317febf5b2f7f7ea0",
+      "article": 169,
+      "pdf_page": 37,
+      "column": 2,
+      "locator_kind": "article_heading",
+      "warning": "source_initial_paragraph_number_missing",
+      "occurrences": 1,
+      "disposition": "PRINTED_NUMBERING_ANOMALY",
+      "facts": {
+        "native_article_segment_sha256": "352b0811355f2fdb2de4639763c4ee9d8ffa4b3a368c042598c434e661d70f39",
+        "normalized_source_contains_working_article": true,
+        "explicit_second_marker": true,
+        "inferred_first_marker": false
+      },
+      "review_status": "HUMAN_GATE_PENDING"
+    },
+    {
+      "act_id": "sv-72-2016-803008db61114ae3-act-2060",
+      "source_sha256": "803008db61114ae3aad8513eff73d3142b9e6520df0309bc697b21257be7ed82",
+      "text_sha256": "6a720d96771d1c2b4b4cf3f5bb53dae339ce4c55826baa1317febf5b2f7f7ea0",
+      "article": 11,
+      "pdf_page": 4,
+      "column": 2,
+      "locator_kind": "article_heading",
+      "warning": "latin_contamination",
+      "occurrences": 2,
+      "disposition": "NATIVE_MIXED_SCRIPT_CODEPOINTS",
+      "facts": {
+        "native_article_segment_sha256": "1e7fe83d295d4836cb5a163f1798f81c729509503a132aee209d93c3bf32c70b",
+        "normalized_source_contains_working_article": true,
+        "mixed_token_count": 1
+      },
+      "review_status": "HUMAN_GATE_PENDING"
+    },
+    {
+      "act_id": "sv-72-2016-803008db61114ae3-act-2060",
+      "source_sha256": "803008db61114ae3aad8513eff73d3142b9e6520df0309bc697b21257be7ed82",
+      "text_sha256": "6a720d96771d1c2b4b4cf3f5bb53dae339ce4c55826baa1317febf5b2f7f7ea0",
+      "article": 99,
+      "pdf_page": 21,
+      "column": 2,
+      "locator_kind": "article_heading",
+      "warning": "latin_contamination",
+      "occurrences": 2,
+      "disposition": "NATIVE_MIXED_SCRIPT_CODEPOINTS",
+      "facts": {
+        "native_article_segment_sha256": "17eb4bd53a9d25fd76c65317ac92d7135e3410703b62361ffd396de329c4751a",
+        "normalized_source_contains_working_article": true,
+        "mixed_token_count": 1
+      },
+      "review_status": "HUMAN_GATE_PENDING"
+    },
+    {
+      "act_id": "sv-72-2016-803008db61114ae3-act-2060",
+      "source_sha256": "803008db61114ae3aad8513eff73d3142b9e6520df0309bc697b21257be7ed82",
+      "text_sha256": "6a720d96771d1c2b4b4cf3f5bb53dae339ce4c55826baa1317febf5b2f7f7ea0",
+      "article": 115,
+      "pdf_page": 25,
+      "column": 1,
+      "locator_kind": "article_heading",
+      "warning": "latin_contamination",
+      "occurrences": 2,
+      "disposition": "NATIVE_MIXED_SCRIPT_CODEPOINTS",
+      "facts": {
+        "native_article_segment_sha256": "63ee9eebec55d3bff322e6d2877dffdb13c8c67e0f6e31887f730aaf6eeb38e4",
+        "normalized_source_contains_working_article": true,
+        "mixed_token_count": 1
+      },
+      "review_status": "HUMAN_GATE_PENDING"
+    },
+    {
+      "act_id": "sv-72-2016-803008db61114ae3-act-2060",
+      "source_sha256": "803008db61114ae3aad8513eff73d3142b9e6520df0309bc697b21257be7ed82",
+      "text_sha256": "6a720d96771d1c2b4b4cf3f5bb53dae339ce4c55826baa1317febf5b2f7f7ea0",
+      "article": 129,
+      "pdf_page": 28,
+      "column": 1,
+      "locator_kind": "article_heading",
+      "warning": "latin_contamination",
+      "occurrences": 2,
+      "disposition": "NATIVE_MIXED_SCRIPT_CODEPOINTS",
+      "facts": {
+        "native_article_segment_sha256": "af855f1be5b51b8c65be64b4708cf31955e1339a6a7b0f73106e8edfbfc6bd7e",
+        "normalized_source_contains_working_article": true,
+        "mixed_token_count": 1
+      },
+      "review_status": "HUMAN_GATE_PENDING"
+    },
+    {
+      "act_id": "sv-72-2016-803008db61114ae3-act-2060",
+      "source_sha256": "803008db61114ae3aad8513eff73d3142b9e6520df0309bc697b21257be7ed82",
+      "text_sha256": "6a720d96771d1c2b4b4cf3f5bb53dae339ce4c55826baa1317febf5b2f7f7ea0",
+      "article": 146,
+      "pdf_page": 32,
+      "column": 1,
+      "locator_kind": "article_heading",
+      "warning": "latin_contamination",
+      "occurrences": 2,
+      "disposition": "NATIVE_MIXED_SCRIPT_CODEPOINTS",
+      "facts": {
+        "native_article_segment_sha256": "66144c91f3320a9a2b932877a5c87e71d17898cae79e12fd832f306143dc5c03",
+        "normalized_source_contains_working_article": true,
+        "mixed_token_count": 1
+      },
+      "review_status": "HUMAN_GATE_PENDING"
+    },
+    {
+      "act_id": "sv-72-2016-803008db61114ae3-act-2060",
+      "source_sha256": "803008db61114ae3aad8513eff73d3142b9e6520df0309bc697b21257be7ed82",
+      "text_sha256": "6a720d96771d1c2b4b4cf3f5bb53dae339ce4c55826baa1317febf5b2f7f7ea0",
+      "article": 157,
+      "pdf_page": 33,
+      "column": 2,
+      "locator_kind": "article_heading",
+      "warning": "latin_contamination",
+      "occurrences": 2,
+      "disposition": "NATIVE_MIXED_SCRIPT_CODEPOINTS",
+      "facts": {
+        "native_article_segment_sha256": "342e61f38d1597c7db44be723220b9a25cab84a8641f18696634bb0ba7ef0379",
+        "normalized_source_contains_working_article": true,
+        "mixed_token_count": 1
+      },
+      "review_status": "HUMAN_GATE_PENDING"
+    },
+    {
+      "act_id": "sv-72-2016-803008db61114ae3-act-2060",
+      "source_sha256": "803008db61114ae3aad8513eff73d3142b9e6520df0309bc697b21257be7ed82",
+      "text_sha256": "6a720d96771d1c2b4b4cf3f5bb53dae339ce4c55826baa1317febf5b2f7f7ea0",
+      "article": 170,
+      "pdf_page": 38,
+      "column": 1,
+      "locator_kind": "article_heading",
+      "warning": "latin_contamination",
+      "occurrences": 2,
+      "disposition": "NATIVE_MIXED_SCRIPT_CODEPOINTS",
+      "facts": {
+        "native_article_segment_sha256": "c0c43ddd3cb5f658332d95f0f96c1e4d70b73056ec7dabf174ced4bbe3c512fd",
+        "normalized_source_contains_working_article": true,
+        "mixed_token_count": 1
+      },
+      "review_status": "HUMAN_GATE_PENDING"
+    },
+    {
+      "act_id": "sv-72-2016-803008db61114ae3-act-2060",
+      "source_sha256": "803008db61114ae3aad8513eff73d3142b9e6520df0309bc697b21257be7ed82",
+      "text_sha256": "6a720d96771d1c2b4b4cf3f5bb53dae339ce4c55826baa1317febf5b2f7f7ea0",
+      "article": 11,
+      "pdf_page": 4,
+      "column": 2,
+      "locator_kind": "article_heading",
+      "warning": "latin_homoglyph_needs_review",
+      "occurrences": 1,
+      "disposition": "INTENTIONAL_LATIN_NAME_CONTEXT",
+      "facts": {
+        "native_article_segment_sha256": "1e7fe83d295d4836cb5a163f1798f81c729509503a132aee209d93c3bf32c70b",
+        "normalized_source_contains_working_article": true,
+        "recognized_foreign_name_context": true
+      },
+      "review_status": "HUMAN_GATE_PENDING"
+    },
+    {
+      "act_id": "sv-72-2016-803008db61114ae3-act-2060",
+      "source_sha256": "803008db61114ae3aad8513eff73d3142b9e6520df0309bc697b21257be7ed82",
+      "text_sha256": "6a720d96771d1c2b4b4cf3f5bb53dae339ce4c55826baa1317febf5b2f7f7ea0",
+      "article": 163,
+      "pdf_page": 35,
+      "column": 1,
+      "locator_kind": "article_heading",
+      "warning": "latin_homoglyph_needs_review",
+      "occurrences": 1,
+      "disposition": "NATIVE_STANDALONE_LATIN_GLYPH",
+      "facts": {
+        "native_article_segment_sha256": "27f948e33bcaf481fa77940f7c61d38c85ae10d78a2c1a1f31d33ff574f5c473",
+        "normalized_source_contains_working_article": true,
+        "native_standalone_latin": true
+      },
+      "review_status": "HUMAN_GATE_PENDING"
+    },
+    {
+      "act_id": "sv-72-2016-803008db61114ae3-act-2061",
+      "source_sha256": "803008db61114ae3aad8513eff73d3142b9e6520df0309bc697b21257be7ed82",
+      "text_sha256": "3854d561b6880ca56f451782abb44c4d8c4587b0bf2f3a31497d99b354c967e6",
+      "article": 11,
+      "pdf_page": 75,
+      "column": 2,
+      "locator_kind": "article_heading",
+      "warning": "quote_imbalance",
+      "occurrences": 1,
+      "disposition": "NATIVE_QUOTE_STYLE_AND_EXISTING_NORMALIZATION",
+      "facts": {
+        "native_article_segment_sha256": "01864436251df0a4a8b0fdadf7005b537ea43419fb4852ce4cbb7f652885225e",
+        "normalized_source_contains_working_article": true,
+        "native_segment_quotes": {
+          "U+201E": 16,
+          "U+201C": 17,
+          "U+201D": 1
+        },
+        "working_article_quotes": {
+          "U+201E": 16,
+          "U+201C": 18
+        }
+      },
+      "review_status": "HUMAN_GATE_PENDING"
+    },
+    {
+      "act_id": "sv-72-2016-803008db61114ae3-act-2061",
+      "source_sha256": "803008db61114ae3aad8513eff73d3142b9e6520df0309bc697b21257be7ed82",
+      "text_sha256": "3854d561b6880ca56f451782abb44c4d8c4587b0bf2f3a31497d99b354c967e6",
+      "article": 34,
+      "pdf_page": 79,
+      "column": 2,
+      "locator_kind": "article_heading",
+      "warning": "quote_imbalance",
+      "occurrences": 1,
+      "disposition": "NATIVE_QUOTE_STYLE_AND_EXISTING_NORMALIZATION",
+      "facts": {
+        "native_article_segment_sha256": "c9301279e4f0950ff4743dd376f2fe12d9ce9b6710ec9d43918c215a3cad05f5",
+        "normalized_source_contains_working_article": true,
+        "native_segment_quotes": {
+          "U+201D": 3,
+          "U+201C": 1,
+          "U+201E": 1
+        },
+        "working_article_quotes": {
+          "U+201C": 4,
+          "U+201E": 1
+        }
+      },
+      "review_status": "HUMAN_GATE_PENDING"
+    },
+    {
+      "act_id": "sv-72-2016-803008db61114ae3-act-2061",
+      "source_sha256": "803008db61114ae3aad8513eff73d3142b9e6520df0309bc697b21257be7ed82",
+      "text_sha256": "3854d561b6880ca56f451782abb44c4d8c4587b0bf2f3a31497d99b354c967e6",
+      "article": 28,
+      "pdf_page": 78,
+      "column": 1,
+      "locator_kind": "article_heading",
+      "warning": "latin_contamination",
+      "occurrences": 2,
+      "disposition": "NATIVE_MIXED_SCRIPT_CODEPOINTS",
+      "facts": {
+        "native_article_segment_sha256": "8190212996f0c921a715875d29173c105eb6d0c69032a50ee5ef820bda0d9336",
+        "normalized_source_contains_working_article": true,
+        "mixed_token_count": 1
+      },
+      "review_status": "HUMAN_GATE_PENDING"
+    },
+    {
+      "act_id": "sv-72-2016-803008db61114ae3-act-2061",
+      "source_sha256": "803008db61114ae3aad8513eff73d3142b9e6520df0309bc697b21257be7ed82",
+      "text_sha256": "3854d561b6880ca56f451782abb44c4d8c4587b0bf2f3a31497d99b354c967e6",
+      "article": 29,
+      "pdf_page": 78,
+      "column": 2,
+      "locator_kind": "article_heading",
+      "warning": "latin_contamination",
+      "occurrences": 2,
+      "disposition": "NATIVE_MIXED_SCRIPT_CODEPOINTS",
+      "facts": {
+        "native_article_segment_sha256": "f86274b1d8467d8fb2590872128f1125bbaa0d5412010860268aeb7ced00ac51",
+        "normalized_source_contains_working_article": true,
+        "mixed_token_count": 1
+      },
+      "review_status": "HUMAN_GATE_PENDING"
+    },
+    {
+      "act_id": "sv-72-2016-803008db61114ae3-act-2061",
+      "source_sha256": "803008db61114ae3aad8513eff73d3142b9e6520df0309bc697b21257be7ed82",
+      "text_sha256": "3854d561b6880ca56f451782abb44c4d8c4587b0bf2f3a31497d99b354c967e6",
+      "article": 68,
+      "pdf_page": 90,
+      "column": 1,
+      "locator_kind": "article_heading",
+      "warning": "latin_contamination",
+      "occurrences": 2,
+      "disposition": "NATIVE_MIXED_SCRIPT_CODEPOINTS",
+      "facts": {
+        "native_article_segment_sha256": "9fc58c3287be0cbf1541bde753fbb3fdc9f5a207751b8577fda5787423e841ac",
+        "normalized_source_contains_working_article": true,
+        "mixed_token_count": 1
+      },
+      "review_status": "HUMAN_GATE_PENDING"
+    },
+    {
+      "act_id": "sv-72-2016-803008db61114ae3-act-2061",
+      "source_sha256": "803008db61114ae3aad8513eff73d3142b9e6520df0309bc697b21257be7ed82",
+      "text_sha256": "3854d561b6880ca56f451782abb44c4d8c4587b0bf2f3a31497d99b354c967e6",
+      "article": 73,
+      "pdf_page": 91,
+      "column": 2,
+      "locator_kind": "article_heading",
+      "warning": "latin_contamination",
+      "occurrences": 1,
+      "disposition": "NATIVE_MIXED_SCRIPT_CODEPOINTS",
+      "facts": {
+        "native_article_segment_sha256": "9f0175589cee80947e7490a77ef41bf7cba62eddcd37abb3e3e7a29d1d9fb9f7",
+        "normalized_source_contains_working_article": true,
+        "mixed_token_count": 1
+      },
+      "review_status": "HUMAN_GATE_PENDING"
+    },
+    {
+      "act_id": "sv-72-2016-803008db61114ae3-act-2061",
+      "source_sha256": "803008db61114ae3aad8513eff73d3142b9e6520df0309bc697b21257be7ed82",
+      "text_sha256": "3854d561b6880ca56f451782abb44c4d8c4587b0bf2f3a31497d99b354c967e6",
+      "article": 74,
+      "pdf_page": 91,
+      "column": 2,
+      "locator_kind": "article_heading",
+      "warning": "latin_contamination",
+      "occurrences": 2,
+      "disposition": "NATIVE_MIXED_SCRIPT_CODEPOINTS",
+      "facts": {
+        "native_article_segment_sha256": "0db82b304c563e9789e90f51a2bb8408052219e978ca4ed831fc457a84059476",
+        "normalized_source_contains_working_article": true,
+        "mixed_token_count": 1
+      },
+      "review_status": "HUMAN_GATE_PENDING"
+    },
+    {
+      "act_id": "sv-72-2016-803008db61114ae3-act-2061",
+      "source_sha256": "803008db61114ae3aad8513eff73d3142b9e6520df0309bc697b21257be7ed82",
+      "text_sha256": "3854d561b6880ca56f451782abb44c4d8c4587b0bf2f3a31497d99b354c967e6",
+      "article": 86,
+      "pdf_page": 94,
+      "column": 2,
+      "locator_kind": "article_heading",
+      "warning": "latin_contamination",
+      "occurrences": 2,
+      "disposition": "NATIVE_MIXED_SCRIPT_CODEPOINTS",
+      "facts": {
+        "native_article_segment_sha256": "5fba654d8fa1776bc8eb67f3a579266963ff54ddf7df3548d8efc15bb918d83f",
+        "normalized_source_contains_working_article": true,
+        "mixed_token_count": 1
+      },
+      "review_status": "HUMAN_GATE_PENDING"
+    },
+    {
+      "act_id": "sv-72-2016-803008db61114ae3-act-2061",
+      "source_sha256": "803008db61114ae3aad8513eff73d3142b9e6520df0309bc697b21257be7ed82",
+      "text_sha256": "3854d561b6880ca56f451782abb44c4d8c4587b0bf2f3a31497d99b354c967e6",
+      "article": 110,
+      "pdf_page": 98,
+      "column": 2,
+      "locator_kind": "article_heading",
+      "warning": "latin_contamination",
+      "occurrences": 2,
+      "disposition": "NATIVE_MIXED_SCRIPT_CODEPOINTS",
+      "facts": {
+        "native_article_segment_sha256": "1d5f5964ad9f99c1ebe3bb53830c43bbff3255a85709424b982df3f2823cec86",
+        "normalized_source_contains_working_article": true,
+        "mixed_token_count": 1
+      },
+      "review_status": "HUMAN_GATE_PENDING"
+    },
+    {
+      "act_id": "sv-72-2016-803008db61114ae3-act-2061",
+      "source_sha256": "803008db61114ae3aad8513eff73d3142b9e6520df0309bc697b21257be7ed82",
+      "text_sha256": "3854d561b6880ca56f451782abb44c4d8c4587b0bf2f3a31497d99b354c967e6",
+      "article": 242,
+      "pdf_page": 117,
+      "column": 1,
+      "locator_kind": "article_heading",
+      "warning": "latin_contamination",
+      "occurrences": 2,
+      "disposition": "NATIVE_MIXED_SCRIPT_CODEPOINTS",
+      "facts": {
+        "native_article_segment_sha256": "7a5053b97b887d6d86ad843c434b311d535b06cc798d759ef81f1dd8bc8f6f1e",
+        "normalized_source_contains_working_article": true,
+        "mixed_token_count": 1
+      },
+      "review_status": "HUMAN_GATE_PENDING"
+    },
+    {
+      "act_id": "sv-72-2016-803008db61114ae3-act-2061",
+      "source_sha256": "803008db61114ae3aad8513eff73d3142b9e6520df0309bc697b21257be7ed82",
+      "text_sha256": "3854d561b6880ca56f451782abb44c4d8c4587b0bf2f3a31497d99b354c967e6",
+      "article": 245,
+      "pdf_page": 117,
+      "column": 1,
+      "locator_kind": "article_heading",
+      "warning": "latin_contamination",
+      "occurrences": 2,
+      "disposition": "NATIVE_MIXED_SCRIPT_CODEPOINTS",
+      "facts": {
+        "native_article_segment_sha256": "e7bbfe927c7c1dc7a76ddc4fd2cdf3754dc8cddd060737831722bfcf6a82e51e",
+        "normalized_source_contains_working_article": true,
+        "mixed_token_count": 1
+      },
+      "review_status": "HUMAN_GATE_PENDING"
+    },
+    {
+      "act_id": "sv-72-2016-803008db61114ae3-act-2061",
+      "source_sha256": "803008db61114ae3aad8513eff73d3142b9e6520df0309bc697b21257be7ed82",
+      "text_sha256": "3854d561b6880ca56f451782abb44c4d8c4587b0bf2f3a31497d99b354c967e6",
+      "article": 261,
+      "pdf_page": 121,
+      "column": 2,
+      "locator_kind": "article_heading",
+      "warning": "latin_contamination",
+      "occurrences": 2,
+      "disposition": "NATIVE_MIXED_SCRIPT_CODEPOINTS",
+      "facts": {
+        "native_article_segment_sha256": "b98aed29129f42ee63244dab01d2d6f215db59b2eaf5182578ac5f4fb1b89793",
+        "normalized_source_contains_working_article": true,
+        "mixed_token_count": 1
+      },
+      "review_status": "HUMAN_GATE_PENDING"
+    },
+    {
+      "act_id": "sv-72-2016-803008db61114ae3-act-2061",
+      "source_sha256": "803008db61114ae3aad8513eff73d3142b9e6520df0309bc697b21257be7ed82",
+      "text_sha256": "3854d561b6880ca56f451782abb44c4d8c4587b0bf2f3a31497d99b354c967e6",
+      "article": 34,
+      "pdf_page": 79,
+      "column": 2,
+      "locator_kind": "article_heading",
+      "warning": "latin_homoglyph_needs_review",
+      "occurrences": 1,
+      "disposition": "INTENTIONAL_LATIN_NAME_CONTEXT",
+      "facts": {
+        "native_article_segment_sha256": "c9301279e4f0950ff4743dd376f2fe12d9ce9b6710ec9d43918c215a3cad05f5",
+        "normalized_source_contains_working_article": true,
+        "recognized_foreign_name_context": true
+      },
+      "review_status": "HUMAN_GATE_PENDING"
+    },
+    {
+      "act_id": "sv-72-2016-803008db61114ae3-act-2061",
+      "source_sha256": "803008db61114ae3aad8513eff73d3142b9e6520df0309bc697b21257be7ed82",
+      "text_sha256": "3854d561b6880ca56f451782abb44c4d8c4587b0bf2f3a31497d99b354c967e6",
+      "article": 73,
+      "pdf_page": 91,
+      "column": 2,
+      "locator_kind": "article_heading",
+      "warning": "latin_homoglyph_needs_review",
+      "occurrences": 1,
+      "disposition": "NATIVE_LATIN_LIST_MARKER",
+      "facts": {
+        "native_article_segment_sha256": "9f0175589cee80947e7490a77ef41bf7cba62eddcd37abb3e3e7a29d1d9fb9f7",
+        "normalized_source_contains_working_article": true,
+        "native_latin_marker": true
+      },
+      "review_status": "HUMAN_GATE_PENDING"
+    }
+  ]
+}

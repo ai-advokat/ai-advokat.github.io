@@ -1,0 +1,62 @@
+/** Offline private browser acceptance, requires operator-provided files and a local loopback static server. */
+import {createRequire} from 'node:module';
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+const {chromium}=createRequire(import.meta.url)('playwright');
+const dir=path.resolve(process.env.R91_ACT_DIR||'private-acts'),base=path.resolve(process.env.R91_PDF_DIR||'private-pdfs');
+const origin=process.env.R91_LOCAL_ORIGIN||'http://127.0.0.1:18791';
+assert.match(origin,/^http:\/\/127\.0\.0\.1:\d+$/);
+const browser=await chromium.launch({headless:true,executablePath:process.env.BROWSER_EXECUTABLE||'/usr/bin/chromium',args:['--no-sandbox','--disable-dev-shm-usage']});
+try {
+ const context=await browser.newContext({acceptDownloads:true,viewport:{width:1200,height:900}}),page=await context.newPage();
+ let outbound=[],post=[],pageErrors=[];
+ await page.route('**/*',r=>r.request().url().startsWith(origin+'/')&&r.request().method()==='GET'?r.continue():r.abort());
+ page.on('request',r=>{if(!r.url().startsWith(origin+'/'))outbound.push(r.url());if(r.method()!=='GET')post.push(r.method()+' '+r.url())});
+ page.on('pageerror',err=>pageErrors.push(err.message));
+ await page.goto(origin+'/consolidator/',{waitUntil:'domcontentloaded'});
+ await page.waitForFunction(()=>!document.querySelector('#r91Verify').disabled);
+ await page.fill('#r91Article','169');
+ assert.equal(await page.locator('#r91Locator button').count(),3);
+ const choices=await page.locator('#r91Locator button').allTextContents();
+ assert(choices[0].includes('2194')&&choices[0].includes('22/1'));
+ assert(choices[1].includes('2060')&&choices[1].includes('37/2'));
+ assert(choices[2].includes('2061')&&choices[2].includes('106/2'));
+ await page.locator('#r91Locator button').nth(2).click();
+ assert((await page.locator('#r91Locator').textContent()).includes('акт 2061'));
+ assert(await page.locator('#r91Trace').isDisabled());
+ const files=fs.readdirSync(dir).filter(x=>x.endsWith('.private.json')),proof=[];
+ assert.equal(files.length,3);
+ for(const f of files){
+  const b=JSON.parse(fs.readFileSync(path.join(dir,f),'utf8'));
+  const pdf=b.source_id.includes('151-2026')?process.env.R91_PDF_151:process.env.R91_PDF_72;
+  assert(pdf);
+  await page.goto(origin+'/consolidator/',{waitUntil:'domcontentloaded'});
+  await page.waitForFunction(()=>document.querySelector('#r91Verify')&&!document.querySelector('#r91Verify').disabled);
+  await page.selectOption('#r91Act',b.act_id);
+  await page.locator('#r91Pdf').setInputFiles(path.resolve(base,pdf));await page.locator('#r91Json').setInputFiles(path.join(dir,f));
+  await page.click('#r91Verify');await page.waitForFunction(()=>!document.querySelector('#r91Use').disabled,null,{timeout:10000});
+  await page.fill('#r91Article',String(b.article_count));let loc=await page.locator('#r91Locator').textContent();assert(loc.includes(String(b.article_count))&&loc.includes('PDF стр.'));
+  const [download]=await Promise.all([page.waitForEvent('download'),page.click('#r91Trace')]);const trace=JSON.parse(fs.readFileSync(await download.path(),'utf8'));
+  assert.equal(trace.article,b.article_count);assert.equal(trace.source_sha256,b.source_sha256);
+  await page.click('#r91Use');assert.equal(await page.locator('#baseText').inputValue(),b.text);
+  await page.click('#run');await page.waitForFunction(n=>document.querySelector('#articles').textContent===String(n),b.article_count,{timeout:15000});
+  const result=await page.locator('#classification').textContent();assert(result.includes('HOLD')||result.includes('WORKING_COPY'));
+  const [reviewDownload]=await Promise.all([page.waitForEvent('download'),page.click('#exportReview')]);const review=JSON.parse(fs.readFileSync(await reviewDownload.path(),'utf8'));
+  assert.equal(review.sourceBridge.base.source_sha256,b.source_sha256);assert.equal(review.sourceBridge.base.article_count,b.article_count);assert.equal(review.sourceBridge.current_law_eligible,false);assert.equal(review.sourceBridge.publishable,false);assert.equal(review.publishable,false);
+  await page.waitForFunction(()=>document.querySelector('#r95WarningSummary').textContent.includes('совпаѓање со изворниот R95 доказ'));
+  const [warnDownload]=await Promise.all([page.waitForEvent('download'),page.click('#r95ExportWarnings')]);const warnings=JSON.parse(fs.readFileSync(await warnDownload.path(),'utf8'));
+  assert.equal(warnings.source_evidence_attached,true);assert.equal(warnings.warning_occurrences,review.validation.counts.warning);assert.equal(warnings.review_status,'PRIVATE_HOLD');assert.equal(warnings.publishable,false);
+  assert.ok(warnings.rows.every(w=>w.source.act_id===b.act_id&&w.source.source_sha256===b.source_sha256));
+  assert.equal(review.warningReview.unique_warnings,warnings.unique_warnings);
+  await page.selectOption('#r91Act','');assert((await page.locator('#r95WarningSummary').textContent()).includes('без потврден изворен доказ'));
+  proof.push({warningUnique:warnings.unique_warnings,warningEvidenceAttached:warnings.source_evidence_attached,act:b.act_id,articles:b.article_count,classification:result,validationErrors:review.validation.counts.error??0,validationWarnings:review.validation.counts.warning??0,tracePage:trace.pdf_page,traceColumn:trace.column,sourceEvidence:true});
+  await page.locator('#baseText').fill('изменет локален внес');assert.equal(await page.evaluate(()=>window.R91GazetteEvidence.getHandoff(null)),null);
+ }
+ await page.goto(origin+'/consolidator/',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>!document.querySelector('#r91Verify').disabled);
+ const f=files.find(x=>x.includes('2194')),b=JSON.parse(fs.readFileSync(path.join(dir,f),'utf8'));
+ await page.selectOption('#r91Act',b.act_id);await page.locator('#r91Pdf').setInputFiles(path.resolve(base,process.env.R91_PDF_72));await page.locator('#r91Json').setInputFiles(path.join(dir,f));await page.click('#r91Verify');
+ await page.waitForFunction(()=>document.querySelector('#r91State').textContent.includes('не се совпаѓа'));
+ assert(await page.locator('#r91Use').isDisabled());assert.equal(post.length,0);assert.equal(pageErrors.length,0);
+ console.log(JSON.stringify({proof,qualifiedArticle169Choices:choices.length,unverifiedSelectionRejected:true,wrongPdfRejected:true,staleEditRejected:true,postRequests:post.length,blockedExternalRequests:outbound.length,pageErrors},null,2));
+}finally {await browser.close()}

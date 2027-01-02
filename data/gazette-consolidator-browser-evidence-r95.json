@@ -1,0 +1,117 @@
+{
+  "proof": [
+    {
+      "warningUnique": 14,
+      "warningEvidenceAttached": true,
+      "act": "sv-151-2026-61e5f84906ab586d-act-2194",
+      "articles": 519,
+      "classification": "WORKING_COPY · HUMAN GATE",
+      "validationErrors": 0,
+      "validationWarnings": 26,
+      "tracePage": 59,
+      "traceColumn": 2,
+      "sourceEvidence": true
+    },
+    {
+      "warningUnique": 10,
+      "warningEvidenceAttached": true,
+      "act": "sv-72-2016-803008db61114ae3-act-2060",
+      "articles": 184,
+      "classification": "WORKING_COPY · HUMAN GATE",
+      "validationErrors": 0,
+      "validationWarnings": 17,
+      "tracePage": 39,
+      "traceColumn": 1,
+      "sourceEvidence": true
+    },
+    {
+      "warningUnique": 14,
+      "warningEvidenceAttached": true,
+      "act": "sv-72-2016-803008db61114ae3-act-2061",
+      "articles": 269,
+      "classification": "WORKING_COPY · HUMAN GATE",
+      "validationErrors": 0,
+      "validationWarnings": 23,
+      "tracePage": 122,
+      "traceColumn": 1,
+      "sourceEvidence": true
+    }
+  ],
+  "qualifiedArticle169Choices": 3,
+  "unverifiedSelectionRejected": true,
+  "wrongPdfRejected": true,
+  "staleEditRejected": true,
+  "postRequests": 0,
+  "blockedExternalRequests": 0,
+  "pageErrors": [],
+  "review_status": "PRIVATE_HOLD",
+  "legal_authority_approved": false,
+  "source_documents_republished": false,
+  "external_zoki_consolidator_verified": false,
+  "source_reextraction_exact": true,
+  "source_warning_proof_sha256": "8028c4bba45488590f648e6ac48b17c852d7d0417010abb4356e344f6acfec72",
+  "fidelity": [
+    {
+      "act_id": "sv-151-2026-61e5f84906ab586d-act-2194",
+      "source_sha256": "61e5f84906ab586df3bea07d74967f3827c8ef5fc40cd7f3775bef80bdd21fa7",
+      "article_count": 519,
+      "ordered_article_and_heading_nonwhitespace_sha256": "f013e5ea053e736876c065cee3e78a9d88a01e63619cf12d3f5e43532d382f50",
+      "baseline_sha256": "f013e5ea053e736876c065cee3e78a9d88a01e63619cf12d3f5e43532d382f50",
+      "affected_articles_exact_character_conservation": [
+        255,
+        348,
+        408,
+        491,
+        37
+      ],
+      "warnings_by_code": {
+        "quote_imbalance": 2,
+        "latin_contamination": 24
+      }
+    },
+    {
+      "act_id": "sv-72-2016-803008db61114ae3-act-2060",
+      "source_sha256": "803008db61114ae3aad8513eff73d3142b9e6520df0309bc697b21257be7ed82",
+      "article_count": 184,
+      "ordered_article_and_heading_nonwhitespace_sha256": "e479c4df652673cdba94ecf2f7e2bf16a22e00900ae34c5efe2add6e81ddf67a",
+      "baseline_sha256": "e479c4df652673cdba94ecf2f7e2bf16a22e00900ae34c5efe2add6e81ddf67a",
+      "affected_articles_exact_character_conservation": [
+        169,
+        175,
+        112,
+        113,
+        114
+      ],
+      "warnings_by_code": {
+        "source_initial_paragraph_number_missing": 1,
+        "latin_contamination": 14,
+        "latin_homoglyph_needs_review": 2
+      }
+    },
+    {
+      "act_id": "sv-72-2016-803008db61114ae3-act-2061",
+      "source_sha256": "803008db61114ae3aad8513eff73d3142b9e6520df0309bc697b21257be7ed82",
+      "article_count": 269,
+      "ordered_article_and_heading_nonwhitespace_sha256": "6fc6dd902d1204af452ecac9bc451efe38825467bb70b8825dff0e288bb30d59",
+      "baseline_sha256": "6fc6dd902d1204af452ecac9bc451efe38825467bb70b8825dff0e288bb30d59",
+      "affected_articles_exact_character_conservation": [
+        126,
+        158,
+        244
+      ],
+      "warnings_by_code": {
+        "quote_imbalance": 2,
+        "latin_contamination": 19,
+        "latin_homoglyph_needs_review": 2
+      }
+    }
+  ],
+  "remaining_structural_errors": 0,
+  "warning_occurrences": 66,
+  "unique_warning_findings": 38,
+  "known_limitations": [
+    "No legal authority approval; grouped warnings remain for human review",
+    "Original PDF native Unicode mixed scripts and typography preserved in pinned source; existing working-copy normalization separately disclosed",
+    "No current-law chain, external Zoki build, live free AI, or physical microphone acceptance"
+  ]
+}

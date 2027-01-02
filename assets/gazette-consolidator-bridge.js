@@ -52,6 +52,19 @@ async function verifyBundle(m,b,pdf){
  return Object.freeze({manifest_sha256:PIN,act_id:a.act_id,source_id:s.source_id,source_sha256:s.source_sha256,text_sha256:a.text_sha256,article_count:a.article_count,title:a.title,issue:s.issue,issue_date:s.issue_date,source_pdf_byte_match:true,working_extraction_hash_match:true,article_locators:a.article_locators.map(x=>({...x})),current_law_eligible:false,legal_applicability_verified:false,publishable:false,human_gate_required:true});
 }
 function trace(e,article){const l=e?.article_locators?.find(x=>x.article===Number(article));return l?{issue:e.issue,issue_date:e.issue_date,source_sha256:e.source_sha256,act_id:e.act_id,article:l.article,pdf_page:l.pdf_page,column:l.column,locator_kind:'article_heading',source_url:null}:null;}
+// A bare article number is NOT a unique legal identifier. A catalogue lookup
+// exposes qualified alternatives; only the verified selected act may export a
+// locally verified trace. Issue number alone is also ambiguous.
+function qualifiedArticleCandidates(manifest, article, actId=null){
+ const {acts,sources}=validateManifest(manifest);
+ const n=Number(article);
+ if(!Number.isSafeInteger(n)||n<1||String(article).trim()==='')return [];
+ if(actId!==null&&!acts.has(actId))return [];
+ return [...acts.values()].filter(a=>actId===null||a.act_id===actId).flatMap(a=>{
+  const l=a.article_locators.find(x=>x.article===n),s=sources.get(a.source_id);
+  return l?[{...trace({...a,issue:s.issue,issue_date:s.issue_date,source_sha256:s.source_sha256},n),title:a.title,publication_act_number:a.publication_act_number,local_pdf_verified:false,current_law_eligible:false,human_gate_required:true}]:[];
+ });
+}
 function createHandoff(e,baseText,expectedText,amendmentText,engineResult){
  if(!e||e.manifest_sha256!==PIN||e.source_pdf_byte_match!==true||e.working_extraction_hash_match!==true||!strictFalse(e.current_law_eligible)||!strictFalse(e.publishable)||baseText!==expectedText)return null;
  const errors=Number(engineResult?.validation?.counts?.error??0);
@@ -79,7 +92,7 @@ function reviewChangeProposal(m,proposal){
  if(!strictFalse(proposal?.current_law_eligible)||!strictFalse(proposal?.publishable))reasons.push('UNAUTHORIZED_PROMOTION');
  return {status:'HOLD',accepted_for_application:false,reasons:[...new Set(reasons)],operations_applied:0,current_law_eligible:false,publishable:false,human_gate_required:true};
 }
-const api={PIN,sha,parsePinnedManifest,validateManifest,verifyBundle,trace,createHandoff,reviewChangeProposal};
+const api={PIN,sha,parsePinnedManifest,validateManifest,verifyBundle,trace,qualifiedArticleCandidates,createHandoff,reviewChangeProposal};
 if(typeof module==='object'&&module.exports){module.exports=api;return}
 root.GazetteConsolidatorBridge=Object.freeze(api);
 })(typeof window!=='undefined'?window:globalThis);
