@@ -22,6 +22,11 @@ class Tests(unittest.TestCase):
   c=combine(rows,obs+[p]);self.assertEqual(c[0]['status'],'preview_identity_pending_pdf')
   bad={**p,'cover_issue_number':'2','cover_issue_date':'2008-02-06'}
   self.assertEqual(combine(rows,obs+[bad])[0]['status'],'conflicting_discovery_hints')
+ def test_explicit_partial_review_keeps_unmatched_link_without_claiming_identity(self):
+  bad=raw().replace('Февруари'.encode(),'Март'.encode())
+  obs,proof=parse(bad,2008,rows,True);self.assertEqual(proof['matched_listing_identities'],1);self.assertEqual(len(proof['held_listing_items']),1);self.assertFalse(proof['all_catalogue_identities_have_listing_link'])
+  result=combine(rows,obs);self.assertEqual(result[1]['status'],'url_only_unverified');self.assertEqual(result[1]['catalogue_candidates'],[])
+  self.assertNotIn(2008,report(rows,result)['annual_link_coverage_years'])
  def test_manifest_missing_month_not_promoted(self):
   obs,_=parse(raw(),2008,rows);self.assertIsNone(candidate({**obs[0],'observed_month':2},rows))
 if __name__=='__main__':unittest.main()
