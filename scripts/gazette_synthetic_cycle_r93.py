@@ -120,12 +120,17 @@ def repair_if_exact(c,objects,source,path_hash):
 def M2_intake(c,work,args):
  objects=work/'objects';before=count(c,'SELECT COUNT(*) FROM documents')
  statuses=[];repairs=0
+ attestation_file=getattr(args,'restricted_visual_attestations',None)
+ attestations=read_json(attestation_file) if attestation_file else []
+ if not isinstance(attestations,list) or len(attestations)>MAX_LOCAL:raise IntegrityHold('Restricted visual attestation scope invalid')
+ if any(not isinstance(a,dict) for a in attestations) or len({a.get('sha256') for a in attestations})!=len(attestations):raise IntegrityHold('Restricted visual attestations duplicate or malformed')
  for p in args.pdf:
   if not p.is_file():statuses.append('missing_operator_pdf');continue
   if p.stat().st_size>150*1024*1024:statuses.append('size_limit');continue
   ph=digest_file(p)
   if repair_if_exact(c,objects,p,ph):repairs+=1
-  result=import_pdf(c,p,objects);statuses.append(result)
+  a=next((x for x in attestations if x.get('sha256')==ph),None)
+  result=import_pdf(c,p,objects,visual_attestation=a);statuses.append(result)
  network={'status':'OFFLINE_NO_DOWNLOAD','downloads':0,'requests':0}
  if args.download:
   policy=read_json(args.download_policy) if args.download_policy else None
@@ -230,7 +235,7 @@ def run(args):
  finally:ctrl.close();lease.close()
 
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--index',type=Path,required=True);p.add_argument('--work-dir',type=Path,required=True);p.add_argument('--archive-text',type=Path);p.add_argument('--archive-html',type=Path);p.add_argument('--archive-year',type=int);p.add_argument('--discovery',type=Path);p.add_argument('--supplemental-previews',type=Path);p.add_argument('--pdf',type=Path,action='append',default=[]);p.add_argument('--bridge',type=Path);p.add_argument('--bridge-review',type=Path);p.add_argument('--download',action='store_true');p.add_argument('--download-policy',type=Path);p.add_argument('--download-limit',type=int,default=2);p.add_argument('--max-audit',type=int,default=64);a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--index',type=Path,required=True);p.add_argument('--work-dir',type=Path,required=True);p.add_argument('--archive-text',type=Path);p.add_argument('--archive-html',type=Path);p.add_argument('--archive-year',type=int);p.add_argument('--discovery',type=Path);p.add_argument('--supplemental-previews',type=Path);p.add_argument('--pdf',type=Path,action='append',default=[]);p.add_argument('--restricted-visual-attestations',type=Path);p.add_argument('--bridge',type=Path);p.add_argument('--bridge-review',type=Path);p.add_argument('--download',action='store_true');p.add_argument('--download-policy',type=Path);p.add_argument('--download-limit',type=int,default=2);p.add_argument('--max-audit',type=int,default=64);a=p.parse_args()
  try:
   r=run(a)
   print(j({'version':r['version'],'run_id':r['run_id'],'audit_chain':r['audit_chain'],'motors':r['motor_results'],'decision':r['synthetic_decision']}))

@@ -58,3 +58,4 @@ jobs:
           python scripts/test-legal-products-r101.py
           node --check scripts/r101-legal-product-browser-review.mjs
           node --check src/legal-product-dossiers-r101.js
+          python scripts/test-restricted-visual-intake-r103.py

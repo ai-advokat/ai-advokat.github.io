@@ -162,7 +162,7 @@ def cover_scope(path,c):
     if row['issue_month'] is not None and row['issue_month']!=int(date[5:7]):continue
     pairs.append((dict(row),date))
  return pairs
-def import_pdf(c,path,objects,expected_issue=None,origin='OPERATOR_SUPPLIED'):
+def import_pdf(c,path,objects,expected_issue=None,origin='OPERATOR_SUPPLIED',visual_attestation=None):
  if path.stat().st_size>150*1024*1024:return 'size_limit'
  b=path.read_bytes();digest=sha(b)
  old=c.execute('SELECT * FROM documents WHERE sha=?',(digest,)).fetchone()
@@ -174,6 +174,40 @@ def import_pdf(c,path,objects,expected_issue=None,origin='OPERATOR_SUPPLIED'):
    return 'stored_object_mismatch'
   return 'duplicate_hash'
  if not b.startswith(b'%PDF-'):return 'not_pdf'
+ # Read document metadata only to detect copying restrictions BEFORE any
+ # text extraction. A protected source may be retained as exact bytes
+ # after independently observed visual cover identity; no OCR/text extraction.
+ try:
+  import fitz
+  with fitz.open(path) as doc:
+   if doc.needs_pass or not 1<=len(doc)<=1500:return 'unreadable_pdf'
+   restricted=bool(doc.is_encrypted or (doc.permissions & fitz.PDF_PERM_COPY)==0)
+   pages=len(doc)
+ except Exception:return 'unreadable_pdf'
+ if restricted:
+  a=visual_attestation
+  if not isinstance(a,dict) or origin!='OPERATOR_SUPPLIED':return 'COPY_RESTRICTED_VISUAL_ATTESTATION_REQUIRED'
+  if a.get('evidence_kind')!='VISUAL_COVER_INSPECTED_NO_TEXT_EXTRACTION' or a.get('sha256')!=digest or a.get('pages')!=pages or a.get('copy_restricted') is not True or a.get('authority_approved') is not False or a.get('redistribution_authorized') is not False:
+   return 'COPY_RESTRICTED_ATTESTATION_MISMATCH'
+  typ=a.get('publication_type');num=a.get('issue_number');date=a.get('issue_date')
+  if not isinstance(typ,str) or not isinstance(num,str) or not iso(date):return 'COPY_RESTRICTED_ATTESTATION_MISMATCH'
+  matches=c.execute('SELECT * FROM issues WHERE publication_type=? AND issue_number=? AND year=? AND issue_date=? AND month_conflict=0 AND date_conflict=0',(typ,num,int(date[:4]),date)).fetchall()
+  if len(matches)!=1:return 'COPY_RESTRICTED_IDENTITY_HOLD'
+  row=matches[0];k=row['id'];url=normal_url(a.get('source_url'),'pdf')
+  if not url or not c.execute("SELECT 1 FROM links WHERE issue_id=? AND url=? AND kind='pdf'",(k,url)).fetchone():return 'COPY_RESTRICTED_IDENTITY_HOLD'
+  if expected_issue and expected_issue!=k:return 'identity_conflict'
+  other=c.execute('SELECT COUNT(*) FROM documents WHERE issue_id=?',(k,)).fetchone()[0]
+  status='CONFLICTING_BINARY_HOLD' if other else 'PDF_COVER_MATCHED_PENDING_COMPLETENESS'
+  objects.mkdir(parents=True,exist_ok=True);target=objects/(digest+'.pdf')
+  if target.is_symlink() or target.exists() and sha(target.read_bytes())!=digest:return 'stored_object_mismatch'
+  if not target.exists():
+   with tempfile.NamedTemporaryFile(dir=objects,delete=False) as f:f.write(b);tmp=Path(f.name)
+   os.replace(tmp,target)
+  # NULL means NOT TESTED, never zero readable pages. No text extracted.
+  c.execute('INSERT INTO documents VALUES(?,?,?,?,?,?,?,0)',(digest,k,target.name,pages,None,status,1))
+  if other:c.execute("UPDATE documents SET status='CONFLICTING_BINARY_HOLD' WHERE issue_id=?",(k,))
+  event(c,'pdf_candidate_received',digest,{'issue_id':k,'status':status,'origin':origin,'evidence':'VISUAL_COVER_INSPECTED_NO_TEXT_EXTRACTION','native_pages_tested':False,'copy_restricted':True})
+  c.commit();return status
  try:pairs=cover_scope(path,c)
  except Exception:return 'unreadable_pdf'
  if expected_issue and (len(pairs)!=1 or pairs[0][0]['id']!=expected_issue):
