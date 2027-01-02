@@ -1,0 +1,5013 @@
+{
+  "schema": "aiadvokat-gazette-consolidator-bridge-r91/v1",
+  "review_status": "PRIVATE_HOLD",
+  "catalogue": {
+    "source_sha256": "4d111eb03ed0b8e877d151e030bf38096831cedc7a26f4a09121d9e6dfac5a18",
+    "source_url": "https://data.gov.mk/dataset/05342c32-f4a6-49c3-b8fa-5a555a6df6ff/resource/9a039791-1abb-411f-bc04-bf136776a83a/download/izdanija-sluzben-vesnik-do-2017.xlsx",
+    "historical_total": 8638,
+    "original_received_historical": 2,
+    "missing_original_historical": 8636,
+    "discovery_candidate_urls": 21,
+    "discovery_unique_preview_matches": 6,
+    "discovery_is_not_intake": true
+  },
+  "sources": [
+    {
+      "source_id": "sv-151-2026-61e5f84906ab586d",
+      "issue": "151/2026",
+      "issue_number": "151",
+      "issue_date": "2026-07-08",
+      "publication_type": "СЛУЖБЕН ВЕСНИК НА РСМ",
+      "scope": "supplemental_registry_pending_review",
+      "source_sha256": "61e5f84906ab586df3bea07d74967f3827c8ef5fc40cd7f3775bef80bdd21fa7",
+      "size_bytes": 9741136,
+      "page_count": 192,
+      "native_readable_pages": 192,
+      "original_received": true,
+      "copy_restricted": false,
+      "signature_state": "two_signature_math_valid_certificate_trust_not_established_entire_file_coverage_not_established",
+      "source_url": null,
+      "current_law_authority": false,
+      "redistribution_authorized": false
+    },
+    {
+      "source_id": "sv-72-2016-803008db61114ae3",
+      "issue": "72/2016",
+      "issue_number": "72",
+      "issue_date": "2016-04-12",
+      "publication_type": "СЛУЖБЕН ВЕСНИК НА РМ",
+      "scope": "historical_1944_2017",
+      "source_sha256": "803008db61114ae3aad8513eff73d3142b9e6520df0309bc697b21257be7ed82",
+      "size_bytes": 3511261,
+      "page_count": 192,
+      "native_readable_pages": 192,
+      "original_received": true,
+      "copy_restricted": false,
+      "signature_state": "no_pdf_signature_detected",
+      "source_url": null,
+      "current_law_authority": false,
+      "redistribution_authorized": false
+    },
+    {
+      "source_id": "sv-7-2011-7ff032e450c7df7a",
+      "issue": "7/2011",
+      "issue_number": "7",
+      "issue_date": "2011-01-20",
+      "publication_type": "СЛУЖБЕН ВЕСНИК НА РМ",
+      "scope": "historical_1944_2017",
+      "source_sha256": "7ff032e450c7df7a8145af73563addf653e3a44c0d2e6380b38e0335f5a09f37",
+      "size_bytes": 3454095,
+      "page_count": 132,
+      "native_readable_pages": 132,
+      "original_received": true,
+      "copy_restricted": true,
+      "signature_state": "signature_not_evaluated",
+      "source_url": null,
+      "current_law_authority": false,
+      "redistribution_authorized": false
+    }
+  ],
+  "acts": [
+    {
+      "act_id": "sv-151-2026-61e5f84906ab586d-act-2194",
+      "source_id": "sv-151-2026-61e5f84906ab586d",
+      "publication_act_number": 2194,
+      "title": "Закон за парничната постапка",
+      "role": "published_statute_working_base",
+      "scope": {
+        "first_page": 2,
+        "first_column": 2,
+        "last_page": 59,
+        "last_column": 2
+      },
+      "article_count": 519,
+      "article_locators": [
+        {
+          "article": 1,
+          "pdf_page": 2,
+          "column": 2
+        },
+        {
+          "article": 2,
+          "pdf_page": 2,
+          "column": 2
+        },
+        {
+          "article": 3,
+          "pdf_page": 2,
+          "column": 2
+        },
+        {
+          "article": 4,
+          "pdf_page": 2,
+          "column": 2
+        },
+        {
+          "article": 5,
+          "pdf_page": 3,
+          "column": 1
+        },
+        {
+          "article": 6,
+          "pdf_page": 3,
+          "column": 1
+        },
+        {
+          "article": 7,
+          "pdf_page": 3,
+          "column": 1
+        },
+        {
+          "article": 8,
+          "pdf_page": 3,
+          "column": 1
+        },
+        {
+          "article": 9,
+          "pdf_page": 3,
+          "column": 1
+        },
+        {
+          "article": 10,
+          "pdf_page": 3,
+          "column": 1
+        },
+        {
+          "article": 11,
+          "pdf_page": 3,
+          "column": 2
+        },
+        {
+          "article": 12,
+          "pdf_page": 3,
+          "column": 2
+        },
+        {
+          "article": 13,
+          "pdf_page": 3,
+          "column": 2
+        },
+        {
+          "article": 14,
+          "pdf_page": 3,
+          "column": 2
+        },
+        {
+          "article": 15,
+          "pdf_page": 3,
+          "column": 2
+        },
+        {
+          "article": 16,
+          "pdf_page": 4,
+          "column": 1
+        },
+        {
+          "article": 17,
+          "pdf_page": 4,
+          "column": 1
+        },
+        {
+          "article": 18,
+          "pdf_page": 4,
+          "column": 1
+        },
+        {
+          "article": 19,
+          "pdf_page": 4,
+          "column": 1
+        },
+        {
+          "article": 20,
+          "pdf_page": 4,
+          "column": 2
+        },
+        {
+          "article": 21,
+          "pdf_page": 4,
+          "column": 2
+        },
+        {
+          "article": 22,
+          "pdf_page": 4,
+          "column": 2
+        },
+        {
+          "article": 23,
+          "pdf_page": 4,
+          "column": 2
+        },
+        {
+          "article": 24,
+          "pdf_page": 4,
+          "column": 2
+        },
+        {
+          "article": 25,
+          "pdf_page": 4,
+          "column": 2
+        },
+        {
+          "article": 26,
+          "pdf_page": 5,
+          "column": 1
+        },
+        {
+          "article": 27,
+          "pdf_page": 5,
+          "column": 1
+        },
+        {
+          "article": 28,
+          "pdf_page": 5,
+          "column": 1
+        },
+        {
+          "article": 29,
+          "pdf_page": 5,
+          "column": 1
+        },
+        {
+          "article": 30,
+          "pdf_page": 5,
+          "column": 1
+        },
+        {
+          "article": 31,
+          "pdf_page": 5,
+          "column": 1
+        },
+        {
+          "article": 32,
+          "pdf_page": 5,
+          "column": 1
+        },
+        {
+          "article": 33,
+          "pdf_page": 5,
+          "column": 1
+        },
+        {
+          "article": 34,
+          "pdf_page": 5,
+          "column": 2
+        },
+        {
+          "article": 35,
+          "pdf_page": 5,
+          "column": 2
+        },
+        {
+          "article": 36,
+          "pdf_page": 5,
+          "column": 2
+        },
+        {
+          "article": 37,
+          "pdf_page": 5,
+          "column": 2
+        },
+        {
+          "article": 38,
+          "pdf_page": 5,
+          "column": 2
+        },
+        {
+          "article": 39,
+          "pdf_page": 6,
+          "column": 1
+        },
+        {
+          "article": 40,
+          "pdf_page": 6,
+          "column": 1
+        },
+        {
+          "article": 41,
+          "pdf_page": 6,
+          "column": 1
+        },
+        {
+          "article": 42,
+          "pdf_page": 6,
+          "column": 1
+        },
+        {
+          "article": 43,
+          "pdf_page": 6,
+          "column": 1
+        },
+        {
+          "article": 44,
+          "pdf_page": 6,
+          "column": 1
+        },
+        {
+          "article": 45,
+          "pdf_page": 6,
+          "column": 2
+        },
+        {
+          "article": 46,
+          "pdf_page": 6,
+          "column": 2
+        },
+        {
+          "article": 47,
+          "pdf_page": 6,
+          "column": 2
+        },
+        {
+          "article": 48,
+          "pdf_page": 6,
+          "column": 2
+        },
+        {
+          "article": 49,
+          "pdf_page": 6,
+          "column": 2
+        },
+        {
+          "article": 50,
+          "pdf_page": 7,
+          "column": 1
+        },
+        {
+          "article": 51,
+          "pdf_page": 7,
+          "column": 1
+        },
+        {
+          "article": 52,
+          "pdf_page": 7,
+          "column": 1
+        },
+        {
+          "article": 53,
+          "pdf_page": 7,
+          "column": 1
+        },
+        {
+          "article": 54,
+          "pdf_page": 7,
+          "column": 2
+        },
+        {
+          "article": 55,
+          "pdf_page": 7,
+          "column": 2
+        },
+        {
+          "article": 56,
+          "pdf_page": 7,
+          "column": 2
+        },
+        {
+          "article": 57,
+          "pdf_page": 7,
+          "column": 2
+        },
+        {
+          "article": 58,
+          "pdf_page": 7,
+          "column": 2
+        },
+        {
+          "article": 59,
+          "pdf_page": 8,
+          "column": 1
+        },
+        {
+          "article": 60,
+          "pdf_page": 8,
+          "column": 1
+        },
+        {
+          "article": 61,
+          "pdf_page": 8,
+          "column": 1
+        },
+        {
+          "article": 62,
+          "pdf_page": 8,
+          "column": 1
+        },
+        {
+          "article": 63,
+          "pdf_page": 8,
+          "column": 1
+        },
+        {
+          "article": 64,
+          "pdf_page": 8,
+          "column": 1
+        },
+        {
+          "article": 65,
+          "pdf_page": 8,
+          "column": 2
+        },
+        {
+          "article": 66,
+          "pdf_page": 8,
+          "column": 2
+        },
+        {
+          "article": 67,
+          "pdf_page": 9,
+          "column": 1
+        },
+        {
+          "article": 68,
+          "pdf_page": 9,
+          "column": 1
+        },
+        {
+          "article": 69,
+          "pdf_page": 9,
+          "column": 1
+        },
+        {
+          "article": 70,
+          "pdf_page": 9,
+          "column": 2
+        },
+        {
+          "article": 71,
+          "pdf_page": 9,
+          "column": 2
+        },
+        {
+          "article": 72,
+          "pdf_page": 9,
+          "column": 2
+        },
+        {
+          "article": 73,
+          "pdf_page": 9,
+          "column": 2
+        },
+        {
+          "article": 74,
+          "pdf_page": 9,
+          "column": 2
+        },
+        {
+          "article": 75,
+          "pdf_page": 10,
+          "column": 1
+        },
+        {
+          "article": 76,
+          "pdf_page": 10,
+          "column": 1
+        },
+        {
+          "article": 77,
+          "pdf_page": 10,
+          "column": 2
+        },
+        {
+          "article": 78,
+          "pdf_page": 10,
+          "column": 2
+        },
+        {
+          "article": 79,
+          "pdf_page": 10,
+          "column": 2
+        },
+        {
+          "article": 80,
+          "pdf_page": 10,
+          "column": 2
+        },
+        {
+          "article": 81,
+          "pdf_page": 10,
+          "column": 2
+        },
+        {
+          "article": 82,
+          "pdf_page": 11,
+          "column": 1
+        },
+        {
+          "article": 83,
+          "pdf_page": 11,
+          "column": 1
+        },
+        {
+          "article": 84,
+          "pdf_page": 11,
+          "column": 1
+        },
+        {
+          "article": 85,
+          "pdf_page": 11,
+          "column": 1
+        },
+        {
+          "article": 86,
+          "pdf_page": 11,
+          "column": 1
+        },
+        {
+          "article": 87,
+          "pdf_page": 11,
+          "column": 1
+        },
+        {
+          "article": 88,
+          "pdf_page": 11,
+          "column": 2
+        },
+        {
+          "article": 89,
+          "pdf_page": 11,
+          "column": 2
+        },
+        {
+          "article": 90,
+          "pdf_page": 11,
+          "column": 2
+        },
+        {
+          "article": 91,
+          "pdf_page": 11,
+          "column": 2
+        },
+        {
+          "article": 92,
+          "pdf_page": 12,
+          "column": 1
+        },
+        {
+          "article": 93,
+          "pdf_page": 12,
+          "column": 1
+        },
+        {
+          "article": 94,
+          "pdf_page": 12,
+          "column": 2
+        },
+        {
+          "article": 95,
+          "pdf_page": 12,
+          "column": 2
+        },
+        {
+          "article": 96,
+          "pdf_page": 12,
+          "column": 2
+        },
+        {
+          "article": 97,
+          "pdf_page": 13,
+          "column": 1
+        },
+        {
+          "article": 98,
+          "pdf_page": 13,
+          "column": 1
+        },
+        {
+          "article": 99,
+          "pdf_page": 13,
+          "column": 2
+        },
+        {
+          "article": 100,
+          "pdf_page": 13,
+          "column": 2
+        },
+        {
+          "article": 101,
+          "pdf_page": 13,
+          "column": 2
+        },
+        {
+          "article": 102,
+          "pdf_page": 14,
+          "column": 1
+        },
+        {
+          "article": 103,
+          "pdf_page": 14,
+          "column": 1
+        },
+        {
+          "article": 104,
+          "pdf_page": 14,
+          "column": 1
+        },
+        {
+          "article": 105,
+          "pdf_page": 14,
+          "column": 2
+        },
+        {
+          "article": 106,
+          "pdf_page": 14,
+          "column": 2
+        },
+        {
+          "article": 107,
+          "pdf_page": 14,
+          "column": 2
+        },
+        {
+          "article": 108,
+          "pdf_page": 14,
+          "column": 2
+        },
+        {
+          "article": 109,
+          "pdf_page": 14,
+          "column": 2
+        },
+        {
+          "article": 110,
+          "pdf_page": 15,
+          "column": 1
+        },
+        {
+          "article": 111,
+          "pdf_page": 15,
+          "column": 1
+        },
+        {
+          "article": 112,
+          "pdf_page": 15,
+          "column": 1
+        },
+        {
+          "article": 113,
+          "pdf_page": 15,
+          "column": 1
+        },
+        {
+          "article": 114,
+          "pdf_page": 15,
+          "column": 1
+        },
+        {
+          "article": 115,
+          "pdf_page": 15,
+          "column": 1
+        },
+        {
+          "article": 116,
+          "pdf_page": 15,
+          "column": 2
+        },
+        {
+          "article": 117,
+          "pdf_page": 15,
+          "column": 2
+        },
+        {
+          "article": 118,
+          "pdf_page": 15,
+          "column": 2
+        },
+        {
+          "article": 119,
+          "pdf_page": 16,
+          "column": 1
+        },
+        {
+          "article": 120,
+          "pdf_page": 16,
+          "column": 1
+        },
+        {
+          "article": 121,
+          "pdf_page": 16,
+          "column": 1
+        },
+        {
+          "article": 122,
+          "pdf_page": 16,
+          "column": 2
+        },
+        {
+          "article": 123,
+          "pdf_page": 16,
+          "column": 2
+        },
+        {
+          "article": 124,
+          "pdf_page": 16,
+          "column": 2
+        },
+        {
+          "article": 125,
+          "pdf_page": 16,
+          "column": 2
+        },
+        {
+          "article": 126,
+          "pdf_page": 16,
+          "column": 2
+        },
+        {
+          "article": 127,
+          "pdf_page": 17,
+          "column": 1
+        },
+        {
+          "article": 128,
+          "pdf_page": 17,
+          "column": 1
+        },
+        {
+          "article": 129,
+          "pdf_page": 17,
+          "column": 1
+        },
+        {
+          "article": 130,
+          "pdf_page": 17,
+          "column": 1
+        },
+        {
+          "article": 131,
+          "pdf_page": 17,
+          "column": 2
+        },
+        {
+          "article": 132,
+          "pdf_page": 17,
+          "column": 2
+        },
+        {
+          "article": 133,
+          "pdf_page": 17,
+          "column": 2
+        },
+        {
+          "article": 134,
+          "pdf_page": 18,
+          "column": 1
+        },
+        {
+          "article": 135,
+          "pdf_page": 18,
+          "column": 1
+        },
+        {
+          "article": 136,
+          "pdf_page": 18,
+          "column": 1
+        },
+        {
+          "article": 137,
+          "pdf_page": 18,
+          "column": 2
+        },
+        {
+          "article": 138,
+          "pdf_page": 18,
+          "column": 2
+        },
+        {
+          "article": 139,
+          "pdf_page": 18,
+          "column": 2
+        },
+        {
+          "article": 140,
+          "pdf_page": 18,
+          "column": 2
+        },
+        {
+          "article": 141,
+          "pdf_page": 19,
+          "column": 1
+        },
+        {
+          "article": 142,
+          "pdf_page": 19,
+          "column": 1
+        },
+        {
+          "article": 143,
+          "pdf_page": 19,
+          "column": 1
+        },
+        {
+          "article": 144,
+          "pdf_page": 19,
+          "column": 2
+        },
+        {
+          "article": 145,
+          "pdf_page": 19,
+          "column": 2
+        },
+        {
+          "article": 146,
+          "pdf_page": 19,
+          "column": 2
+        },
+        {
+          "article": 147,
+          "pdf_page": 20,
+          "column": 1
+        },
+        {
+          "article": 148,
+          "pdf_page": 20,
+          "column": 1
+        },
+        {
+          "article": 149,
+          "pdf_page": 20,
+          "column": 2
+        },
+        {
+          "article": 150,
+          "pdf_page": 20,
+          "column": 2
+        },
+        {
+          "article": 151,
+          "pdf_page": 20,
+          "column": 2
+        },
+        {
+          "article": 152,
+          "pdf_page": 20,
+          "column": 2
+        },
+        {
+          "article": 153,
+          "pdf_page": 21,
+          "column": 1
+        },
+        {
+          "article": 154,
+          "pdf_page": 21,
+          "column": 1
+        },
+        {
+          "article": 155,
+          "pdf_page": 21,
+          "column": 1
+        },
+        {
+          "article": 156,
+          "pdf_page": 21,
+          "column": 1
+        },
+        {
+          "article": 157,
+          "pdf_page": 21,
+          "column": 1
+        },
+        {
+          "article": 158,
+          "pdf_page": 21,
+          "column": 2
+        },
+        {
+          "article": 159,
+          "pdf_page": 21,
+          "column": 2
+        },
+        {
+          "article": 160,
+          "pdf_page": 21,
+          "column": 2
+        },
+        {
+          "article": 161,
+          "pdf_page": 21,
+          "column": 2
+        },
+        {
+          "article": 162,
+          "pdf_page": 21,
+          "column": 2
+        },
+        {
+          "article": 163,
+          "pdf_page": 22,
+          "column": 1
+        },
+        {
+          "article": 164,
+          "pdf_page": 22,
+          "column": 1
+        },
+        {
+          "article": 165,
+          "pdf_page": 22,
+          "column": 1
+        },
+        {
+          "article": 166,
+          "pdf_page": 22,
+          "column": 1
+        },
+        {
+          "article": 167,
+          "pdf_page": 22,
+          "column": 1
+        },
+        {
+          "article": 168,
+          "pdf_page": 22,
+          "column": 1
+        },
+        {
+          "article": 169,
+          "pdf_page": 22,
+          "column": 1
+        },
+        {
+          "article": 170,
+          "pdf_page": 22,
+          "column": 2
+        },
+        {
+          "article": 171,
+          "pdf_page": 22,
+          "column": 2
+        },
+        {
+          "article": 172,
+          "pdf_page": 22,
+          "column": 2
+        },
+        {
+          "article": 173,
+          "pdf_page": 22,
+          "column": 2
+        },
+        {
+          "article": 174,
+          "pdf_page": 22,
+          "column": 2
+        },
+        {
+          "article": 175,
+          "pdf_page": 22,
+          "column": 2
+        },
+        {
+          "article": 176,
+          "pdf_page": 23,
+          "column": 1
+        },
+        {
+          "article": 177,
+          "pdf_page": 23,
+          "column": 1
+        },
+        {
+          "article": 178,
+          "pdf_page": 23,
+          "column": 1
+        },
+        {
+          "article": 179,
+          "pdf_page": 23,
+          "column": 2
+        },
+        {
+          "article": 180,
+          "pdf_page": 23,
+          "column": 2
+        },
+        {
+          "article": 181,
+          "pdf_page": 23,
+          "column": 2
+        },
+        {
+          "article": 182,
+          "pdf_page": 24,
+          "column": 1
+        },
+        {
+          "article": 183,
+          "pdf_page": 24,
+          "column": 1
+        },
+        {
+          "article": 184,
+          "pdf_page": 24,
+          "column": 1
+        },
+        {
+          "article": 185,
+          "pdf_page": 24,
+          "column": 1
+        },
+        {
+          "article": 186,
+          "pdf_page": 24,
+          "column": 2
+        },
+        {
+          "article": 187,
+          "pdf_page": 24,
+          "column": 2
+        },
+        {
+          "article": 188,
+          "pdf_page": 24,
+          "column": 2
+        },
+        {
+          "article": 189,
+          "pdf_page": 24,
+          "column": 2
+        },
+        {
+          "article": 190,
+          "pdf_page": 24,
+          "column": 2
+        },
+        {
+          "article": 191,
+          "pdf_page": 24,
+          "column": 2
+        },
+        {
+          "article": 192,
+          "pdf_page": 24,
+          "column": 2
+        },
+        {
+          "article": 193,
+          "pdf_page": 24,
+          "column": 2
+        },
+        {
+          "article": 194,
+          "pdf_page": 25,
+          "column": 1
+        },
+        {
+          "article": 195,
+          "pdf_page": 25,
+          "column": 1
+        },
+        {
+          "article": 196,
+          "pdf_page": 25,
+          "column": 1
+        },
+        {
+          "article": 197,
+          "pdf_page": 25,
+          "column": 2
+        },
+        {
+          "article": 198,
+          "pdf_page": 25,
+          "column": 2
+        },
+        {
+          "article": 199,
+          "pdf_page": 25,
+          "column": 2
+        },
+        {
+          "article": 200,
+          "pdf_page": 25,
+          "column": 2
+        },
+        {
+          "article": 201,
+          "pdf_page": 26,
+          "column": 1
+        },
+        {
+          "article": 202,
+          "pdf_page": 26,
+          "column": 1
+        },
+        {
+          "article": 203,
+          "pdf_page": 26,
+          "column": 1
+        },
+        {
+          "article": 204,
+          "pdf_page": 26,
+          "column": 1
+        },
+        {
+          "article": 205,
+          "pdf_page": 26,
+          "column": 2
+        },
+        {
+          "article": 206,
+          "pdf_page": 26,
+          "column": 2
+        },
+        {
+          "article": 207,
+          "pdf_page": 26,
+          "column": 2
+        },
+        {
+          "article": 208,
+          "pdf_page": 26,
+          "column": 2
+        },
+        {
+          "article": 209,
+          "pdf_page": 27,
+          "column": 1
+        },
+        {
+          "article": 210,
+          "pdf_page": 27,
+          "column": 1
+        },
+        {
+          "article": 211,
+          "pdf_page": 27,
+          "column": 1
+        },
+        {
+          "article": 212,
+          "pdf_page": 27,
+          "column": 1
+        },
+        {
+          "article": 213,
+          "pdf_page": 27,
+          "column": 2
+        },
+        {
+          "article": 214,
+          "pdf_page": 27,
+          "column": 2
+        },
+        {
+          "article": 215,
+          "pdf_page": 27,
+          "column": 2
+        },
+        {
+          "article": 216,
+          "pdf_page": 27,
+          "column": 2
+        },
+        {
+          "article": 217,
+          "pdf_page": 27,
+          "column": 2
+        },
+        {
+          "article": 218,
+          "pdf_page": 27,
+          "column": 2
+        },
+        {
+          "article": 219,
+          "pdf_page": 27,
+          "column": 2
+        },
+        {
+          "article": 220,
+          "pdf_page": 28,
+          "column": 1
+        },
+        {
+          "article": 221,
+          "pdf_page": 28,
+          "column": 1
+        },
+        {
+          "article": 222,
+          "pdf_page": 28,
+          "column": 1
+        },
+        {
+          "article": 223,
+          "pdf_page": 28,
+          "column": 2
+        },
+        {
+          "article": 224,
+          "pdf_page": 28,
+          "column": 2
+        },
+        {
+          "article": 225,
+          "pdf_page": 28,
+          "column": 2
+        },
+        {
+          "article": 226,
+          "pdf_page": 28,
+          "column": 2
+        },
+        {
+          "article": 227,
+          "pdf_page": 28,
+          "column": 2
+        },
+        {
+          "article": 228,
+          "pdf_page": 28,
+          "column": 2
+        },
+        {
+          "article": 229,
+          "pdf_page": 29,
+          "column": 1
+        },
+        {
+          "article": 230,
+          "pdf_page": 29,
+          "column": 1
+        },
+        {
+          "article": 231,
+          "pdf_page": 29,
+          "column": 1
+        },
+        {
+          "article": 232,
+          "pdf_page": 29,
+          "column": 1
+        },
+        {
+          "article": 233,
+          "pdf_page": 29,
+          "column": 1
+        },
+        {
+          "article": 234,
+          "pdf_page": 29,
+          "column": 1
+        },
+        {
+          "article": 235,
+          "pdf_page": 29,
+          "column": 2
+        },
+        {
+          "article": 236,
+          "pdf_page": 29,
+          "column": 2
+        },
+        {
+          "article": 237,
+          "pdf_page": 29,
+          "column": 2
+        },
+        {
+          "article": 238,
+          "pdf_page": 29,
+          "column": 2
+        },
+        {
+          "article": 239,
+          "pdf_page": 30,
+          "column": 1
+        },
+        {
+          "article": 240,
+          "pdf_page": 30,
+          "column": 1
+        },
+        {
+          "article": 241,
+          "pdf_page": 30,
+          "column": 1
+        },
+        {
+          "article": 242,
+          "pdf_page": 30,
+          "column": 1
+        },
+        {
+          "article": 243,
+          "pdf_page": 30,
+          "column": 1
+        },
+        {
+          "article": 244,
+          "pdf_page": 30,
+          "column": 2
+        },
+        {
+          "article": 245,
+          "pdf_page": 30,
+          "column": 2
+        },
+        {
+          "article": 246,
+          "pdf_page": 30,
+          "column": 2
+        },
+        {
+          "article": 247,
+          "pdf_page": 30,
+          "column": 2
+        },
+        {
+          "article": 248,
+          "pdf_page": 30,
+          "column": 2
+        },
+        {
+          "article": 249,
+          "pdf_page": 31,
+          "column": 1
+        },
+        {
+          "article": 250,
+          "pdf_page": 31,
+          "column": 1
+        },
+        {
+          "article": 251,
+          "pdf_page": 31,
+          "column": 1
+        },
+        {
+          "article": 252,
+          "pdf_page": 31,
+          "column": 1
+        },
+        {
+          "article": 253,
+          "pdf_page": 31,
+          "column": 2
+        },
+        {
+          "article": 254,
+          "pdf_page": 31,
+          "column": 2
+        },
+        {
+          "article": 255,
+          "pdf_page": 31,
+          "column": 2
+        },
+        {
+          "article": 256,
+          "pdf_page": 31,
+          "column": 2
+        },
+        {
+          "article": 257,
+          "pdf_page": 31,
+          "column": 2
+        },
+        {
+          "article": 258,
+          "pdf_page": 31,
+          "column": 2
+        },
+        {
+          "article": 259,
+          "pdf_page": 31,
+          "column": 2
+        },
+        {
+          "article": 260,
+          "pdf_page": 31,
+          "column": 2
+        },
+        {
+          "article": 261,
+          "pdf_page": 32,
+          "column": 1
+        },
+        {
+          "article": 262,
+          "pdf_page": 32,
+          "column": 1
+        },
+        {
+          "article": 263,
+          "pdf_page": 32,
+          "column": 1
+        },
+        {
+          "article": 264,
+          "pdf_page": 32,
+          "column": 1
+        },
+        {
+          "article": 265,
+          "pdf_page": 32,
+          "column": 1
+        },
+        {
+          "article": 266,
+          "pdf_page": 32,
+          "column": 1
+        },
+        {
+          "article": 267,
+          "pdf_page": 32,
+          "column": 2
+        },
+        {
+          "article": 268,
+          "pdf_page": 32,
+          "column": 2
+        },
+        {
+          "article": 269,
+          "pdf_page": 32,
+          "column": 2
+        },
+        {
+          "article": 270,
+          "pdf_page": 32,
+          "column": 2
+        },
+        {
+          "article": 271,
+          "pdf_page": 33,
+          "column": 1
+        },
+        {
+          "article": 272,
+          "pdf_page": 33,
+          "column": 1
+        },
+        {
+          "article": 273,
+          "pdf_page": 33,
+          "column": 1
+        },
+        {
+          "article": 274,
+          "pdf_page": 33,
+          "column": 1
+        },
+        {
+          "article": 275,
+          "pdf_page": 33,
+          "column": 1
+        },
+        {
+          "article": 276,
+          "pdf_page": 33,
+          "column": 2
+        },
+        {
+          "article": 277,
+          "pdf_page": 33,
+          "column": 2
+        },
+        {
+          "article": 278,
+          "pdf_page": 33,
+          "column": 2
+        },
+        {
+          "article": 279,
+          "pdf_page": 33,
+          "column": 2
+        },
+        {
+          "article": 280,
+          "pdf_page": 33,
+          "column": 2
+        },
+        {
+          "article": 281,
+          "pdf_page": 34,
+          "column": 1
+        },
+        {
+          "article": 282,
+          "pdf_page": 34,
+          "column": 1
+        },
+        {
+          "article": 283,
+          "pdf_page": 34,
+          "column": 1
+        },
+        {
+          "article": 284,
+          "pdf_page": 34,
+          "column": 2
+        },
+        {
+          "article": 285,
+          "pdf_page": 34,
+          "column": 2
+        },
+        {
+          "article": 286,
+          "pdf_page": 34,
+          "column": 2
+        },
+        {
+          "article": 287,
+          "pdf_page": 35,
+          "column": 1
+        },
+        {
+          "article": 288,
+          "pdf_page": 35,
+          "column": 1
+        },
+        {
+          "article": 289,
+          "pdf_page": 35,
+          "column": 1
+        },
+        {
+          "article": 290,
+          "pdf_page": 35,
+          "column": 1
+        },
+        {
+          "article": 291,
+          "pdf_page": 35,
+          "column": 2
+        },
+        {
+          "article": 292,
+          "pdf_page": 35,
+          "column": 2
+        },
+        {
+          "article": 293,
+          "pdf_page": 35,
+          "column": 2
+        },
+        {
+          "article": 294,
+          "pdf_page": 35,
+          "column": 2
+        },
+        {
+          "article": 295,
+          "pdf_page": 35,
+          "column": 2
+        },
+        {
+          "article": 296,
+          "pdf_page": 35,
+          "column": 2
+        },
+        {
+          "article": 297,
+          "pdf_page": 36,
+          "column": 1
+        },
+        {
+          "article": 298,
+          "pdf_page": 36,
+          "column": 1
+        },
+        {
+          "article": 299,
+          "pdf_page": 36,
+          "column": 1
+        },
+        {
+          "article": 300,
+          "pdf_page": 36,
+          "column": 1
+        },
+        {
+          "article": 301,
+          "pdf_page": 36,
+          "column": 2
+        },
+        {
+          "article": 302,
+          "pdf_page": 36,
+          "column": 2
+        },
+        {
+          "article": 303,
+          "pdf_page": 36,
+          "column": 2
+        },
+        {
+          "article": 304,
+          "pdf_page": 36,
+          "column": 2
+        },
+        {
+          "article": 305,
+          "pdf_page": 36,
+          "column": 2
+        },
+        {
+          "article": 306,
+          "pdf_page": 36,
+          "column": 2
+        },
+        {
+          "article": 307,
+          "pdf_page": 37,
+          "column": 1
+        },
+        {
+          "article": 308,
+          "pdf_page": 37,
+          "column": 1
+        },
+        {
+          "article": 309,
+          "pdf_page": 37,
+          "column": 1
+        },
+        {
+          "article": 310,
+          "pdf_page": 37,
+          "column": 2
+        },
+        {
+          "article": 311,
+          "pdf_page": 37,
+          "column": 2
+        },
+        {
+          "article": 312,
+          "pdf_page": 37,
+          "column": 2
+        },
+        {
+          "article": 313,
+          "pdf_page": 37,
+          "column": 2
+        },
+        {
+          "article": 314,
+          "pdf_page": 37,
+          "column": 2
+        },
+        {
+          "article": 315,
+          "pdf_page": 38,
+          "column": 1
+        },
+        {
+          "article": 316,
+          "pdf_page": 38,
+          "column": 1
+        },
+        {
+          "article": 317,
+          "pdf_page": 38,
+          "column": 1
+        },
+        {
+          "article": 318,
+          "pdf_page": 38,
+          "column": 1
+        },
+        {
+          "article": 319,
+          "pdf_page": 38,
+          "column": 2
+        },
+        {
+          "article": 320,
+          "pdf_page": 38,
+          "column": 2
+        },
+        {
+          "article": 321,
+          "pdf_page": 38,
+          "column": 2
+        },
+        {
+          "article": 322,
+          "pdf_page": 39,
+          "column": 1
+        },
+        {
+          "article": 323,
+          "pdf_page": 39,
+          "column": 1
+        },
+        {
+          "article": 324,
+          "pdf_page": 39,
+          "column": 1
+        },
+        {
+          "article": 325,
+          "pdf_page": 39,
+          "column": 1
+        },
+        {
+          "article": 326,
+          "pdf_page": 39,
+          "column": 1
+        },
+        {
+          "article": 327,
+          "pdf_page": 39,
+          "column": 1
+        },
+        {
+          "article": 328,
+          "pdf_page": 39,
+          "column": 2
+        },
+        {
+          "article": 329,
+          "pdf_page": 39,
+          "column": 2
+        },
+        {
+          "article": 330,
+          "pdf_page": 40,
+          "column": 1
+        },
+        {
+          "article": 331,
+          "pdf_page": 40,
+          "column": 1
+        },
+        {
+          "article": 332,
+          "pdf_page": 40,
+          "column": 2
+        },
+        {
+          "article": 333,
+          "pdf_page": 40,
+          "column": 2
+        },
+        {
+          "article": 334,
+          "pdf_page": 40,
+          "column": 2
+        },
+        {
+          "article": 335,
+          "pdf_page": 40,
+          "column": 2
+        },
+        {
+          "article": 336,
+          "pdf_page": 41,
+          "column": 1
+        },
+        {
+          "article": 337,
+          "pdf_page": 41,
+          "column": 1
+        },
+        {
+          "article": 338,
+          "pdf_page": 41,
+          "column": 1
+        },
+        {
+          "article": 339,
+          "pdf_page": 41,
+          "column": 2
+        },
+        {
+          "article": 340,
+          "pdf_page": 41,
+          "column": 2
+        },
+        {
+          "article": 341,
+          "pdf_page": 41,
+          "column": 2
+        },
+        {
+          "article": 342,
+          "pdf_page": 41,
+          "column": 2
+        },
+        {
+          "article": 343,
+          "pdf_page": 42,
+          "column": 1
+        },
+        {
+          "article": 344,
+          "pdf_page": 42,
+          "column": 1
+        },
+        {
+          "article": 345,
+          "pdf_page": 42,
+          "column": 1
+        },
+        {
+          "article": 346,
+          "pdf_page": 42,
+          "column": 1
+        },
+        {
+          "article": 347,
+          "pdf_page": 42,
+          "column": 1
+        },
+        {
+          "article": 348,
+          "pdf_page": 42,
+          "column": 2
+        },
+        {
+          "article": 349,
+          "pdf_page": 42,
+          "column": 2
+        },
+        {
+          "article": 350,
+          "pdf_page": 42,
+          "column": 2
+        },
+        {
+          "article": 351,
+          "pdf_page": 42,
+          "column": 2
+        },
+        {
+          "article": 352,
+          "pdf_page": 42,
+          "column": 2
+        },
+        {
+          "article": 353,
+          "pdf_page": 42,
+          "column": 2
+        },
+        {
+          "article": 354,
+          "pdf_page": 43,
+          "column": 1
+        },
+        {
+          "article": 355,
+          "pdf_page": 43,
+          "column": 1
+        },
+        {
+          "article": 356,
+          "pdf_page": 43,
+          "column": 2
+        },
+        {
+          "article": 357,
+          "pdf_page": 43,
+          "column": 2
+        },
+        {
+          "article": 358,
+          "pdf_page": 43,
+          "column": 2
+        },
+        {
+          "article": 359,
+          "pdf_page": 43,
+          "column": 2
+        },
+        {
+          "article": 360,
+          "pdf_page": 44,
+          "column": 1
+        },
+        {
+          "article": 361,
+          "pdf_page": 44,
+          "column": 1
+        },
+        {
+          "article": 362,
+          "pdf_page": 44,
+          "column": 1
+        },
+        {
+          "article": 363,
+          "pdf_page": 44,
+          "column": 1
+        },
+        {
+          "article": 364,
+          "pdf_page": 44,
+          "column": 1
+        },
+        {
+          "article": 365,
+          "pdf_page": 44,
+          "column": 2
+        },
+        {
+          "article": 366,
+          "pdf_page": 44,
+          "column": 2
+        },
+        {
+          "article": 367,
+          "pdf_page": 44,
+          "column": 2
+        },
+        {
+          "article": 368,
+          "pdf_page": 44,
+          "column": 2
+        },
+        {
+          "article": 369,
+          "pdf_page": 44,
+          "column": 2
+        },
+        {
+          "article": 370,
+          "pdf_page": 44,
+          "column": 2
+        },
+        {
+          "article": 371,
+          "pdf_page": 45,
+          "column": 1
+        },
+        {
+          "article": 372,
+          "pdf_page": 45,
+          "column": 1
+        },
+        {
+          "article": 373,
+          "pdf_page": 45,
+          "column": 1
+        },
+        {
+          "article": 374,
+          "pdf_page": 45,
+          "column": 1
+        },
+        {
+          "article": 375,
+          "pdf_page": 45,
+          "column": 2
+        },
+        {
+          "article": 376,
+          "pdf_page": 45,
+          "column": 2
+        },
+        {
+          "article": 377,
+          "pdf_page": 45,
+          "column": 2
+        },
+        {
+          "article": 378,
+          "pdf_page": 45,
+          "column": 2
+        },
+        {
+          "article": 379,
+          "pdf_page": 45,
+          "column": 2
+        },
+        {
+          "article": 380,
+          "pdf_page": 46,
+          "column": 1
+        },
+        {
+          "article": 381,
+          "pdf_page": 46,
+          "column": 1
+        },
+        {
+          "article": 382,
+          "pdf_page": 46,
+          "column": 1
+        },
+        {
+          "article": 383,
+          "pdf_page": 46,
+          "column": 1
+        },
+        {
+          "article": 384,
+          "pdf_page": 46,
+          "column": 1
+        },
+        {
+          "article": 385,
+          "pdf_page": 46,
+          "column": 1
+        },
+        {
+          "article": 386,
+          "pdf_page": 46,
+          "column": 2
+        },
+        {
+          "article": 387,
+          "pdf_page": 46,
+          "column": 2
+        },
+        {
+          "article": 388,
+          "pdf_page": 47,
+          "column": 1
+        },
+        {
+          "article": 389,
+          "pdf_page": 47,
+          "column": 1
+        },
+        {
+          "article": 390,
+          "pdf_page": 47,
+          "column": 1
+        },
+        {
+          "article": 391,
+          "pdf_page": 47,
+          "column": 1
+        },
+        {
+          "article": 392,
+          "pdf_page": 47,
+          "column": 2
+        },
+        {
+          "article": 393,
+          "pdf_page": 47,
+          "column": 2
+        },
+        {
+          "article": 394,
+          "pdf_page": 47,
+          "column": 2
+        },
+        {
+          "article": 395,
+          "pdf_page": 47,
+          "column": 2
+        },
+        {
+          "article": 396,
+          "pdf_page": 47,
+          "column": 2
+        },
+        {
+          "article": 397,
+          "pdf_page": 47,
+          "column": 2
+        },
+        {
+          "article": 398,
+          "pdf_page": 48,
+          "column": 1
+        },
+        {
+          "article": 399,
+          "pdf_page": 48,
+          "column": 1
+        },
+        {
+          "article": 400,
+          "pdf_page": 48,
+          "column": 1
+        },
+        {
+          "article": 401,
+          "pdf_page": 48,
+          "column": 1
+        },
+        {
+          "article": 402,
+          "pdf_page": 48,
+          "column": 1
+        },
+        {
+          "article": 403,
+          "pdf_page": 48,
+          "column": 2
+        },
+        {
+          "article": 404,
+          "pdf_page": 48,
+          "column": 2
+        },
+        {
+          "article": 405,
+          "pdf_page": 48,
+          "column": 2
+        },
+        {
+          "article": 406,
+          "pdf_page": 48,
+          "column": 2
+        },
+        {
+          "article": 407,
+          "pdf_page": 48,
+          "column": 2
+        },
+        {
+          "article": 408,
+          "pdf_page": 48,
+          "column": 2
+        },
+        {
+          "article": 409,
+          "pdf_page": 48,
+          "column": 2
+        },
+        {
+          "article": 410,
+          "pdf_page": 49,
+          "column": 1
+        },
+        {
+          "article": 411,
+          "pdf_page": 49,
+          "column": 1
+        },
+        {
+          "article": 412,
+          "pdf_page": 49,
+          "column": 1
+        },
+        {
+          "article": 413,
+          "pdf_page": 49,
+          "column": 2
+        },
+        {
+          "article": 414,
+          "pdf_page": 49,
+          "column": 2
+        },
+        {
+          "article": 415,
+          "pdf_page": 50,
+          "column": 1
+        },
+        {
+          "article": 416,
+          "pdf_page": 50,
+          "column": 1
+        },
+        {
+          "article": 417,
+          "pdf_page": 50,
+          "column": 1
+        },
+        {
+          "article": 418,
+          "pdf_page": 50,
+          "column": 1
+        },
+        {
+          "article": 419,
+          "pdf_page": 50,
+          "column": 2
+        },
+        {
+          "article": 420,
+          "pdf_page": 50,
+          "column": 2
+        },
+        {
+          "article": 421,
+          "pdf_page": 51,
+          "column": 1
+        },
+        {
+          "article": 422,
+          "pdf_page": 51,
+          "column": 1
+        },
+        {
+          "article": 423,
+          "pdf_page": 51,
+          "column": 1
+        },
+        {
+          "article": 424,
+          "pdf_page": 51,
+          "column": 1
+        },
+        {
+          "article": 425,
+          "pdf_page": 51,
+          "column": 1
+        },
+        {
+          "article": 426,
+          "pdf_page": 51,
+          "column": 1
+        },
+        {
+          "article": 427,
+          "pdf_page": 51,
+          "column": 2
+        },
+        {
+          "article": 428,
+          "pdf_page": 51,
+          "column": 2
+        },
+        {
+          "article": 429,
+          "pdf_page": 51,
+          "column": 2
+        },
+        {
+          "article": 430,
+          "pdf_page": 51,
+          "column": 2
+        },
+        {
+          "article": 431,
+          "pdf_page": 51,
+          "column": 2
+        },
+        {
+          "article": 432,
+          "pdf_page": 51,
+          "column": 2
+        },
+        {
+          "article": 433,
+          "pdf_page": 51,
+          "column": 2
+        },
+        {
+          "article": 434,
+          "pdf_page": 51,
+          "column": 2
+        },
+        {
+          "article": 435,
+          "pdf_page": 52,
+          "column": 1
+        },
+        {
+          "article": 436,
+          "pdf_page": 52,
+          "column": 1
+        },
+        {
+          "article": 437,
+          "pdf_page": 52,
+          "column": 1
+        },
+        {
+          "article": 438,
+          "pdf_page": 52,
+          "column": 1
+        },
+        {
+          "article": 439,
+          "pdf_page": 52,
+          "column": 1
+        },
+        {
+          "article": 440,
+          "pdf_page": 52,
+          "column": 1
+        },
+        {
+          "article": 441,
+          "pdf_page": 52,
+          "column": 2
+        },
+        {
+          "article": 442,
+          "pdf_page": 52,
+          "column": 2
+        },
+        {
+          "article": 443,
+          "pdf_page": 52,
+          "column": 2
+        },
+        {
+          "article": 444,
+          "pdf_page": 52,
+          "column": 2
+        },
+        {
+          "article": 445,
+          "pdf_page": 52,
+          "column": 2
+        },
+        {
+          "article": 446,
+          "pdf_page": 53,
+          "column": 1
+        },
+        {
+          "article": 447,
+          "pdf_page": 53,
+          "column": 1
+        },
+        {
+          "article": 448,
+          "pdf_page": 53,
+          "column": 1
+        },
+        {
+          "article": 449,
+          "pdf_page": 53,
+          "column": 1
+        },
+        {
+          "article": 450,
+          "pdf_page": 53,
+          "column": 1
+        },
+        {
+          "article": 451,
+          "pdf_page": 53,
+          "column": 1
+        },
+        {
+          "article": 452,
+          "pdf_page": 53,
+          "column": 2
+        },
+        {
+          "article": 453,
+          "pdf_page": 53,
+          "column": 2
+        },
+        {
+          "article": 454,
+          "pdf_page": 53,
+          "column": 2
+        },
+        {
+          "article": 455,
+          "pdf_page": 53,
+          "column": 2
+        },
+        {
+          "article": 456,
+          "pdf_page": 53,
+          "column": 2
+        },
+        {
+          "article": 457,
+          "pdf_page": 53,
+          "column": 2
+        },
+        {
+          "article": 458,
+          "pdf_page": 54,
+          "column": 1
+        },
+        {
+          "article": 459,
+          "pdf_page": 54,
+          "column": 1
+        },
+        {
+          "article": 460,
+          "pdf_page": 54,
+          "column": 1
+        },
+        {
+          "article": 461,
+          "pdf_page": 54,
+          "column": 1
+        },
+        {
+          "article": 462,
+          "pdf_page": 54,
+          "column": 1
+        },
+        {
+          "article": 463,
+          "pdf_page": 54,
+          "column": 1
+        },
+        {
+          "article": 464,
+          "pdf_page": 54,
+          "column": 1
+        },
+        {
+          "article": 465,
+          "pdf_page": 54,
+          "column": 2
+        },
+        {
+          "article": 466,
+          "pdf_page": 54,
+          "column": 2
+        },
+        {
+          "article": 467,
+          "pdf_page": 54,
+          "column": 2
+        },
+        {
+          "article": 468,
+          "pdf_page": 54,
+          "column": 2
+        },
+        {
+          "article": 469,
+          "pdf_page": 54,
+          "column": 2
+        },
+        {
+          "article": 470,
+          "pdf_page": 55,
+          "column": 1
+        },
+        {
+          "article": 471,
+          "pdf_page": 55,
+          "column": 1
+        },
+        {
+          "article": 472,
+          "pdf_page": 55,
+          "column": 1
+        },
+        {
+          "article": 473,
+          "pdf_page": 55,
+          "column": 1
+        },
+        {
+          "article": 474,
+          "pdf_page": 55,
+          "column": 1
+        },
+        {
+          "article": 475,
+          "pdf_page": 55,
+          "column": 2
+        },
+        {
+          "article": 476,
+          "pdf_page": 55,
+          "column": 2
+        },
+        {
+          "article": 477,
+          "pdf_page": 55,
+          "column": 2
+        },
+        {
+          "article": 478,
+          "pdf_page": 55,
+          "column": 2
+        },
+        {
+          "article": 479,
+          "pdf_page": 55,
+          "column": 2
+        },
+        {
+          "article": 480,
+          "pdf_page": 55,
+          "column": 2
+        },
+        {
+          "article": 481,
+          "pdf_page": 56,
+          "column": 1
+        },
+        {
+          "article": 482,
+          "pdf_page": 56,
+          "column": 1
+        },
+        {
+          "article": 483,
+          "pdf_page": 56,
+          "column": 1
+        },
+        {
+          "article": 484,
+          "pdf_page": 56,
+          "column": 1
+        },
+        {
+          "article": 485,
+          "pdf_page": 56,
+          "column": 1
+        },
+        {
+          "article": 486,
+          "pdf_page": 56,
+          "column": 1
+        },
+        {
+          "article": 487,
+          "pdf_page": 56,
+          "column": 2
+        },
+        {
+          "article": 488,
+          "pdf_page": 56,
+          "column": 2
+        },
+        {
+          "article": 489,
+          "pdf_page": 56,
+          "column": 2
+        },
+        {
+          "article": 490,
+          "pdf_page": 56,
+          "column": 2
+        },
+        {
+          "article": 491,
+          "pdf_page": 56,
+          "column": 2
+        },
+        {
+          "article": 492,
+          "pdf_page": 56,
+          "column": 2
+        },
+        {
+          "article": 493,
+          "pdf_page": 57,
+          "column": 1
+        },
+        {
+          "article": 494,
+          "pdf_page": 57,
+          "column": 1
+        },
+        {
+          "article": 495,
+          "pdf_page": 57,
+          "column": 1
+        },
+        {
+          "article": 496,
+          "pdf_page": 57,
+          "column": 1
+        },
+        {
+          "article": 497,
+          "pdf_page": 57,
+          "column": 1
+        },
+        {
+          "article": 498,
+          "pdf_page": 57,
+          "column": 1
+        },
+        {
+          "article": 499,
+          "pdf_page": 57,
+          "column": 2
+        },
+        {
+          "article": 500,
+          "pdf_page": 57,
+          "column": 2
+        },
+        {
+          "article": 501,
+          "pdf_page": 57,
+          "column": 2
+        },
+        {
+          "article": 502,
+          "pdf_page": 57,
+          "column": 2
+        },
+        {
+          "article": 503,
+          "pdf_page": 57,
+          "column": 2
+        },
+        {
+          "article": 504,
+          "pdf_page": 57,
+          "column": 2
+        },
+        {
+          "article": 505,
+          "pdf_page": 58,
+          "column": 1
+        },
+        {
+          "article": 506,
+          "pdf_page": 58,
+          "column": 1
+        },
+        {
+          "article": 507,
+          "pdf_page": 58,
+          "column": 1
+        },
+        {
+          "article": 508,
+          "pdf_page": 58,
+          "column": 1
+        },
+        {
+          "article": 509,
+          "pdf_page": 58,
+          "column": 1
+        },
+        {
+          "article": 510,
+          "pdf_page": 58,
+          "column": 2
+        },
+        {
+          "article": 511,
+          "pdf_page": 58,
+          "column": 2
+        },
+        {
+          "article": 512,
+          "pdf_page": 58,
+          "column": 2
+        },
+        {
+          "article": 513,
+          "pdf_page": 59,
+          "column": 1
+        },
+        {
+          "article": 514,
+          "pdf_page": 59,
+          "column": 1
+        },
+        {
+          "article": 515,
+          "pdf_page": 59,
+          "column": 1
+        },
+        {
+          "article": 516,
+          "pdf_page": 59,
+          "column": 1
+        },
+        {
+          "article": 517,
+          "pdf_page": 59,
+          "column": 2
+        },
+        {
+          "article": 518,
+          "pdf_page": 59,
+          "column": 2
+        },
+        {
+          "article": 519,
+          "pdf_page": 59,
+          "column": 2
+        }
+      ],
+      "text_sha256": "3b3a74103c6c8cbe6b5df0e4bc3c85c1107356c21dae253246e3cccf997e6a91",
+      "text_chars": 335511,
+      "extraction_profile": "R91_NATIVE_SCOPED_COLUMNS_V1",
+      "legal_applicability_verified": false,
+      "effective_date": null,
+      "application_date": null
+    },
+    {
+      "act_id": "sv-72-2016-803008db61114ae3-act-2060",
+      "source_id": "sv-72-2016-803008db61114ae3",
+      "publication_act_number": 2060,
+      "title": "Закон за нотаријатот",
+      "role": "published_statute_working_base",
+      "scope": {
+        "first_page": 3,
+        "first_column": 1,
+        "last_page": 39,
+        "last_column": 1
+      },
+      "article_count": 184,
+      "article_locators": [
+        {
+          "article": 1,
+          "pdf_page": 3,
+          "column": 1
+        },
+        {
+          "article": 2,
+          "pdf_page": 3,
+          "column": 1
+        },
+        {
+          "article": 3,
+          "pdf_page": 3,
+          "column": 1
+        },
+        {
+          "article": 4,
+          "pdf_page": 3,
+          "column": 2
+        },
+        {
+          "article": 5,
+          "pdf_page": 3,
+          "column": 2
+        },
+        {
+          "article": 6,
+          "pdf_page": 3,
+          "column": 2
+        },
+        {
+          "article": 7,
+          "pdf_page": 3,
+          "column": 2
+        },
+        {
+          "article": 8,
+          "pdf_page": 4,
+          "column": 1
+        },
+        {
+          "article": 9,
+          "pdf_page": 4,
+          "column": 1
+        },
+        {
+          "article": 10,
+          "pdf_page": 4,
+          "column": 1
+        },
+        {
+          "article": 11,
+          "pdf_page": 4,
+          "column": 2
+        },
+        {
+          "article": 12,
+          "pdf_page": 5,
+          "column": 2
+        },
+        {
+          "article": 13,
+          "pdf_page": 6,
+          "column": 1
+        },
+        {
+          "article": 14,
+          "pdf_page": 6,
+          "column": 2
+        },
+        {
+          "article": 15,
+          "pdf_page": 6,
+          "column": 2
+        },
+        {
+          "article": 16,
+          "pdf_page": 7,
+          "column": 1
+        },
+        {
+          "article": 17,
+          "pdf_page": 7,
+          "column": 1
+        },
+        {
+          "article": 18,
+          "pdf_page": 7,
+          "column": 2
+        },
+        {
+          "article": 19,
+          "pdf_page": 7,
+          "column": 2
+        },
+        {
+          "article": 20,
+          "pdf_page": 7,
+          "column": 2
+        },
+        {
+          "article": 21,
+          "pdf_page": 8,
+          "column": 1
+        },
+        {
+          "article": 22,
+          "pdf_page": 8,
+          "column": 1
+        },
+        {
+          "article": 23,
+          "pdf_page": 8,
+          "column": 1
+        },
+        {
+          "article": 24,
+          "pdf_page": 8,
+          "column": 2
+        },
+        {
+          "article": 25,
+          "pdf_page": 8,
+          "column": 2
+        },
+        {
+          "article": 26,
+          "pdf_page": 9,
+          "column": 1
+        },
+        {
+          "article": 27,
+          "pdf_page": 9,
+          "column": 1
+        },
+        {
+          "article": 28,
+          "pdf_page": 9,
+          "column": 1
+        },
+        {
+          "article": 29,
+          "pdf_page": 9,
+          "column": 2
+        },
+        {
+          "article": 30,
+          "pdf_page": 9,
+          "column": 2
+        },
+        {
+          "article": 31,
+          "pdf_page": 10,
+          "column": 1
+        },
+        {
+          "article": 32,
+          "pdf_page": 10,
+          "column": 1
+        },
+        {
+          "article": 33,
+          "pdf_page": 10,
+          "column": 1
+        },
+        {
+          "article": 34,
+          "pdf_page": 10,
+          "column": 2
+        },
+        {
+          "article": 35,
+          "pdf_page": 10,
+          "column": 2
+        },
+        {
+          "article": 36,
+          "pdf_page": 10,
+          "column": 2
+        },
+        {
+          "article": 37,
+          "pdf_page": 11,
+          "column": 1
+        },
+        {
+          "article": 38,
+          "pdf_page": 11,
+          "column": 1
+        },
+        {
+          "article": 39,
+          "pdf_page": 11,
+          "column": 1
+        },
+        {
+          "article": 40,
+          "pdf_page": 11,
+          "column": 1
+        },
+        {
+          "article": 41,
+          "pdf_page": 11,
+          "column": 2
+        },
+        {
+          "article": 42,
+          "pdf_page": 11,
+          "column": 2
+        },
+        {
+          "article": 43,
+          "pdf_page": 12,
+          "column": 1
+        },
+        {
+          "article": 44,
+          "pdf_page": 12,
+          "column": 1
+        },
+        {
+          "article": 45,
+          "pdf_page": 12,
+          "column": 1
+        },
+        {
+          "article": 46,
+          "pdf_page": 12,
+          "column": 2
+        },
+        {
+          "article": 47,
+          "pdf_page": 12,
+          "column": 2
+        },
+        {
+          "article": 48,
+          "pdf_page": 12,
+          "column": 2
+        },
+        {
+          "article": 49,
+          "pdf_page": 12,
+          "column": 2
+        },
+        {
+          "article": 50,
+          "pdf_page": 13,
+          "column": 1
+        },
+        {
+          "article": 51,
+          "pdf_page": 13,
+          "column": 1
+        },
+        {
+          "article": 52,
+          "pdf_page": 13,
+          "column": 1
+        },
+        {
+          "article": 53,
+          "pdf_page": 13,
+          "column": 2
+        },
+        {
+          "article": 54,
+          "pdf_page": 13,
+          "column": 2
+        },
+        {
+          "article": 55,
+          "pdf_page": 14,
+          "column": 1
+        },
+        {
+          "article": 56,
+          "pdf_page": 14,
+          "column": 1
+        },
+        {
+          "article": 57,
+          "pdf_page": 14,
+          "column": 2
+        },
+        {
+          "article": 58,
+          "pdf_page": 14,
+          "column": 2
+        },
+        {
+          "article": 59,
+          "pdf_page": 14,
+          "column": 2
+        },
+        {
+          "article": 60,
+          "pdf_page": 15,
+          "column": 1
+        },
+        {
+          "article": 61,
+          "pdf_page": 15,
+          "column": 1
+        },
+        {
+          "article": 62,
+          "pdf_page": 15,
+          "column": 1
+        },
+        {
+          "article": 63,
+          "pdf_page": 15,
+          "column": 1
+        },
+        {
+          "article": 64,
+          "pdf_page": 15,
+          "column": 1
+        },
+        {
+          "article": 65,
+          "pdf_page": 15,
+          "column": 2
+        },
+        {
+          "article": 66,
+          "pdf_page": 15,
+          "column": 2
+        },
+        {
+          "article": 67,
+          "pdf_page": 16,
+          "column": 1
+        },
+        {
+          "article": 68,
+          "pdf_page": 16,
+          "column": 1
+        },
+        {
+          "article": 69,
+          "pdf_page": 16,
+          "column": 2
+        },
+        {
+          "article": 70,
+          "pdf_page": 16,
+          "column": 2
+        },
+        {
+          "article": 71,
+          "pdf_page": 16,
+          "column": 2
+        },
+        {
+          "article": 72,
+          "pdf_page": 17,
+          "column": 1
+        },
+        {
+          "article": 73,
+          "pdf_page": 17,
+          "column": 1
+        },
+        {
+          "article": 74,
+          "pdf_page": 17,
+          "column": 2
+        },
+        {
+          "article": 75,
+          "pdf_page": 17,
+          "column": 2
+        },
+        {
+          "article": 76,
+          "pdf_page": 17,
+          "column": 2
+        },
+        {
+          "article": 77,
+          "pdf_page": 18,
+          "column": 1
+        },
+        {
+          "article": 78,
+          "pdf_page": 18,
+          "column": 1
+        },
+        {
+          "article": 79,
+          "pdf_page": 18,
+          "column": 1
+        },
+        {
+          "article": 80,
+          "pdf_page": 18,
+          "column": 2
+        },
+        {
+          "article": 81,
+          "pdf_page": 18,
+          "column": 2
+        },
+        {
+          "article": 82,
+          "pdf_page": 18,
+          "column": 2
+        },
+        {
+          "article": 83,
+          "pdf_page": 18,
+          "column": 2
+        },
+        {
+          "article": 84,
+          "pdf_page": 19,
+          "column": 1
+        },
+        {
+          "article": 85,
+          "pdf_page": 19,
+          "column": 1
+        },
+        {
+          "article": 86,
+          "pdf_page": 19,
+          "column": 2
+        },
+        {
+          "article": 87,
+          "pdf_page": 19,
+          "column": 2
+        },
+        {
+          "article": 88,
+          "pdf_page": 19,
+          "column": 2
+        },
+        {
+          "article": 89,
+          "pdf_page": 20,
+          "column": 1
+        },
+        {
+          "article": 90,
+          "pdf_page": 20,
+          "column": 1
+        },
+        {
+          "article": 91,
+          "pdf_page": 20,
+          "column": 2
+        },
+        {
+          "article": 92,
+          "pdf_page": 20,
+          "column": 2
+        },
+        {
+          "article": 93,
+          "pdf_page": 20,
+          "column": 2
+        },
+        {
+          "article": 94,
+          "pdf_page": 20,
+          "column": 2
+        },
+        {
+          "article": 95,
+          "pdf_page": 21,
+          "column": 1
+        },
+        {
+          "article": 96,
+          "pdf_page": 21,
+          "column": 1
+        },
+        {
+          "article": 97,
+          "pdf_page": 21,
+          "column": 1
+        },
+        {
+          "article": 98,
+          "pdf_page": 21,
+          "column": 2
+        },
+        {
+          "article": 99,
+          "pdf_page": 21,
+          "column": 2
+        },
+        {
+          "article": 100,
+          "pdf_page": 21,
+          "column": 2
+        },
+        {
+          "article": 101,
+          "pdf_page": 21,
+          "column": 2
+        },
+        {
+          "article": 102,
+          "pdf_page": 22,
+          "column": 1
+        },
+        {
+          "article": 103,
+          "pdf_page": 22,
+          "column": 1
+        },
+        {
+          "article": 104,
+          "pdf_page": 22,
+          "column": 1
+        },
+        {
+          "article": 105,
+          "pdf_page": 22,
+          "column": 2
+        },
+        {
+          "article": 106,
+          "pdf_page": 22,
+          "column": 2
+        },
+        {
+          "article": 107,
+          "pdf_page": 22,
+          "column": 2
+        },
+        {
+          "article": 108,
+          "pdf_page": 22,
+          "column": 2
+        },
+        {
+          "article": 109,
+          "pdf_page": 23,
+          "column": 1
+        },
+        {
+          "article": 110,
+          "pdf_page": 23,
+          "column": 1
+        },
+        {
+          "article": 111,
+          "pdf_page": 23,
+          "column": 1
+        },
+        {
+          "article": 112,
+          "pdf_page": 23,
+          "column": 2
+        },
+        {
+          "article": 113,
+          "pdf_page": 24,
+          "column": 2
+        },
+        {
+          "article": 114,
+          "pdf_page": 24,
+          "column": 2
+        },
+        {
+          "article": 115,
+          "pdf_page": 25,
+          "column": 1
+        },
+        {
+          "article": 116,
+          "pdf_page": 25,
+          "column": 1
+        },
+        {
+          "article": 117,
+          "pdf_page": 25,
+          "column": 2
+        },
+        {
+          "article": 118,
+          "pdf_page": 26,
+          "column": 1
+        },
+        {
+          "article": 119,
+          "pdf_page": 26,
+          "column": 1
+        },
+        {
+          "article": 120,
+          "pdf_page": 26,
+          "column": 1
+        },
+        {
+          "article": 121,
+          "pdf_page": 26,
+          "column": 1
+        },
+        {
+          "article": 122,
+          "pdf_page": 26,
+          "column": 2
+        },
+        {
+          "article": 123,
+          "pdf_page": 27,
+          "column": 1
+        },
+        {
+          "article": 124,
+          "pdf_page": 27,
+          "column": 2
+        },
+        {
+          "article": 125,
+          "pdf_page": 27,
+          "column": 2
+        },
+        {
+          "article": 126,
+          "pdf_page": 27,
+          "column": 2
+        },
+        {
+          "article": 127,
+          "pdf_page": 27,
+          "column": 2
+        },
+        {
+          "article": 128,
+          "pdf_page": 27,
+          "column": 2
+        },
+        {
+          "article": 129,
+          "pdf_page": 28,
+          "column": 1
+        },
+        {
+          "article": 130,
+          "pdf_page": 28,
+          "column": 1
+        },
+        {
+          "article": 131,
+          "pdf_page": 28,
+          "column": 2
+        },
+        {
+          "article": 132,
+          "pdf_page": 28,
+          "column": 2
+        },
+        {
+          "article": 133,
+          "pdf_page": 29,
+          "column": 1
+        },
+        {
+          "article": 134,
+          "pdf_page": 29,
+          "column": 1
+        },
+        {
+          "article": 135,
+          "pdf_page": 29,
+          "column": 2
+        },
+        {
+          "article": 136,
+          "pdf_page": 29,
+          "column": 2
+        },
+        {
+          "article": 137,
+          "pdf_page": 30,
+          "column": 1
+        },
+        {
+          "article": 138,
+          "pdf_page": 30,
+          "column": 1
+        },
+        {
+          "article": 139,
+          "pdf_page": 30,
+          "column": 2
+        },
+        {
+          "article": 140,
+          "pdf_page": 30,
+          "column": 2
+        },
+        {
+          "article": 141,
+          "pdf_page": 31,
+          "column": 1
+        },
+        {
+          "article": 142,
+          "pdf_page": 31,
+          "column": 2
+        },
+        {
+          "article": 143,
+          "pdf_page": 31,
+          "column": 2
+        },
+        {
+          "article": 144,
+          "pdf_page": 31,
+          "column": 2
+        },
+        {
+          "article": 145,
+          "pdf_page": 31,
+          "column": 2
+        },
+        {
+          "article": 146,
+          "pdf_page": 32,
+          "column": 1
+        },
+        {
+          "article": 147,
+          "pdf_page": 32,
+          "column": 1
+        },
+        {
+          "article": 148,
+          "pdf_page": 32,
+          "column": 2
+        },
+        {
+          "article": 149,
+          "pdf_page": 32,
+          "column": 2
+        },
+        {
+          "article": 150,
+          "pdf_page": 32,
+          "column": 2
+        },
+        {
+          "article": 151,
+          "pdf_page": 32,
+          "column": 2
+        },
+        {
+          "article": 152,
+          "pdf_page": 32,
+          "column": 2
+        },
+        {
+          "article": 153,
+          "pdf_page": 33,
+          "column": 1
+        },
+        {
+          "article": 154,
+          "pdf_page": 33,
+          "column": 1
+        },
+        {
+          "article": 155,
+          "pdf_page": 33,
+          "column": 2
+        },
+        {
+          "article": 156,
+          "pdf_page": 33,
+          "column": 2
+        },
+        {
+          "article": 157,
+          "pdf_page": 33,
+          "column": 2
+        },
+        {
+          "article": 158,
+          "pdf_page": 33,
+          "column": 2
+        },
+        {
+          "article": 159,
+          "pdf_page": 33,
+          "column": 2
+        },
+        {
+          "article": 160,
+          "pdf_page": 34,
+          "column": 1
+        },
+        {
+          "article": 161,
+          "pdf_page": 34,
+          "column": 2
+        },
+        {
+          "article": 162,
+          "pdf_page": 35,
+          "column": 1
+        },
+        {
+          "article": 163,
+          "pdf_page": 35,
+          "column": 1
+        },
+        {
+          "article": 164,
+          "pdf_page": 35,
+          "column": 2
+        },
+        {
+          "article": 165,
+          "pdf_page": 36,
+          "column": 2
+        },
+        {
+          "article": 166,
+          "pdf_page": 37,
+          "column": 1
+        },
+        {
+          "article": 167,
+          "pdf_page": 37,
+          "column": 2
+        },
+        {
+          "article": 168,
+          "pdf_page": 37,
+          "column": 2
+        },
+        {
+          "article": 169,
+          "pdf_page": 37,
+          "column": 2
+        },
+        {
+          "article": 170,
+          "pdf_page": 38,
+          "column": 1
+        },
+        {
+          "article": 171,
+          "pdf_page": 38,
+          "column": 1
+        },
+        {
+          "article": 172,
+          "pdf_page": 38,
+          "column": 2
+        },
+        {
+          "article": 173,
+          "pdf_page": 38,
+          "column": 2
+        },
+        {
+          "article": 174,
+          "pdf_page": 38,
+          "column": 2
+        },
+        {
+          "article": 175,
+          "pdf_page": 38,
+          "column": 2
+        },
+        {
+          "article": 176,
+          "pdf_page": 38,
+          "column": 2
+        },
+        {
+          "article": 177,
+          "pdf_page": 38,
+          "column": 2
+        },
+        {
+          "article": 178,
+          "pdf_page": 39,
+          "column": 1
+        },
+        {
+          "article": 179,
+          "pdf_page": 39,
+          "column": 1
+        },
+        {
+          "article": 180,
+          "pdf_page": 39,
+          "column": 1
+        },
+        {
+          "article": 181,
+          "pdf_page": 39,
+          "column": 1
+        },
+        {
+          "article": 182,
+          "pdf_page": 39,
+          "column": 1
+        },
+        {
+          "article": 183,
+          "pdf_page": 39,
+          "column": 1
+        },
+        {
+          "article": 184,
+          "pdf_page": 39,
+          "column": 1
+        }
+      ],
+      "text_sha256": "6a720d96771d1c2b4b4cf3f5bb53dae339ce4c55826baa1317febf5b2f7f7ea0",
+      "text_chars": 202627,
+      "extraction_profile": "R91_NATIVE_SCOPED_COLUMNS_V1",
+      "legal_applicability_verified": false,
+      "effective_date": null,
+      "application_date": null
+    },
+    {
+      "act_id": "sv-72-2016-803008db61114ae3-act-2061",
+      "source_id": "sv-72-2016-803008db61114ae3",
+      "publication_act_number": 2061,
+      "title": "Закон за извршување",
+      "role": "published_statute_working_base",
+      "scope": {
+        "first_page": 75,
+        "first_column": 1,
+        "last_page": 122,
+        "last_column": 1
+      },
+      "article_count": 269,
+      "article_locators": [
+        {
+          "article": 1,
+          "pdf_page": 75,
+          "column": 1
+        },
+        {
+          "article": 2,
+          "pdf_page": 75,
+          "column": 1
+        },
+        {
+          "article": 3,
+          "pdf_page": 75,
+          "column": 1
+        },
+        {
+          "article": 4,
+          "pdf_page": 75,
+          "column": 1
+        },
+        {
+          "article": 5,
+          "pdf_page": 75,
+          "column": 1
+        },
+        {
+          "article": 6,
+          "pdf_page": 75,
+          "column": 2
+        },
+        {
+          "article": 7,
+          "pdf_page": 75,
+          "column": 2
+        },
+        {
+          "article": 8,
+          "pdf_page": 75,
+          "column": 2
+        },
+        {
+          "article": 9,
+          "pdf_page": 75,
+          "column": 2
+        },
+        {
+          "article": 10,
+          "pdf_page": 75,
+          "column": 2
+        },
+        {
+          "article": 11,
+          "pdf_page": 75,
+          "column": 2
+        },
+        {
+          "article": 12,
+          "pdf_page": 76,
+          "column": 1
+        },
+        {
+          "article": 13,
+          "pdf_page": 76,
+          "column": 2
+        },
+        {
+          "article": 14,
+          "pdf_page": 76,
+          "column": 2
+        },
+        {
+          "article": 15,
+          "pdf_page": 76,
+          "column": 2
+        },
+        {
+          "article": 16,
+          "pdf_page": 77,
+          "column": 1
+        },
+        {
+          "article": 17,
+          "pdf_page": 77,
+          "column": 1
+        },
+        {
+          "article": 18,
+          "pdf_page": 77,
+          "column": 1
+        },
+        {
+          "article": 19,
+          "pdf_page": 77,
+          "column": 1
+        },
+        {
+          "article": 20,
+          "pdf_page": 77,
+          "column": 2
+        },
+        {
+          "article": 21,
+          "pdf_page": 77,
+          "column": 2
+        },
+        {
+          "article": 22,
+          "pdf_page": 77,
+          "column": 2
+        },
+        {
+          "article": 23,
+          "pdf_page": 77,
+          "column": 2
+        },
+        {
+          "article": 24,
+          "pdf_page": 77,
+          "column": 2
+        },
+        {
+          "article": 25,
+          "pdf_page": 78,
+          "column": 1
+        },
+        {
+          "article": 26,
+          "pdf_page": 78,
+          "column": 1
+        },
+        {
+          "article": 27,
+          "pdf_page": 78,
+          "column": 1
+        },
+        {
+          "article": 28,
+          "pdf_page": 78,
+          "column": 1
+        },
+        {
+          "article": 29,
+          "pdf_page": 78,
+          "column": 2
+        },
+        {
+          "article": 30,
+          "pdf_page": 78,
+          "column": 2
+        },
+        {
+          "article": 31,
+          "pdf_page": 79,
+          "column": 1
+        },
+        {
+          "article": 32,
+          "pdf_page": 79,
+          "column": 1
+        },
+        {
+          "article": 33,
+          "pdf_page": 79,
+          "column": 1
+        },
+        {
+          "article": 34,
+          "pdf_page": 79,
+          "column": 2
+        },
+        {
+          "article": 35,
+          "pdf_page": 80,
+          "column": 2
+        },
+        {
+          "article": 36,
+          "pdf_page": 81,
+          "column": 1
+        },
+        {
+          "article": 37,
+          "pdf_page": 82,
+          "column": 1
+        },
+        {
+          "article": 38,
+          "pdf_page": 82,
+          "column": 1
+        },
+        {
+          "article": 39,
+          "pdf_page": 82,
+          "column": 1
+        },
+        {
+          "article": 40,
+          "pdf_page": 82,
+          "column": 2
+        },
+        {
+          "article": 41,
+          "pdf_page": 83,
+          "column": 1
+        },
+        {
+          "article": 42,
+          "pdf_page": 83,
+          "column": 1
+        },
+        {
+          "article": 43,
+          "pdf_page": 83,
+          "column": 2
+        },
+        {
+          "article": 44,
+          "pdf_page": 83,
+          "column": 2
+        },
+        {
+          "article": 45,
+          "pdf_page": 84,
+          "column": 1
+        },
+        {
+          "article": 46,
+          "pdf_page": 84,
+          "column": 1
+        },
+        {
+          "article": 47,
+          "pdf_page": 84,
+          "column": 2
+        },
+        {
+          "article": 48,
+          "pdf_page": 84,
+          "column": 2
+        },
+        {
+          "article": 49,
+          "pdf_page": 85,
+          "column": 1
+        },
+        {
+          "article": 50,
+          "pdf_page": 85,
+          "column": 2
+        },
+        {
+          "article": 51,
+          "pdf_page": 85,
+          "column": 2
+        },
+        {
+          "article": 52,
+          "pdf_page": 86,
+          "column": 1
+        },
+        {
+          "article": 53,
+          "pdf_page": 86,
+          "column": 1
+        },
+        {
+          "article": 54,
+          "pdf_page": 86,
+          "column": 2
+        },
+        {
+          "article": 55,
+          "pdf_page": 87,
+          "column": 1
+        },
+        {
+          "article": 56,
+          "pdf_page": 87,
+          "column": 1
+        },
+        {
+          "article": 57,
+          "pdf_page": 87,
+          "column": 2
+        },
+        {
+          "article": 58,
+          "pdf_page": 87,
+          "column": 2
+        },
+        {
+          "article": 59,
+          "pdf_page": 87,
+          "column": 2
+        },
+        {
+          "article": 60,
+          "pdf_page": 88,
+          "column": 1
+        },
+        {
+          "article": 61,
+          "pdf_page": 88,
+          "column": 1
+        },
+        {
+          "article": 62,
+          "pdf_page": 88,
+          "column": 2
+        },
+        {
+          "article": 63,
+          "pdf_page": 88,
+          "column": 2
+        },
+        {
+          "article": 64,
+          "pdf_page": 88,
+          "column": 2
+        },
+        {
+          "article": 65,
+          "pdf_page": 89,
+          "column": 1
+        },
+        {
+          "article": 66,
+          "pdf_page": 89,
+          "column": 2
+        },
+        {
+          "article": 67,
+          "pdf_page": 90,
+          "column": 1
+        },
+        {
+          "article": 68,
+          "pdf_page": 90,
+          "column": 1
+        },
+        {
+          "article": 69,
+          "pdf_page": 91,
+          "column": 1
+        },
+        {
+          "article": 70,
+          "pdf_page": 91,
+          "column": 1
+        },
+        {
+          "article": 71,
+          "pdf_page": 91,
+          "column": 1
+        },
+        {
+          "article": 72,
+          "pdf_page": 91,
+          "column": 2
+        },
+        {
+          "article": 73,
+          "pdf_page": 91,
+          "column": 2
+        },
+        {
+          "article": 74,
+          "pdf_page": 91,
+          "column": 2
+        },
+        {
+          "article": 75,
+          "pdf_page": 92,
+          "column": 2
+        },
+        {
+          "article": 76,
+          "pdf_page": 92,
+          "column": 2
+        },
+        {
+          "article": 77,
+          "pdf_page": 92,
+          "column": 2
+        },
+        {
+          "article": 78,
+          "pdf_page": 93,
+          "column": 1
+        },
+        {
+          "article": 79,
+          "pdf_page": 93,
+          "column": 2
+        },
+        {
+          "article": 80,
+          "pdf_page": 93,
+          "column": 2
+        },
+        {
+          "article": 81,
+          "pdf_page": 94,
+          "column": 1
+        },
+        {
+          "article": 82,
+          "pdf_page": 94,
+          "column": 1
+        },
+        {
+          "article": 83,
+          "pdf_page": 94,
+          "column": 1
+        },
+        {
+          "article": 84,
+          "pdf_page": 94,
+          "column": 1
+        },
+        {
+          "article": 85,
+          "pdf_page": 94,
+          "column": 2
+        },
+        {
+          "article": 86,
+          "pdf_page": 94,
+          "column": 2
+        },
+        {
+          "article": 87,
+          "pdf_page": 95,
+          "column": 1
+        },
+        {
+          "article": 88,
+          "pdf_page": 95,
+          "column": 2
+        },
+        {
+          "article": 89,
+          "pdf_page": 95,
+          "column": 2
+        },
+        {
+          "article": 90,
+          "pdf_page": 95,
+          "column": 2
+        },
+        {
+          "article": 91,
+          "pdf_page": 95,
+          "column": 2
+        },
+        {
+          "article": 92,
+          "pdf_page": 96,
+          "column": 1
+        },
+        {
+          "article": 93,
+          "pdf_page": 96,
+          "column": 1
+        },
+        {
+          "article": 94,
+          "pdf_page": 96,
+          "column": 1
+        },
+        {
+          "article": 95,
+          "pdf_page": 96,
+          "column": 2
+        },
+        {
+          "article": 96,
+          "pdf_page": 97,
+          "column": 1
+        },
+        {
+          "article": 97,
+          "pdf_page": 97,
+          "column": 1
+        },
+        {
+          "article": 98,
+          "pdf_page": 97,
+          "column": 1
+        },
+        {
+          "article": 99,
+          "pdf_page": 97,
+          "column": 2
+        },
+        {
+          "article": 100,
+          "pdf_page": 97,
+          "column": 2
+        },
+        {
+          "article": 101,
+          "pdf_page": 97,
+          "column": 2
+        },
+        {
+          "article": 102,
+          "pdf_page": 97,
+          "column": 2
+        },
+        {
+          "article": 103,
+          "pdf_page": 98,
+          "column": 1
+        },
+        {
+          "article": 104,
+          "pdf_page": 98,
+          "column": 1
+        },
+        {
+          "article": 105,
+          "pdf_page": 98,
+          "column": 1
+        },
+        {
+          "article": 106,
+          "pdf_page": 98,
+          "column": 1
+        },
+        {
+          "article": 107,
+          "pdf_page": 98,
+          "column": 1
+        },
+        {
+          "article": 108,
+          "pdf_page": 98,
+          "column": 2
+        },
+        {
+          "article": 109,
+          "pdf_page": 98,
+          "column": 2
+        },
+        {
+          "article": 110,
+          "pdf_page": 98,
+          "column": 2
+        },
+        {
+          "article": 111,
+          "pdf_page": 99,
+          "column": 1
+        },
+        {
+          "article": 112,
+          "pdf_page": 99,
+          "column": 1
+        },
+        {
+          "article": 113,
+          "pdf_page": 99,
+          "column": 1
+        },
+        {
+          "article": 114,
+          "pdf_page": 99,
+          "column": 2
+        },
+        {
+          "article": 115,
+          "pdf_page": 99,
+          "column": 2
+        },
+        {
+          "article": 116,
+          "pdf_page": 99,
+          "column": 2
+        },
+        {
+          "article": 117,
+          "pdf_page": 100,
+          "column": 1
+        },
+        {
+          "article": 118,
+          "pdf_page": 100,
+          "column": 1
+        },
+        {
+          "article": 119,
+          "pdf_page": 100,
+          "column": 2
+        },
+        {
+          "article": 120,
+          "pdf_page": 100,
+          "column": 2
+        },
+        {
+          "article": 121,
+          "pdf_page": 100,
+          "column": 2
+        },
+        {
+          "article": 122,
+          "pdf_page": 100,
+          "column": 2
+        },
+        {
+          "article": 123,
+          "pdf_page": 101,
+          "column": 1
+        },
+        {
+          "article": 124,
+          "pdf_page": 101,
+          "column": 1
+        },
+        {
+          "article": 125,
+          "pdf_page": 101,
+          "column": 1
+        },
+        {
+          "article": 126,
+          "pdf_page": 101,
+          "column": 1
+        },
+        {
+          "article": 127,
+          "pdf_page": 101,
+          "column": 1
+        },
+        {
+          "article": 128,
+          "pdf_page": 101,
+          "column": 2
+        },
+        {
+          "article": 129,
+          "pdf_page": 101,
+          "column": 2
+        },
+        {
+          "article": 130,
+          "pdf_page": 101,
+          "column": 2
+        },
+        {
+          "article": 131,
+          "pdf_page": 101,
+          "column": 2
+        },
+        {
+          "article": 132,
+          "pdf_page": 102,
+          "column": 1
+        },
+        {
+          "article": 133,
+          "pdf_page": 102,
+          "column": 1
+        },
+        {
+          "article": 134,
+          "pdf_page": 102,
+          "column": 1
+        },
+        {
+          "article": 135,
+          "pdf_page": 102,
+          "column": 1
+        },
+        {
+          "article": 136,
+          "pdf_page": 102,
+          "column": 2
+        },
+        {
+          "article": 137,
+          "pdf_page": 102,
+          "column": 2
+        },
+        {
+          "article": 138,
+          "pdf_page": 102,
+          "column": 2
+        },
+        {
+          "article": 139,
+          "pdf_page": 102,
+          "column": 2
+        },
+        {
+          "article": 140,
+          "pdf_page": 103,
+          "column": 1
+        },
+        {
+          "article": 141,
+          "pdf_page": 103,
+          "column": 1
+        },
+        {
+          "article": 142,
+          "pdf_page": 103,
+          "column": 1
+        },
+        {
+          "article": 143,
+          "pdf_page": 103,
+          "column": 1
+        },
+        {
+          "article": 144,
+          "pdf_page": 103,
+          "column": 1
+        },
+        {
+          "article": 145,
+          "pdf_page": 103,
+          "column": 2
+        },
+        {
+          "article": 146,
+          "pdf_page": 103,
+          "column": 2
+        },
+        {
+          "article": 147,
+          "pdf_page": 103,
+          "column": 2
+        },
+        {
+          "article": 148,
+          "pdf_page": 103,
+          "column": 2
+        },
+        {
+          "article": 149,
+          "pdf_page": 104,
+          "column": 1
+        },
+        {
+          "article": 150,
+          "pdf_page": 104,
+          "column": 1
+        },
+        {
+          "article": 151,
+          "pdf_page": 104,
+          "column": 1
+        },
+        {
+          "article": 152,
+          "pdf_page": 104,
+          "column": 2
+        },
+        {
+          "article": 153,
+          "pdf_page": 104,
+          "column": 2
+        },
+        {
+          "article": 154,
+          "pdf_page": 104,
+          "column": 2
+        },
+        {
+          "article": 155,
+          "pdf_page": 104,
+          "column": 2
+        },
+        {
+          "article": 156,
+          "pdf_page": 104,
+          "column": 2
+        },
+        {
+          "article": 157,
+          "pdf_page": 104,
+          "column": 2
+        },
+        {
+          "article": 158,
+          "pdf_page": 105,
+          "column": 1
+        },
+        {
+          "article": 159,
+          "pdf_page": 105,
+          "column": 1
+        },
+        {
+          "article": 160,
+          "pdf_page": 105,
+          "column": 1
+        },
+        {
+          "article": 161,
+          "pdf_page": 105,
+          "column": 1
+        },
+        {
+          "article": 162,
+          "pdf_page": 105,
+          "column": 2
+        },
+        {
+          "article": 163,
+          "pdf_page": 105,
+          "column": 2
+        },
+        {
+          "article": 164,
+          "pdf_page": 106,
+          "column": 1
+        },
+        {
+          "article": 165,
+          "pdf_page": 106,
+          "column": 1
+        },
+        {
+          "article": 166,
+          "pdf_page": 106,
+          "column": 2
+        },
+        {
+          "article": 167,
+          "pdf_page": 106,
+          "column": 2
+        },
+        {
+          "article": 168,
+          "pdf_page": 106,
+          "column": 2
+        },
+        {
+          "article": 169,
+          "pdf_page": 106,
+          "column": 2
+        },
+        {
+          "article": 170,
+          "pdf_page": 107,
+          "column": 1
+        },
+        {
+          "article": 171,
+          "pdf_page": 107,
+          "column": 1
+        },
+        {
+          "article": 172,
+          "pdf_page": 107,
+          "column": 1
+        },
+        {
+          "article": 173,
+          "pdf_page": 107,
+          "column": 1
+        },
+        {
+          "article": 174,
+          "pdf_page": 107,
+          "column": 2
+        },
+        {
+          "article": 175,
+          "pdf_page": 107,
+          "column": 2
+        },
+        {
+          "article": 176,
+          "pdf_page": 107,
+          "column": 2
+        },
+        {
+          "article": 177,
+          "pdf_page": 107,
+          "column": 2
+        },
+        {
+          "article": 178,
+          "pdf_page": 107,
+          "column": 2
+        },
+        {
+          "article": 179,
+          "pdf_page": 108,
+          "column": 1
+        },
+        {
+          "article": 180,
+          "pdf_page": 108,
+          "column": 1
+        },
+        {
+          "article": 181,
+          "pdf_page": 108,
+          "column": 1
+        },
+        {
+          "article": 182,
+          "pdf_page": 108,
+          "column": 1
+        },
+        {
+          "article": 183,
+          "pdf_page": 108,
+          "column": 2
+        },
+        {
+          "article": 184,
+          "pdf_page": 108,
+          "column": 2
+        },
+        {
+          "article": 185,
+          "pdf_page": 108,
+          "column": 2
+        },
+        {
+          "article": 186,
+          "pdf_page": 109,
+          "column": 1
+        },
+        {
+          "article": 187,
+          "pdf_page": 109,
+          "column": 1
+        },
+        {
+          "article": 188,
+          "pdf_page": 109,
+          "column": 1
+        },
+        {
+          "article": 189,
+          "pdf_page": 109,
+          "column": 2
+        },
+        {
+          "article": 190,
+          "pdf_page": 109,
+          "column": 2
+        },
+        {
+          "article": 191,
+          "pdf_page": 109,
+          "column": 2
+        },
+        {
+          "article": 192,
+          "pdf_page": 110,
+          "column": 1
+        },
+        {
+          "article": 193,
+          "pdf_page": 110,
+          "column": 1
+        },
+        {
+          "article": 194,
+          "pdf_page": 110,
+          "column": 1
+        },
+        {
+          "article": 195,
+          "pdf_page": 110,
+          "column": 1
+        },
+        {
+          "article": 196,
+          "pdf_page": 110,
+          "column": 2
+        },
+        {
+          "article": 197,
+          "pdf_page": 110,
+          "column": 2
+        },
+        {
+          "article": 198,
+          "pdf_page": 110,
+          "column": 2
+        },
+        {
+          "article": 199,
+          "pdf_page": 110,
+          "column": 2
+        },
+        {
+          "article": 200,
+          "pdf_page": 111,
+          "column": 1
+        },
+        {
+          "article": 201,
+          "pdf_page": 111,
+          "column": 1
+        },
+        {
+          "article": 202,
+          "pdf_page": 111,
+          "column": 1
+        },
+        {
+          "article": 203,
+          "pdf_page": 111,
+          "column": 1
+        },
+        {
+          "article": 204,
+          "pdf_page": 111,
+          "column": 2
+        },
+        {
+          "article": 205,
+          "pdf_page": 111,
+          "column": 2
+        },
+        {
+          "article": 206,
+          "pdf_page": 111,
+          "column": 2
+        },
+        {
+          "article": 207,
+          "pdf_page": 111,
+          "column": 2
+        },
+        {
+          "article": 208,
+          "pdf_page": 111,
+          "column": 2
+        },
+        {
+          "article": 209,
+          "pdf_page": 112,
+          "column": 1
+        },
+        {
+          "article": 210,
+          "pdf_page": 112,
+          "column": 1
+        },
+        {
+          "article": 211,
+          "pdf_page": 112,
+          "column": 1
+        },
+        {
+          "article": 212,
+          "pdf_page": 112,
+          "column": 2
+        },
+        {
+          "article": 213,
+          "pdf_page": 112,
+          "column": 2
+        },
+        {
+          "article": 214,
+          "pdf_page": 112,
+          "column": 2
+        },
+        {
+          "article": 215,
+          "pdf_page": 112,
+          "column": 2
+        },
+        {
+          "article": 216,
+          "pdf_page": 112,
+          "column": 2
+        },
+        {
+          "article": 217,
+          "pdf_page": 113,
+          "column": 1
+        },
+        {
+          "article": 218,
+          "pdf_page": 113,
+          "column": 1
+        },
+        {
+          "article": 219,
+          "pdf_page": 113,
+          "column": 1
+        },
+        {
+          "article": 220,
+          "pdf_page": 113,
+          "column": 1
+        },
+        {
+          "article": 221,
+          "pdf_page": 113,
+          "column": 2
+        },
+        {
+          "article": 222,
+          "pdf_page": 113,
+          "column": 2
+        },
+        {
+          "article": 223,
+          "pdf_page": 113,
+          "column": 2
+        },
+        {
+          "article": 224,
+          "pdf_page": 114,
+          "column": 1
+        },
+        {
+          "article": 225,
+          "pdf_page": 114,
+          "column": 1
+        },
+        {
+          "article": 226,
+          "pdf_page": 114,
+          "column": 1
+        },
+        {
+          "article": 227,
+          "pdf_page": 114,
+          "column": 2
+        },
+        {
+          "article": 228,
+          "pdf_page": 114,
+          "column": 2
+        },
+        {
+          "article": 229,
+          "pdf_page": 114,
+          "column": 2
+        },
+        {
+          "article": 230,
+          "pdf_page": 115,
+          "column": 1
+        },
+        {
+          "article": 231,
+          "pdf_page": 115,
+          "column": 1
+        },
+        {
+          "article": 232,
+          "pdf_page": 115,
+          "column": 2
+        },
+        {
+          "article": 233,
+          "pdf_page": 115,
+          "column": 2
+        },
+        {
+          "article": 234,
+          "pdf_page": 115,
+          "column": 2
+        },
+        {
+          "article": 235,
+          "pdf_page": 115,
+          "column": 2
+        },
+        {
+          "article": 236,
+          "pdf_page": 116,
+          "column": 1
+        },
+        {
+          "article": 237,
+          "pdf_page": 116,
+          "column": 1
+        },
+        {
+          "article": 238,
+          "pdf_page": 116,
+          "column": 1
+        },
+        {
+          "article": 239,
+          "pdf_page": 116,
+          "column": 1
+        },
+        {
+          "article": 240,
+          "pdf_page": 116,
+          "column": 1
+        },
+        {
+          "article": 241,
+          "pdf_page": 116,
+          "column": 2
+        },
+        {
+          "article": 242,
+          "pdf_page": 117,
+          "column": 1
+        },
+        {
+          "article": 243,
+          "pdf_page": 117,
+          "column": 1
+        },
+        {
+          "article": 244,
+          "pdf_page": 117,
+          "column": 1
+        },
+        {
+          "article": 245,
+          "pdf_page": 117,
+          "column": 1
+        },
+        {
+          "article": 246,
+          "pdf_page": 117,
+          "column": 2
+        },
+        {
+          "article": 247,
+          "pdf_page": 118,
+          "column": 1
+        },
+        {
+          "article": 248,
+          "pdf_page": 118,
+          "column": 2
+        },
+        {
+          "article": 249,
+          "pdf_page": 119,
+          "column": 1
+        },
+        {
+          "article": 250,
+          "pdf_page": 120,
+          "column": 1
+        },
+        {
+          "article": 251,
+          "pdf_page": 120,
+          "column": 1
+        },
+        {
+          "article": 252,
+          "pdf_page": 120,
+          "column": 2
+        },
+        {
+          "article": 253,
+          "pdf_page": 120,
+          "column": 2
+        },
+        {
+          "article": 254,
+          "pdf_page": 120,
+          "column": 2
+        },
+        {
+          "article": 255,
+          "pdf_page": 121,
+          "column": 1
+        },
+        {
+          "article": 256,
+          "pdf_page": 121,
+          "column": 1
+        },
+        {
+          "article": 257,
+          "pdf_page": 121,
+          "column": 1
+        },
+        {
+          "article": 258,
+          "pdf_page": 121,
+          "column": 1
+        },
+        {
+          "article": 259,
+          "pdf_page": 121,
+          "column": 1
+        },
+        {
+          "article": 260,
+          "pdf_page": 121,
+          "column": 2
+        },
+        {
+          "article": 261,
+          "pdf_page": 121,
+          "column": 2
+        },
+        {
+          "article": 262,
+          "pdf_page": 121,
+          "column": 2
+        },
+        {
+          "article": 263,
+          "pdf_page": 121,
+          "column": 2
+        },
+        {
+          "article": 264,
+          "pdf_page": 121,
+          "column": 2
+        },
+        {
+          "article": 265,
+          "pdf_page": 121,
+          "column": 2
+        },
+        {
+          "article": 266,
+          "pdf_page": 122,
+          "column": 1
+        },
+        {
+          "article": 267,
+          "pdf_page": 122,
+          "column": 1
+        },
+        {
+          "article": 268,
+          "pdf_page": 122,
+          "column": 1
+        },
+        {
+          "article": 269,
+          "pdf_page": 122,
+          "column": 1
+        }
+      ],
+      "text_sha256": "3854d561b6880ca56f451782abb44c4d8c4587b0bf2f3a31497d99b354c967e6",
+      "text_chars": 251538,
+      "extraction_profile": "R91_NATIVE_SCOPED_COLUMNS_V1",
+      "legal_applicability_verified": false,
+      "effective_date": null,
+      "application_date": null
+    }
+  ],
+  "amendment_chains": [],
+  "counts": {
+    "source_candidates": 3,
+    "act_candidates": 3,
+    "article_heading_locators": 972
+  },
+  "governance": {
+    "human_gate_required": true,
+    "publishable": false,
+    "current_law_eligible": false,
+    "automatic_amendment_application": false,
+    "full_text_publication_authorized": false,
+    "legal_review_required": true,
+    "external_consolidator_compatibility_verified": false
+  }
+}

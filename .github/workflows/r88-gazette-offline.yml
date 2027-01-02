@@ -26,3 +26,7 @@ jobs:
           node --check scripts/r88-gazette-full-candidate-review.mjs
           python -m py_compile scripts/gazette_local_issue_audit.py scripts/build-gazette-metadata-snapshot.py scripts/gazette_batch_intake.py scripts/r89-gazette-legal-scope-audit.py scripts/gazette_discover.py
           python scripts/test-gazette-discover.py
+          python -m py_compile scripts/r91-export-private-acts.py
+          node --check assets/gazette-consolidator-bridge.js
+          node --check assets/gazette-consolidator-bridge-ui.js
+          node --check scripts/r91-consolidator-browser-review.mjs

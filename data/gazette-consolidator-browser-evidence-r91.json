@@ -1,0 +1,187 @@
+{
+  "proof": [
+    {
+      "act": "sv-151-2026-61e5f84906ab586d-act-2194",
+      "articles": 519,
+      "classification": "HOLD · HUMAN GATE",
+      "validationErrors": 5,
+      "validationWarnings": 28,
+      "tracePage": 59,
+      "traceColumn": 2,
+      "sourceEvidence": true
+    },
+    {
+      "act": "sv-72-2016-803008db61114ae3-act-2060",
+      "articles": 184,
+      "classification": "HOLD · HUMAN GATE",
+      "validationErrors": 7,
+      "validationWarnings": 20,
+      "tracePage": 39,
+      "traceColumn": 1,
+      "sourceEvidence": true
+    },
+    {
+      "act": "sv-72-2016-803008db61114ae3-act-2061",
+      "articles": 269,
+      "classification": "HOLD · HUMAN GATE",
+      "validationErrors": 3,
+      "validationWarnings": 24,
+      "tracePage": 122,
+      "traceColumn": 1,
+      "sourceEvidence": true
+    }
+  ],
+  "wrongPdfRejected": true,
+  "staleEditRejected": true,
+  "postRequests": 0,
+  "blockedExternalRequests": 0,
+  "pageErrors": [],
+  "review_status": "PRIVATE_HOLD",
+  "external_zoki_consolidator_verified": false,
+  "legal_authority_approved": false,
+  "source_documents_republished": false,
+  "browser_scope": "local existing AI Advokat Consolidator with actual user-provided PDF and exact pinned private extraction",
+  "known_limitations": [
+    "15 structural validation errors in working extraction; no text silently corrected",
+    "Existing local Current-Law Watch snapshot 404 in static test, unrelated to R91; no remote watch access",
+    "No real external Zoki build supplied"
+  ],
+  "review_queue": [
+    {
+      "act_id": "sv-151-2026-61e5f84906ab586d-act-2194",
+      "source_sha256": "61e5f84906ab586df3bea07d74967f3827c8ef5fc40cd7f3775bef80bdd21fa7",
+      "code": "double_paragraph_marker",
+      "article": 255,
+      "pdf_page": 31,
+      "column": 2,
+      "status": "HOLD_COMPARE_ORIGINAL_LAYOUT"
+    },
+    {
+      "act_id": "sv-151-2026-61e5f84906ab586d-act-2194",
+      "source_sha256": "61e5f84906ab586df3bea07d74967f3827c8ef5fc40cd7f3775bef80bdd21fa7",
+      "code": "double_paragraph_marker",
+      "article": 348,
+      "pdf_page": 42,
+      "column": 2,
+      "status": "HOLD_COMPARE_ORIGINAL_LAYOUT"
+    },
+    {
+      "act_id": "sv-151-2026-61e5f84906ab586d-act-2194",
+      "source_sha256": "61e5f84906ab586df3bea07d74967f3827c8ef5fc40cd7f3775bef80bdd21fa7",
+      "code": "double_paragraph_marker",
+      "article": 408,
+      "pdf_page": 48,
+      "column": 2,
+      "status": "HOLD_COMPARE_ORIGINAL_LAYOUT"
+    },
+    {
+      "act_id": "sv-151-2026-61e5f84906ab586d-act-2194",
+      "source_sha256": "61e5f84906ab586df3bea07d74967f3827c8ef5fc40cd7f3775bef80bdd21fa7",
+      "code": "double_paragraph_marker",
+      "article": 491,
+      "pdf_page": 56,
+      "column": 2,
+      "status": "HOLD_COMPARE_ORIGINAL_LAYOUT"
+    },
+    {
+      "act_id": "sv-151-2026-61e5f84906ab586d-act-2194",
+      "source_sha256": "61e5f84906ab586df3bea07d74967f3827c8ef5fc40cd7f3775bef80bdd21fa7",
+      "code": "numbered_section_heading_leak",
+      "article": 37,
+      "pdf_page": 5,
+      "column": 2,
+      "status": "HOLD_COMPARE_ORIGINAL_LAYOUT"
+    },
+    {
+      "act_id": "sv-72-2016-803008db61114ae3-act-2060",
+      "source_sha256": "803008db61114ae3aad8513eff73d3142b9e6520df0309bc697b21257be7ed82",
+      "code": "double_paragraph_marker",
+      "article": 169,
+      "pdf_page": 37,
+      "column": 2,
+      "status": "HOLD_COMPARE_ORIGINAL_LAYOUT"
+    },
+    {
+      "act_id": "sv-72-2016-803008db61114ae3-act-2060",
+      "source_sha256": "803008db61114ae3aad8513eff73d3142b9e6520df0309bc697b21257be7ed82",
+      "code": "double_paragraph_marker",
+      "article": 169,
+      "pdf_page": 37,
+      "column": 2,
+      "status": "HOLD_COMPARE_ORIGINAL_LAYOUT"
+    },
+    {
+      "act_id": "sv-72-2016-803008db61114ae3-act-2060",
+      "source_sha256": "803008db61114ae3aad8513eff73d3142b9e6520df0309bc697b21257be7ed82",
+      "code": "double_paragraph_marker",
+      "article": 169,
+      "pdf_page": 37,
+      "column": 2,
+      "status": "HOLD_COMPARE_ORIGINAL_LAYOUT"
+    },
+    {
+      "act_id": "sv-72-2016-803008db61114ae3-act-2060",
+      "source_sha256": "803008db61114ae3aad8513eff73d3142b9e6520df0309bc697b21257be7ed82",
+      "code": "double_paragraph_marker",
+      "article": 175,
+      "pdf_page": 38,
+      "column": 2,
+      "status": "HOLD_COMPARE_ORIGINAL_LAYOUT"
+    },
+    {
+      "act_id": "sv-72-2016-803008db61114ae3-act-2060",
+      "source_sha256": "803008db61114ae3aad8513eff73d3142b9e6520df0309bc697b21257be7ed82",
+      "code": "structural_heading_leak",
+      "article": 112,
+      "pdf_page": 23,
+      "column": 2,
+      "status": "HOLD_COMPARE_ORIGINAL_LAYOUT"
+    },
+    {
+      "act_id": "sv-72-2016-803008db61114ae3-act-2060",
+      "source_sha256": "803008db61114ae3aad8513eff73d3142b9e6520df0309bc697b21257be7ed82",
+      "code": "structural_heading_leak",
+      "article": 113,
+      "pdf_page": 24,
+      "column": 2,
+      "status": "HOLD_COMPARE_ORIGINAL_LAYOUT"
+    },
+    {
+      "act_id": "sv-72-2016-803008db61114ae3-act-2060",
+      "source_sha256": "803008db61114ae3aad8513eff73d3142b9e6520df0309bc697b21257be7ed82",
+      "code": "structural_heading_leak",
+      "article": 114,
+      "pdf_page": 24,
+      "column": 2,
+      "status": "HOLD_COMPARE_ORIGINAL_LAYOUT"
+    },
+    {
+      "act_id": "sv-72-2016-803008db61114ae3-act-2061",
+      "source_sha256": "803008db61114ae3aad8513eff73d3142b9e6520df0309bc697b21257be7ed82",
+      "code": "numbered_section_heading_leak",
+      "article": 126,
+      "pdf_page": 101,
+      "column": 1,
+      "status": "HOLD_COMPARE_ORIGINAL_LAYOUT"
+    },
+    {
+      "act_id": "sv-72-2016-803008db61114ae3-act-2061",
+      "source_sha256": "803008db61114ae3aad8513eff73d3142b9e6520df0309bc697b21257be7ed82",
+      "code": "structural_heading_leak",
+      "article": 158,
+      "pdf_page": 105,
+      "column": 1,
+      "status": "HOLD_COMPARE_ORIGINAL_LAYOUT"
+    },
+    {
+      "act_id": "sv-72-2016-803008db61114ae3-act-2061",
+      "source_sha256": "803008db61114ae3aad8513eff73d3142b9e6520df0309bc697b21257be7ed82",
+      "code": "structural_heading_leak",
+      "article": 244,
+      "pdf_page": 117,
+      "column": 1,
+      "status": "HOLD_COMPARE_ORIGINAL_LAYOUT"
+    }
+  ],
+  "review_queue_distinct_locations": 13
+}

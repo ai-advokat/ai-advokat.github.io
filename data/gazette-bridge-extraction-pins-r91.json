@@ -1,0 +1,23 @@
+[
+  {
+    "act_id": "sv-151-2026-61e5f84906ab586d-act-2194",
+    "source_sha256": "61e5f84906ab586df3bea07d74967f3827c8ef5fc40cd7f3775bef80bdd21fa7",
+    "text_sha256": "3b3a74103c6c8cbe6b5df0e4bc3c85c1107356c21dae253246e3cccf997e6a91",
+    "text_chars": 335511,
+    "article_count": 519
+  },
+  {
+    "act_id": "sv-72-2016-803008db61114ae3-act-2060",
+    "source_sha256": "803008db61114ae3aad8513eff73d3142b9e6520df0309bc697b21257be7ed82",
+    "text_sha256": "6a720d96771d1c2b4b4cf3f5bb53dae339ce4c55826baa1317febf5b2f7f7ea0",
+    "text_chars": 202627,
+    "article_count": 184
+  },
+  {
+    "act_id": "sv-72-2016-803008db61114ae3-act-2061",
+    "source_sha256": "803008db61114ae3aad8513eff73d3142b9e6520df0309bc697b21257be7ed82",
+    "text_sha256": "3854d561b6880ca56f451782abb44c4d8c4587b0bf2f3a31497d99b354c967e6",
+    "text_chars": 251538,
+    "article_count": 269
+  }
+]

@@ -21,7 +21,15 @@
     <div class="status">TXT/MD/JSON се читаат локално во browser. PDF/DOCX се праќаат само за transient текстуална конверзија; не се чуваат од овој import endpoint.</div>
     <div class="actions"><button class="primary" id="run">Консолидирај</button><button class="secondary" id="loadExample">Вчитај мал пример</button><button class="secondary" id="reset">Исчисти</button></div><div id="runStatus" class="status">Подготвено.</div>
   </div></div>
-  <div class="card" style="margin-top:15px"><div class="head"><h2>2. Editorial Resolution Workflow</h2><span class="small">5 задолжителни полиња</span></div><div class="body"><div id="issues" class="issues"><div class="small">Прво изврши консолидација.</div></div><div class="actions"><button class="gold" id="resolve" disabled>Примени редакциски одлуки</button></div></div></div>
+  <div class="card" style="margin-top:15px" id="r91SourceBridge"><div class="head"><h2>R91 · Изворен мост до Консолидатор</h2><span class="small">PRIVATE HOLD · локално</span></div><div class="body">
+ <p class="small" id="r91Summary">Се вчитува доказниот регистар…</p><label for="r91Act">Избран законски акт</label><select id="r91Act"><option value="">— Изберете —</option></select>
+ <div class="two" style="margin-top:8px"><div><label for="r91Pdf">Оригинален PDF (локално)</label><input id="r91Pdf" type="file" accept=".pdf,application/pdf"></div><div><label for="r91Json">Приватен работен R91 JSON (локално)</label><input id="r91Json" type="file" accept=".json,application/json"></div></div>
+ <div class="actions"><button id="r91Verify" type="button" class="secondary" disabled>Провери SHA-256 и локации</button><button id="r91Use" type="button" class="primary" disabled>Вчитај во работен основен текст</button></div>
+ <div class="status warn" id="r91State" role="status">Human Gate · нема правно одобрение.</div>
+ <div style="margin-top:8px"><label for="r91Article">Член (точна PDF локација)</label><input id="r91Article" type="number" min="1" step="1" value="1" disabled><div class="small" id="r91Locator" style="margin:6px 0">—</div><button id="r91Trace" type="button" class="secondary" disabled>Извези доказна локација JSON</button></div>
+ <p class="small">Овој мост не внесува неидентификувани измени, не утврдува важечко право и не испраќа датотеки на сервер. За локална подготовка на работен JSON користете R91 extractor; ниту една верзија не е одобрена за објава.</p>
+ </div></div>
+ <div class="card" style="margin-top:15px"><div class="head"><h2>2. Editorial Resolution Workflow</h2><span class="small">5 задолжителни полиња</span></div><div class="body"><div id="issues" class="issues"><div class="small">Прво изврши консолидација.</div></div><div class="actions"><button class="gold" id="resolve" disabled>Примени редакциски одлуки</button></div></div></div>
   <div class="card" style="margin-top:15px"><div class="head"><h2>3. Излез</h2><div class="tabs"><button class="active" data-tab="annotated">Annotated law</button><button data-tab="workflow">Workflow</button><button data-tab="audit">Audit</button><button data-tab="footnotes">Footnotes</button></div></div><div class="body"><pre id="output">Нема резултат.</pre><div class="actions"><button class="secondary" data-export="annotated">JSON · закон</button><button class="secondary" data-export="workflow">JSON · workflow</button><button class="secondary" data-export="audit">JSON · audit</button><button class="secondary" data-export="footnotes">JSON · footnotes</button><button class="secondary" id="exportMd">Markdown</button><button class="secondary" id="exportReview" type="button">JSON · пакет за проверка</button></div></div></div>
 </section>
 <aside>
@@ -42,6 +50,8 @@
 </main>
 <script src="/assets/legal-formatter-v10.4/lfcore.js"></script>
 <script src="/assets/consolidator-intake-review.js"></script>
+<script src="/assets/gazette-consolidator-bridge.js"></script>
+<script src="/assets/gazette-consolidator-bridge-ui.js"></script>
 <script>
 (()=>{'use strict';const C=window.LFCore,G=window.ConsolidatorIntake;const $=id=>document.getElementById(id);const state={base:null,ops:[],con:null,validation:null,fidelity:null,workflow:null,annotated:null,active:'annotated'};
 function esc(v){return String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
@@ -165,6 +175,7 @@ function download(name,obj,type='application/json'){const blob=new Blob([typeof 
 document.querySelectorAll('[data-export]').forEach(b=>b.onclick=()=>{const k=b.dataset.export;const obj=k==='workflow'?state.workflow:k==='audit'?state.workflow?.audit:k==='footnotes'?state.workflow?.footnotes:state.annotated;if(!obj)return setStatus('Нема резултат за извоз.','warn');download('AI-Advokat-Consolidator-'+k+'.json',obj)});$('exportMd').onclick=()=>{if(!state.annotated)return setStatus('Нема annotated law за извоз.','warn');try{download('AI-Advokat-Consolidator.md',C.exportMarkdown(state.annotated),'text/markdown')}catch(e){setStatus('Markdown export error: '+e.message,'warn')}};
 $('exportReview').onclick=()=>{if(!state.annotated)return setStatus('Прво изврши консолидација.','warn');const review=reviewState();download('AI-Advokat-Consolidator-REVIEW-ONLY.json',{
   schema:'aiadvokat-consolidator-review-r01',...review,sourcePageEvidence:'NOT_VERIFIED',legalApplicability:'NOT_VERIFIED',
+  sourceBridge:window.R91GazetteEvidence?.getHandoff({validation:state.validation})??null,
   candidate:state.annotated,validation:state.validation,fidelity:state.fidelity,workflow:state.workflow
 });};
 })();
